@@ -1,85 +1,5 @@
 [
 {
-  "id": "Birdfest-San Fran, Wellington-San Fran",
-  "name": "Birdfest",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/q/j/s/0bae57fa-fee9-4583-bcac-488087503be7.png",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-11-26-00:00"
-  ],
-  "displayDate": "Thu 26 Nov",
-  "url": "https://www.sanfran.co.nz/all-events/birdfest-tickets-ae1706469",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "Y\u012aN Y\u012aN-San Fran, Wellington-San Fran",
-  "name": "Y\u012aN Y\u012aN",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/v/t/c/c3ecafe5-805f-4b97-9cc7-cbce6543c0ea.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-11-27-00:00"
-  ],
-  "displayDate": "Fri 27 Nov",
-  "url": "https://www.sanfran.co.nz/all-events/y\u012bn-y\u012bn-tickets-ae1464135",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "Atomic-San Fran, Wellington-San Fran",
-  "name": "Atomic",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/r/c/o/fa76845f-2d79-470c-9c83-ddee75083640.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-11-28-00:00"
-  ],
-  "displayDate": "Sat 28 Nov",
-  "url": "https://www.sanfran.co.nz/all-events/atomic-tickets-ae1417603",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "David Nihill Taking Tangents Tour-San Fran, Wellington-San Fran",
-  "name": "David Nihill Taking Tangents Tour",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/q/u/x/7ce7b0c6-fe1d-419d-abe9-fcbf5aae1fee.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-11-29-00:00"
-  ],
-  "displayDate": "Sun 29 Nov",
-  "url": "https://www.sanfran.co.nz/all-events/david-nihill-tickets-ae1437738",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
   "id": "Buckshot-San Fran, Wellington-San Fran",
   "name": "Buckshot",
   "imageUrl": "https://dynamicmedia.livenationinternational.com/x/q/a/bc827817-532e-4987-aa8f-ad4a1348ea4d.png",
@@ -273,6 +193,26 @@
   ],
   "displayDate": "Sat 19 Dec",
   "url": "https://www.sanfran.co.nz/all-events/recloose-tickets-ae1710833",
+  "source": "San Fran",
+  "eventType": "Music & Concerts",
+  "long_description": "",
+  "description": "",
+  "labels": []
+},
+{
+  "id": "Club Glee Appreciation Party Wellington-San Fran, Wellington-San Fran",
+  "name": "Club Glee Appreciation Party Wellington",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/y/b/z/8ae9d19a-ab11-40b8-852d-d7047aa199f6.png",
+  "venue": "San Fran, Wellington",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-01-09-00:00"
+  ],
+  "displayDate": "Sat 09 Jan",
+  "url": "https://www.sanfran.co.nz/all-events/club-glee-appreciation-party-wellington-tickets-ae1717170",
   "source": "San Fran",
   "eventType": "Music & Concerts",
   "long_description": "",
