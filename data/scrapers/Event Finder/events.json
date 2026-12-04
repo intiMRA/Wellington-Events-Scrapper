@@ -1,335 +1,82 @@
 [
 {
-  "id": "Cooking Classes-Sheila's Indian Kitchen, Ashton Fitchett Dr, Wellington-Event Finder",
-  "name": "Cooking Classes",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2199446-939944-34.jpg?v=2",
-  "venue": "Sheila's Indian Kitchen, Ashton Fitchett Dr, Wellington",
+  "id": "Artisan Craft Market-Battle Hill Farm Forest Park, 608 Paekakariki Hill Road, Paekakariki , Porirua - Mana-Event Finder",
+  "name": "Artisan Craft Market",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249453-959656-34.jpg?v=2",
+  "venue": "Battle Hill Farm Forest Park, 608 Paekakariki Hill Road, Paekakariki , Porirua - Mana",
   "coordinates": {
-    "lat": -41.3056843,
-    "long": 174.753222
+    "lat": -41.0805845,
+    "long": 174.9250435
   },
   "dates": [
-    "2026-12-14-18:00",
-    "2026-12-16-18:00",
-    "2026-12-23-18:00",
-    "2027-01-14-18:00",
-    "2027-02-14-18:00",
-    "2027-03-14-18:00",
-    "2027-04-14-18:00"
+    "2026-12-05-16:00"
   ],
-  "displayDate": "Mon 14 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2025/cooking-classes4/wellington",
-  "source": "Event Finder",
-  "eventType": "Community & Culture",
-  "long_description": "Authentic Indian cooking classes in Wellington with panaromic views over Wellington Harbour.\n\nIn each class, you will learn 4-5 recipes like: potato stuff roti, roasted eggplant curry, wholemeal, roti, naan; shahi paneer; dhal, samosa; palak paneer; gourmet chickpeas; vegetable korma; gulab jamun; kheer; mango lassi; masala chai, and many more...\n\nThe classes start at 6 pm or 10:30 am on weekends and weekdays with a 2-hour session followed by a dinner or lunch afterwards. The ingredients, copies of recipes, organic karma drink will be provided with a full course meal in a banquet setting. Custom made classes available for gluten free, dairy free and any other food intolerance and dietary requirements.The ingredients, recipes, complimentary organic karma drinks will be provided with a full course meal.\n\nThere are 2 to 8 people in each class in purpose built cooking studio.\u00a0Also a private cooking classes available.\n\nThe menu for the class can be:\n\n1) Spicy potato stuffed paratha and roti, rajasthani tomato relish, aalu matter or spicy peas- potato curry, roasted cumin yogurt raita and fresh mint- coriander chutney.\n\n2) Shahi Paneer (cottage cheese cubes with spices and rich tomato-cashew gravy),\u00a0garlic coriander naan, cumin jeera basmati rice and sweet fragrant rice pudding with cardamom. Also I will teach how to make fresh paneer.\n\n3) Roasted eggplant curry, plain whole wheat chapatti or roti, jeera aaloo or potato curry, Tuar dahl (split yellow lentil) and Basmati rice with homemade pickle.\n\n4) Palak paneer (creamy spinach curry with cubes of paneer), jeera rice (basmati rice with fragrant spices, panjabi chhole or spicy chickpeas curry and mango lassi. Also fresh paneer making.\n\n5) Khadi (chickpeas fritters in yogurt and chickpeas flour soupy gravy), Aloo-Gobhi (cauliflower and potato curry),\u00a0 savoury wraps with herbs and spices, fresh pickle and basmati rice.\n\nThe total cost is $130 per person, this includes ingredient cost.\u00a0(As an alternative we also sell cooking class gift vouchers.The food options are unlimited and the class provides fresh and best ingredients)\nFor booking a class please contact indiancooking@xtra.co.nz\n\nJust bring your taste buds! and Enjoy!!",
-  "description": "Custom made classes available for gluten free, dairy free and any other food intolerance and dietary requirements.The ingredients, recipes, complimentary organic karma drinks will be provided with a full course meal.\nAlso a private cooking classes available.\n3) Roasted eggplant curry, plain whole wheat chapatti or roti, jeera aaloo or potato curry, Tuar dahl (split yellow lentil) and Basmati rice with homemade pickle.\n4) Palak paneer (creamy spinach curry with cubes of paneer), jeera rice (basmati rice with fragrant spices, panjabi chhole or spicy chickpeas curry and mango lassi.\nAlso fresh paneer making.",
-  "labels": []
-},
-{
-  "id": "Mark Lockett Trio at the Cable Top-Cable Top Eatery, 1 Upland Road, Wellington-Event Finder",
-  "name": "Mark Lockett Trio at the Cable Top",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249619-959744-34.jpg",
-  "venue": "Cable Top Eatery, 1 Upland Road, Wellington",
-  "coordinates": {
-    "lat": -41.2856313,
-    "long": 174.767663
-  },
-  "dates": [
-    "2026-12-02-17:30",
-    "2026-12-30-17:30"
-  ],
-  "displayDate": "Wed 02 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/mark-lockett-trio-at-the-cable-top2/wellington-region",
-  "source": "Event Finder",
-  "eventType": "Music & Concerts",
-  "long_description": "The Mark Lockett Trio brings together three of New Zealand\u2019s most exciting jazz voices. With Mark Lockett on drums, Daniel Yeabsley on bass and Dan Hayles on piano, this trio reimagines standards from the Great American Songbook with energy, playfulness, and heart.\n\nEach musician is a standout artist in their own right, and their weekly residency over the past three years means this is anything but thrown together.\n\nCome up, check it out.",
-  "description": "The Mark Lockett Trio brings together three of New Zealand\u2019s most exciting jazz voices.\nWith Mark Lockett on drums, Daniel Yeabsley on bass and Dan Hayles on piano, this trio reimagines standards from the Great American Songbook with energy, playfulness, and heart.\nEach musician is a standout artist in their own right, and their weekly residency over the past three years means this is anything but thrown together.\nCome up, check it out.",
-  "labels": []
-},
-{
-  "id": "Every Brilliant Thing-BATS Theatre, 1 Kent Tce, Wellington-Event Finder",
-  "name": "Every Brilliant Thing",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2250591-960159-34.png?v=2",
-  "venue": "BATS Theatre, 1 Kent Tce, Wellington",
-  "coordinates": {
-    "lat": -41.2935952,
-    "long": 174.7846181
-  },
-  "dates": [
-    "2026-12-02-18:00",
-    "2026-12-03-18:00",
-    "2026-12-04-18:00",
-    "2026-12-05-18:00"
-  ],
-  "displayDate": "Wed 02 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/every-brilliant-thing/wellington",
-  "source": "Event Finder",
-  "eventType": "Arts & Theatre",
-  "long_description": "Every Brilliant Thing is a show about looking for the things in life that make it worth living. From finding little joys to the big moments.\nWe want to use this uplifting show as the basis for a fully inclusive show no matter what barriers people may have faced in the past; all are welcome.\n\nThe play begins with a plan hatched by a seven-year-old in an attempt to understand their mother\u2019s depression and help lift her out of it by documenting all the joys in life. Starting with the basics, like ice cream and the colour yellow. The list is maintained throughout their lifetime and highlights the narrator\u2019s ever-changing view of what is beautiful about the world as they reach adulthood.\n\nOur production will include a speaking performer, NZSL performers, live music, relaxed environment and other accessibility measures.\n\nCONTENT ADVISORY: discusses themes of depression and suicide\nRecommended 12+, younger audience members welcomed at parent/ guardian discretion",
-  "description": "Every Brilliant Thing is a show about looking for the things in life that make it worth living.\nFrom finding little joys to the big moments.\nStarting with the basics, like ice cream and the colour yellow.\nOur production will include a speaking performer, NZSL performers, live music, relaxed environment and other accessibility measures.\nCONTENT ADVISORY: discusses themes of depression and suicide Recommended 12+, younger audience members welcomed at parent/ guardian discretion",
-  "labels": []
-},
-{
-  "id": "Martinborough Lavender Picking-Ranui Essentials, 284c Dry River Road, Martinborough-Event Finder",
-  "name": "Martinborough Lavender Picking",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2235972-953823-35.jpg",
-  "venue": "Ranui Essentials, 284c Dry River Road, Martinborough",
-  "coordinates": {
-    "lat": -41.27869,
-    "long": 175.410613
-  },
-  "dates": [
-    "2026-12-27-10:00",
-    "2026-12-28-10:00",
-    "2026-12-29-10:00",
-    "2026-12-30-10:00",
-    "2026-12-31-10:00",
-    "2027-01-01-10:00",
-    "2027-01-04-10:00",
-    "2027-01-05-10:00",
-    "2027-01-06-10:00",
-    "2027-01-07-10:00",
-    "2027-01-08-10:00",
-    "2027-01-09-10:00",
-    "2027-01-10-10:00",
-    "2027-01-11-10:00",
-    "2027-01-12-10:00",
-    "2027-01-13-10:00",
-    "2027-01-14-10:00",
-    "2027-01-15-10:00",
-    "2027-01-16-10:00",
-    "2027-01-17-10:00",
-    "2027-01-18-10:00",
-    "2027-01-19-10:00",
-    "2027-01-20-10:00",
-    "2027-01-21-10:00",
-    "2027-01-22-10:00",
-    "2027-01-23-10:00",
-    "2027-01-24-10:00"
-  ],
-  "displayDate": "Sun 27 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/martinborough-lavender-picking/wairarapa",
-  "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "Lavender picking season will commence late December - through to late January. We are open daily for Lavender Picking and we also hope to have Sunflowers available to pick.\nCome along with your family, enjoy the day out, wander the paddocks, pick lavender and browse through the boutique shop. We have an assortment of over 50 products inclusive of unique tastings.\nBring a picnic and enjoy the lavender with a view.\n\nENJOY a LAVENDER ice cream and LAVENDER Coffee which will be available on site.\n\nOnsite gate sales\n$8 per adult, $5 bunch of lavender. KIDS Free.",
-  "description": "Lavender picking season will commence late December - through to late January.\nWe are open daily for Lavender Picking and we also hope to have Sunflowers available to pick.\nWe have an assortment of over 50 products inclusive of unique tastings.\nBring a picnic and enjoy the lavender with a view.\nKIDS Free.",
-  "labels": []
-},
-{
-  "id": "Hospice Wairarapa Tearoom at the Martinborough Community Market-Martinborough Town Hall, 8 Texas Street, Martinborough-Event Finder",
-  "name": "Hospice Wairarapa Tearoom at the Martinborough Community Market",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2250654-960195-35.png",
-  "venue": "Martinborough Town Hall, 8 Texas Street, Martinborough",
-  "coordinates": {
-    "lat": -41.2190463,
-    "long": 175.4612097
-  },
-  "dates": [
-    "2026-12-05-10:00",
-    "2026-12-06-10:00"
-  ],
-  "displayDate": "Sat 05 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/hospice-wairarapa-tearoom-at-the-martinborough-community-market/martinborough",
+  "displayDate": "Sat 05 Dec",
+  "url": "https://www.eventfinda.co.nz/2026/artisan-craft-market/porirua-mana",
   "source": "Event Finder",
   "eventType": "Markets & Fairs",
-  "long_description": "Make a day of it in Martinborough this Christmas. Hospice Wairarapa is running the vintage tearoom at the Christmas edition of the Martinborough Community Market.\nTake a break from your Christmas shopping with tea or coffee in vintage cups and teapots, and a homemade slice, cake or sandwich. Local volunteers will be serving all weekend, and there's a Christmas raffle too. Every dollar raised helps keep hospice care free for people across Wairarapa.\n\nOn Saturday, Hospice Wairarapa representatives will be at a stand beside the tearoom. Pop over to find out more about what hospice does, how to access support in South Wairarapa, or how to get involved.\n\nBring the kids for the Kids' Christmas Scavenger Hunt, and on Saturday stay on for Christmas in the Square, with the Christmas Parade at 4pm followed by music and food trucks.\nFamily friendly, free entry, and everyone is welcome.\n\nWhat's on:\n\nTea, coffee, homemade slices, cakes and sandwiches \u2013 all proceeds to Hospice Wairarapa\nChristmas raffle\nChat with the Hospice Wairarapa team (Saturday)\nLocal makers, growers and small businesses throughout the Town Hall\nKids' Christmas Scavenger Hunt\n\nA huge thank you to the Martinborough Community Market organisers, Fresh Choice Greytown, Good Times Food, Social Kitchen Wairarapa and our wonderful volunteers for making the tearoom fundraiser possible.",
-  "description": "Hospice Wairarapa is running the vintage tearoom at the Christmas edition of the Martinborough Community Market.\nEvery dollar raised helps keep hospice care free for people across Wairarapa.\nOn Saturday, Hospice Wairarapa representatives will be at a stand beside the tearoom.\nFamily friendly, free entry, and everyone is welcome.\nWhat's on: Tea, coffee, homemade slices, cakes and sandwiches \u2013 all proceeds to Hospice Wairarapa Christmas raffle Chat with the Hospice Wairarapa team (Saturday) Local makers, growers and small businesses throughout the Town Hall Kids' Christmas Scavenger Hunt A huge thank you to the Martinborough Community Market organisers, Fresh Choice Greytown, Good Times Food, Social Kitchen Wairarapa and our wonderful volunteers for making the tearoom fundraiser possible.",
+  "long_description": "The Artisan Craft Market is a premium handmade event that takes place across various locations in the broader Wellington region. This high-quality market is designed to foster a welcoming and friendly atmosphere. Our vision at Artisan Craft Market is to make the market accessible to those who appreciate shopping locally. We aim to provide a platform that supports local artisans, allowing them to showcase their meticulously crafted, high-quality products. By bringing the market directly to the people, we hope to celebrate and promote the unique talents of our community\u2019s skilled artisans.\n\nReal festive, real fun! Bring your wh\u0101nau and friends for a summer evening filled with music, good company, and the magic of being outdoors together. \ud83c\udf81Christmas market, 4pm\n\ud83d\udd14Live Christmas carols with Nick Tansley's Carols Caravan, 5-6pm\n\ud83c\udfacFree outdoor screening of Home Alone on the big screen, 6-8pm.",
+  "description": "The Artisan Craft Market is a premium handmade event that takes place across various locations in the broader Wellington region.\nThis high-quality market is designed to foster a welcoming and friendly atmosphere.\nOur vision at Artisan Craft Market is to make the market accessible to those who appreciate shopping locally.\nWe aim to provide a platform that supports local artisans, allowing them to showcase their meticulously crafted, high-quality products.\nBy bringing the market directly to the people, we hope to celebrate and promote the unique talents of our community\u2019s skilled artisans.",
   "labels": []
 },
 {
-  "id": "Rapunzel presented by Hayley Johnson Dance-Te Raukura ki Kapiti, Coastlands Theatre, 34a Raumati Rd, Paraparaumu-Event Finder",
-  "name": "Rapunzel presented by Hayley Johnson Dance",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2251158-960455-35.jpg",
-  "venue": "Te Raukura ki Kapiti, Coastlands Theatre, 34a Raumati Rd, Paraparaumu",
-  "coordinates": null,
-  "dates": [
-    "2026-12-11-17:00",
-    "2026-12-12-11:00",
-    "2026-12-12-15:00"
-  ],
-  "displayDate": "Fri 11 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/rapunzel-presented-by-hayley-johnson-dance/paraparaumu",
-  "source": "Event Finder",
-  "eventType": "Classes & Workshops",
-  "long_description": "Betrayal, intrigue, romance all in the story of Rapunzel!\nRetold through dance from a studio of performers aged 3 to 83!\nCome celebrate the achievements of Hayley Johnson Dance this December.\n\nPurchasing a ticket for a dancer in the show:\nYou are entitled to one $11.50 dancer ticket to one of the three shows.\nDancers 7 years old & under - can sit with families, please book seats on the aisle for less disruption to the show.\nDancers 8 years old & over - have exclusive seating in the two very back rows - select a seat in Row L or Row M. These students will be accompanied by a minder from Hayley Johnson Dance.\n\n--\nUnder two's are free - if seated on parent lap.\n\nFor accessibility seating information and wheelchair space bookings please email kiaora@teraukura.nz or call 04)9740535 during office hours.\n\nDoor sales are only available if the event doesn't sell out prior.",
-  "description": "Betrayal, intrigue, romance all in the story of Rapunzel!\nRetold through dance from a studio of performers aged 3 to 83!\nDancers 7 years old & under - can sit with families, please book seats on the aisle for less disruption to the show.\nDancers 8 years old & over - have exclusive seating in the two very back rows - select a seat in Row L or Row M. These students will be accompanied by a minder from Hayley Johnson Dance.\n-- Under two's are free - if seated on parent lap.",
-  "labels": []
-},
-{
-  "id": "Lost Weekend Planetarium Experience-Space Place at Carter Observatory, 40 Salamanca Rd, Kelburn, Wellington-Event Finder",
-  "name": "Lost Weekend Planetarium Experience",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2250234-959999-35.png?v=2",
-  "venue": "Space Place at Carter Observatory, 40 Salamanca Rd, Kelburn, Wellington",
+  "id": "Love is Born - A Christmas Concert-St Marks Church Lower Hutt, 58 Woburn Road, Lower Hutt-Event Finder",
+  "name": "Love is Born - A Christmas Concert",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249724-959780-34.jpg?v=2",
+  "venue": "St Marks Church Lower Hutt, 58 Woburn Road, Lower Hutt",
   "coordinates": {
-    "lat": -41.2842728,
-    "long": 174.7670289
+    "lat": -41.2139328,
+    "long": 174.9003233
   },
   "dates": [
-    "2026-12-04-17:00",
-    "2026-12-04-18:30",
-    "2026-12-04-20:00",
-    "2026-12-04-21:30",
-    "2026-12-05-17:00",
-    "2026-12-05-18:30",
-    "2026-12-05-20:00",
-    "2026-12-05-21:30",
-    "2026-12-11-17:00",
-    "2026-12-11-18:30",
-    "2026-12-11-20:00",
-    "2026-12-11-21:30",
-    "2026-12-12-17:00",
-    "2026-12-12-18:30",
-    "2026-12-12-20:00",
-    "2026-12-12-21:30"
+    "2026-12-05-14:00"
   ],
-  "displayDate": "Fri 04 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/lost-weekend-planetarium-experience2/wellington",
+  "displayDate": "Sat 05 Dec",
+  "url": "https://www.eventfinda.co.nz/2026/love-is-born-christmas-concert/wellington-region",
   "source": "Event Finder",
   "eventType": "Music & Concerts",
-  "long_description": "For another limited run, Lost Weekend will take over planetariums around the globe for immersive full-album listening experiences.\u00a0\n\nEach listening session pairs the album with a custom dome show designed by renowned night-sky photographer Babak Tafreshi. This presentation offers you an atmospheric perspective, transforming the experience into a shared sonic and visual experience.\n\nNote: This is not a performance, and Phoebe\u00a0Bridgers will not be in attendance.\u00a0\n\nPhoebe Bridgers has asked for camera free events. The approximate run time of the show will be one (1) hour.",
-  "description": "For another limited run, Lost Weekend will take over planetariums around the globe for immersive full-album listening experiences.\nEach listening session pairs the album with a custom dome show designed by renowned night-sky photographer Babak Tafreshi.\nThis presentation offers you an atmospheric perspective, transforming the experience into a shared sonic and visual experience.\nNote: This is not a performance, and Phoebe\u00a0Bridgers will not be in attendance.\nPhoebe Bridgers has asked for camera free events.",
+  "long_description": "Hutt City Chorale is delighted to present its Christmas Concert \"Love is Born\" on Saturday 5th December in St Marks Uniting Church, 58 Woburn Road, Lower Hutt. The concert starts at 2pm with doors opening from 1.30pm.\n\nThis concert features well known and loved Christmas carols and traditional Christmas music, sung in beautiful four part harmony. Conducted as always by our wonderful Music Director Jonathan Berkahn and accompanied by the amazing Phillip O'Malley. An ensemble from Hutt City Brass are joining us to play a selection of pieces.\n\nThere is the option of purchasing tickets for our Christmas raffle so bring along a few coins. The raffle ticket costs are $2.00 for 1 or $5 for 3 with the winning tickets able to choose from a selection of prizes.\n\nFollowing the concert a delicious afternoon tea will be served in the foyer. Please join us for this final mix and mingle for the year.\n\nConcert tickets are $10 each, with children under 12 free and can be purchased at the door (cash/internet banking), or by email to huttcitychorale@gmail.com\n\nWe hope to see you there.",
+  "description": "This concert features well known and loved Christmas carols and traditional Christmas music, sung in beautiful four part harmony.\nConducted as always by our wonderful Music Director Jonathan Berkahn and accompanied by the amazing Phillip O'Malley.\nAn ensemble from Hutt City Brass are joining us to play a selection of pieces.\nThe raffle ticket costs are $2.00 for 1 or $5 for 3 with the winning tickets able to choose from a selection of prizes.\nConcert tickets are $10 each, with children under 12 free and can be purchased at the door (cash/internet banking), or by email to huttcitychorale@gmail.com We hope to see you there.",
   "labels": []
 },
 {
-  "id": "Lavender Magic Flower Farm - Pick your own Lavender-Lavender Magic, 61 Blakes Road, Mt Holdsworth, Carterton-Event Finder",
-  "name": "Lavender Magic Flower Farm - Pick your own Lavender",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2250909-960321-34.jpg?v=2",
-  "venue": "Lavender Magic, 61 Blakes Road, Mt Holdsworth, Carterton",
-  "coordinates": null,
-  "dates": [
-    "2026-12-12-10:00",
-    "2026-12-13-10:00",
-    "2026-12-19-10:00",
-    "2026-12-20-10:00",
-    "2026-12-26-10:00",
-    "2026-12-27-10:00",
-    "2026-12-28-10:00",
-    "2026-12-29-10:00",
-    "2026-12-30-10:00",
-    "2026-12-31-10:00",
-    "2027-01-01-10:00",
-    "2027-01-02-10:00",
-    "2027-01-03-10:00",
-    "2027-01-04-10:00",
-    "2027-01-05-10:00",
-    "2027-01-06-10:00",
-    "2027-01-07-10:00",
-    "2027-01-08-10:00",
-    "2027-01-09-10:00",
-    "2027-01-10-10:00",
-    "2027-01-16-10:00",
-    "2027-01-17-10:00"
-  ],
-  "displayDate": "Sat 12 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/lavender-magic-flower-farm-pick-your-own-lavender/carterton",
-  "source": "Event Finder",
-  "eventType": "Other",
-  "long_description": "Snap the ultimate summer photo and come and enjoy the best of the Lavender Season from mid-December to mid-January, before the harvesting starts.\n\nEarly in the season we start picking English Lavender - short stem but beautifully scented and vibrant in colour. Then we pick the more traditional French Lavender. You can pick your own, take home to dry and enjoy the fragrance all year. Or just wander the garden.\n\nThere are rows of lavender and we have pockets of cut flowers nestled in our country garden with magnificent mountain views. The Tararua Ranges and foothills create a stunning backdrop to this romantic relaxing location. Wander through the garden and pick your favorite flowers or just sit and breathe. Ditch the city chaos for some quality time out, picking lavender flowers is relaxing.\n\nCome alone, with a friend or friends to enjoy the experience with others or get a group of together.\n\nAt this Magic location you will tune into the sound of nature, see the butterflies flutter, listen to the bees buzz, the birds sing and the river flow.\n\nWhat do you do?\n\nPay on entry or book your on-line ticket (not really necessary)\nTake the scenic drive to Lavender Magic, approximately 75 minutes from Upper Hutt or Palmerston North, take the Mt Holdsworth turnoff from State Highway 2 just south of Masterton.\nFollow the purple signs that lead you to 61 Blakes Rd, Mt Holdsworth, Wairarapa\nWhen you are ready we will set you up with flower cutters\nWe will let you know the cutting areas (which flowers we are cutting as they change throughout the season)\nYou will pick a bunch of lavender or two or more!\nYou will wander around the colourful, seasonal flowers, lilies and dahlias may be available. Like us on facebook and instagram for up to date details on what is available.\nYou can create a bouquet, if available we will help.\nVisit the small lavender shop\nYou can test the wonderful natural skincare products we will have for sale in our shop.\nPurchase your lavender products, pure essential oil, sleep balm, hand creams etc.\nEnjoy a coffee and something to eat from OUR PLACE CAFE\n\nOther tips\nWear - Good footwear to explore the flower farm.\nWear - Sunglasses and slip, slop, slap if a sunny day as we get full sun.\nBring - BYO food is allowed.\nDogs are allowed if the owners are well behaved!\nBring - A camera to capture some of the magic and create memories.\nA toilet is on site.\n\nWe accept cash and we have eftpos\nBuying tickets online is not necessary, door sales are available.\n$5 Entry 13 years and older, children 12 years and under are FREE!\n$5 per bunch of lavender\nOther flowers are available, priced per flower or per bunch\nReady made bouquets are available.\n\nBouquets can be pre-ordered to surprise someone special.\n\n****NOTE - the garden is forever changing and different flowers are available for picking throughout the season. Lavender Magic NZ facebook and instagram pages are good resources to show you what is available.\n\nPhoto credit - Light by Nika",
-  "description": "Follow the purple signs that lead you to 61 Blakes Rd, Mt Holdsworth, Wairarapa When you are ready we will set you up with flower cutters We will let you know the cutting areas (which flowers we are cutting as they change throughout the season) You will pick a bunch of lavender or two or more!\nLike us on facebook and instagram for up to date details on what is available.\nYou can create a bouquet, if available we will help.\nBring - A camera to capture some of the magic and create memories.\n****NOTE - the garden is forever changing and different flowers are available for picking throughout the season.",
-  "labels": []
-},
-{
-  "id": "Life Drawing Group-St Andrews on the Terrace, 30 The Terrace, Wellington-Event Finder",
-  "name": "Life Drawing Group",
-  "imageUrl": "",
-  "venue": "St Andrews on the Terrace, 30 The Terrace, Wellington",
+  "id": "(Yet Another) Not So Disastrous Event-Valhalla, 154 Vivian Street, Wellington-Event Finder",
+  "name": "(Yet Another) Not So Disastrous Event",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249436-959641-35.jpg?v=2",
+  "venue": "Valhalla, 154 Vivian Street, Wellington",
   "coordinates": {
-    "lat": -41.2799365,
-    "long": 174.7749956
+    "lat": -41.2948002,
+    "long": 174.7753363
   },
   "dates": [
-    "2026-12-02-17:30",
-    "2026-12-09-17:30",
-    "2026-12-16-17:30",
-    "2027-02-17-17:30",
-    "2027-02-24-17:30",
-    "2027-03-03-17:30"
+    "2026-12-05-19:30"
   ],
-  "displayDate": "Wed 02 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/life-drawing-group-central-wellington/wellington",
+  "displayDate": "Sat 05 Dec",
+  "url": "https://www.eventfinda.co.nz/2026/yet-another-not-so-disastrous-event/wellington",
   "source": "Event Finder",
-  "eventType": "Hobbies & Interests",
-  "long_description": "UPDATE\n\nFrom Wed 28 October we will be finishing at 6.30 pm unless wie have at least seven people at a session. .The fees will remain the same. We have made this change due to numbers dropping towards the end of the year.\n\nMeet up with other people interested in art at our weekly life drawing group.\n\nCost: $15 waged; $9 unwaged.\n\nIntro offer: bring a friend and the first session is $8 each.\n\nPlease note you will need to bring your own materials, and the group is untutored.\nYou will have the opportunity to draw a range of\ndiffetent models.\n\nWe meet at St Andrew's Conference Centre, as do a numbet of other community groups. Access to the Centre is by a path to the side of the church.\n\nOur usual room is on the 2nd floor,on the left at the end of the hallway but please check the electronic display board in the foyer.\n\nQueries: text: 021 025 10 11 2",
-  "description": ".The fees will remain the same.\nMeet up with other people interested in art at our weekly life drawing group.\nPlease note you will need to bring your own materials, and the group is untutored.\nYou will have the opportunity to draw a range of diffetent models.\nAccess to the Centre is by a path to the side of the church.",
+  "eventType": "Music & Concerts",
+  "long_description": "Tr\u014dl Promotions presents: Sk\u00e5l BIF\n\n\u201cA not so disastrous event\u201d\n\nOn Saturday the 5th of December we welcome all to the halls of P\u014dneke\u2019s Valhalla for the annual celebration of our very own - BEEYA.\n\nThis feast day we have:\n\nWestern Haikus\nCrate\nPostnatal Abortion\nTotal Violation\nVisions ov Hell\nMolosser\n\nand other festivities that with your help, will NOT end in disaster.\n\nDoors open at 7:30pm, $15 entry",
+  "description": "Tr\u014dl Promotions presents: Sk\u00e5l BIF \u201cA not so disastrous event\u201d On Saturday the 5th of December we welcome all to the halls of P\u014dneke\u2019s Valhalla for the annual celebration of our very own - BEEYA.\nThis feast day we have: Western Haikus Crate Postnatal Abortion Total Violation Visions ov Hell Molosser and other festivities that with your help, will NOT end in disaster.\nDoors open at 7:30pm, $15 entry",
   "labels": []
 },
 {
-  "id": "Pick Your Own Lavender At Lavender Abbey-Lavender Abbey, 351 Dalefield Road, Carterton, Carterton-Event Finder",
-  "name": "Pick Your Own Lavender At Lavender Abbey",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2239168-955127-35.jpg?v=2",
-  "venue": "Lavender Abbey, 351 Dalefield Road, Carterton, Carterton",
+  "id": "RAW Circus-The Circus Hub, 11 Hutchison Road, Newtown, Wellington-Event Finder",
+  "name": "RAW Circus",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2251183-960463-35.png",
+  "venue": "The Circus Hub, 11 Hutchison Road, Newtown, Wellington",
   "coordinates": {
-    "lat": -41.0302979,
-    "long": 175.4847877
+    "lat": -41.3085158,
+    "long": 174.7746336
   },
   "dates": [
-    "2026-12-26-10:00",
-    "2026-12-27-10:00",
-    "2026-12-28-10:00",
-    "2026-12-29-10:00",
-    "2026-12-30-10:00",
-    "2026-12-31-10:00",
-    "2027-01-01-10:00",
-    "2027-01-02-10:00",
-    "2027-01-03-10:00",
-    "2027-01-04-10:00",
-    "2027-01-05-10:00",
-    "2027-01-06-10:00",
-    "2027-01-07-10:00",
-    "2027-01-08-10:00",
-    "2027-01-09-10:00",
-    "2027-01-10-10:00"
+    "2026-12-05-19:30"
   ],
-  "displayDate": "Sat 26 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/pick-your-own-lavender-at-lavender-abbey2/carterton",
+  "displayDate": "Sat 05 Dec",
+  "url": "https://www.eventfinda.co.nz/2026/raw-circus/wellington",
   "source": "Event Finder",
-  "eventType": "Community & Culture",
-  "long_description": "Pick your own lavender - Summer at Lavender Abbey\n\nJoin us for a fragrant summer escape in the lavender field. Lavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\n\nOpen every day from 26th December 2026 - 10 January 2027 10am-3pm\nAlso open 19, 20 December and 16,17, 23, 24 & 25 January 2027 10am-3pm\n\nWhat\u2019s on Offer:\nEntry only $5 per person\nPick your own lavender $5 bunch\n\nLots of lavender goodies in the onsite shop - all products made by hand on the farm\n\nBring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please)\nEasy access - off street parking available - close to the field for wheelchairs etc.\n\nEFTPOS on site - no need to bring cash\n\nWhether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
-  "description": "Pick your own lavender - Summer at Lavender Abbey Join us for a fragrant summer escape in the lavender field.\nLavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\nOpen every day from 26th December 2026 - 10 January 2027 10am-3pm Also open 19, 20 December and 16,17, 23, 24 & 25 January 2027 10am-3pm What\u2019s on Offer: Entry only $5 per person Pick your own lavender $5 bunch Lots of lavender goodies in the onsite shop - all products made by hand on the farm Bring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please) Easy access - off street parking available - close to the field for wheelchairs etc.\nEFTPOS on site - no need to bring cash Whether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
-  "labels": []
-},
-{
-  "id": "Oraterra's Festive Pasta & Wine Pop-Up-Oraterra Wines, 31 Princess Street, Martinborough-Event Finder",
-  "name": "Oraterra's Festive Pasta & Wine Pop-Up",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2250631-960185-35.jpg",
-  "venue": "Oraterra Wines, 31 Princess Street, Martinborough",
-  "coordinates": {
-    "lat": -41.2135138,
-    "long": 175.4580304
-  },
-  "dates": [
-    "2026-12-19-12:00",
-    "2026-12-20-12:00"
-  ],
-  "displayDate": "Sat 19 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/oraterras-festive-pasta-wine-pop-up/martinborough",
-  "source": "Event Finder",
-  "eventType": "Food & Drink",
-  "long_description": "Our two-day pop-up celebration of pasta & wine returns.\n\nLet us host you ahead of the Christmas rush!\n\nWilco and Sarah will be pouring you our full range of Oraterra wines.\n\nTom, our winemaker-turned pasta chef extraordinaire has created a pasta menu to perfectly match our wines. He'll be serving a selection of fresh, seasonal sauces with pasta from local legends Monty & Sons, as well as everyone's favourite focaccia - IYKYK!\n\nIf you join us on Sunday 20th you will be treated to DJ Hercules Brown on the decks, playing funky, soulful tunes throughout the afternoon.\n\nTwo dates: Saturday 19th & Sunday 20th December, 12PM - 5PM each day.\n\nNo tickets required for entry, just purchase your food and wine . Bookings for groups of 6+ via wine@oraterra.nz, otherwise walk-ins welcome.\n\nDog & family friendly.\n\nCome to: Oraterra, 31 Princess Street, Martinborough\n\n** Vegan, vegetarian and dairy free pasta options will be available, no gluten free options sorry - but come see us for a glass of wine!",
-  "description": "Let us host you ahead of the Christmas rush!\nWilco and Sarah will be pouring you our full range of Oraterra wines.\nTom, our winemaker-turned pasta chef extraordinaire has created a pasta menu to perfectly match our wines.\nHe'll be serving a selection of fresh, seasonal sauces with pasta from local legends Monty & Sons, as well as everyone's favourite focaccia - IYKYK!\nIf you join us on Sunday 20th you will be treated to DJ Hercules Brown on the decks, playing funky, soulful tunes throughout the afternoon.",
-  "labels": []
-},
-{
-  "id": "O Come All Ye PopRox-BATS Theatre, 1 Kent Tce, Wellington-Event Finder",
-  "name": "O Come All Ye PopRox",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249580-959722-35.png",
-  "venue": "BATS Theatre, 1 Kent Tce, Wellington",
-  "coordinates": {
-    "lat": -41.2935952,
-    "long": 174.7846181
-  },
-  "dates": [
-    "2026-12-15-19:00",
-    "2026-12-16-19:00",
-    "2026-12-17-19:00",
-    "2026-12-18-19:00"
-  ],
-  "displayDate": "Tue 15 Dec + more",
-  "url": "https://www.eventfinda.co.nz/2026/o-come-all-ye-poprox/wellington",
-  "source": "Event Finder",
-  "eventType": "Arts & Theatre",
-  "long_description": "On a frosty night just before Christmas, a group of kiwi's away from home in chilly Britain assemble on a neighborhood street to live out the fantasy they watched in Christmas movies growing up- door to door caroling!\n\nThis is a heart-felt, fully improvised narrative Christmas musical from pro company, PopRox once again taking the stage this Christmas at BATS.\n\nOur carolers will create new Christmas songs on the spot as they travel between houses on a quiet English street. Dealing with the cold, their relationships and all those gooey feelings around Christmas, especially when you're far away from home.\n\nIt's a heartwarming and hilarious night of improv and Christmas music from your favourite Wellington improv troupe, celebrating their 5th year as a company!\nSo grab a delicious Christmas-themed cocktail from the Lumen Bar and settle in for a cozy Christmas with PopRox.\n\nIn this season of giving, PopRox has partnered with a bunch of fabulous local artists to create 5 uniquely designed letterboxes to decorate the stage. At the end of the season, these fantastic pieces of art will be up for sale with all proceeds being donated to Wellington City Mission to help families in need this Christmas.",
-  "description": "On a frosty night just before Christmas, a group of kiwi's away from home in chilly Britain assemble on a neighborhood street to live out the fantasy they watched in Christmas movies growing up- door to door caroling!\nThis is a heart-felt, fully improvised narrative Christmas musical from pro company, PopRox once again taking the stage this Christmas at BATS.\nOur carolers will create new Christmas songs on the spot as they travel between houses on a quiet English street.\nDealing with the cold, their relationships and all those gooey feelings around Christmas, especially when you're far away from home.\nIt's a heartwarming and hilarious night of improv and Christmas music from your favourite Wellington improv troupe, celebrating their 5th year as a company!",
+  "eventType": "Kids & Parents",
+  "long_description": "Roll up to our last RAW CIRCUS of the year, themed to a Kiwi summer holiday! Throw on your good jandals - this will be a night to remember. RAW is The Circus Hub\u2019s student showcase show (also featuring some of our trainers); you can expect aerial silks, trapeze, balancing acts and more!\n\nVenue: The Circus Hub, 11 Hutchison Road, Newtown\nDate: 5 December\nDoors open: 7:00pm\nShow starts: 7:30pm\n\nFamily friendly\nEntry by donation (Cash & eftpos accepted)\nFree parking\nBake sale",
+  "description": "Roll up to our last RAW CIRCUS of the year, themed to a Kiwi summer holiday!\nThrow on your good jandals - this will be a night to remember.\nRAW is The Circus Hub\u2019s student showcase show (also featuring some of our trainers); you can expect aerial silks, trapeze, balancing acts and more!\nVenue: The Circus Hub, 11 Hutchison Road, Newtown Date: 5 December Doors open: 7:00pm Show starts: 7:30pm Family friendly Entry by donation (Cash & eftpos accepted) Free parking Bake sale",
   "labels": []
 },
 ]

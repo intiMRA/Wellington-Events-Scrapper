@@ -56,14 +56,28 @@ class EventFinderScrapper:
         goto_with_retry(page, url)
         # Existence-check with .count() (instant) instead of try/except on an action, which
         # would auto-wait the full timeout before failing.
-        title_locator = page.locator(".value-title")
+        title_locator = page.locator(".listing-title")
         if not title_locator.count():
             return None
         title: str = title_locator.first.inner_text()
-        venue_locator = page.locator(".venue")
-        venue: str = venue_locator.first.inner_text() if venue_locator.count() else ""
-        dates = EventFinderScrapper.get_all_event_dates(url, page)
-        description_locator = page.locator(".description")
+        venue_name = page.locator("[class*='venue-name']")
+        venue_address = page.locator(".adr")
+        venue: str = venue_name.first.inner_text() + ", " + venue_address.first.inner_text()
+        if page.locator("[class*='list-sessions-upcoming']").count():
+            if page.locator("[class*='btn-outline-primary jsAllSessions']").count():
+                page.locator("[class*='btn-outline-primary jsAllSessions']").first.click()
+                sleep(random.uniform(1, 2))
+            date_items = page.locator("[class*='dt-start']").all()
+            dates = []
+            for item in date_items:
+                date_parts = item.get_attribute("datetime").split(", ")
+                date_string = date_parts[0] + " " + date_parts[1].split("-")[0].split("–")[0]
+                dates.append(parser.parse(date_string))
+        else:
+            date_string = page.locator(".date").first.inner_text().split(" - ")[0]
+            dates = [parser.parse(date_string)]
+
+        description_locator = page.locator("#eventDescription")
         description: str = description_locator.first.inner_text() if description_locator.count() else ""
         image_locator = page.locator(".photo")
         image_url: str = image_locator.first.evaluate("photo => photo.src") if image_locator.count() else ""
@@ -78,53 +92,6 @@ class EventFinderScrapper:
             source=ScraperName.EVENT_FINDER,
             event_type=category if category else "Other",
             description=description)
-
-    @staticmethod
-    def get_all_event_dates(url: str, page: Page) -> List[datetime]:
-        date_objects: List[datetime] = []
-        if page.get_by_text("HTTP").count():
-            sleep(2)
-            goto_with_retry(page, url)
-        show_more = page.locator(".show-more")
-        if show_more.count():
-            show_more.first.click()
-        date_table = page.locator(".sessions-info")
-        for _ in range(3):
-            if date_table.count():
-                break
-            sleep(1)
-        if not date_table.count():
-            return date_objects
-        dates: List[Locator] = date_table.first.locator("time").all()
-        for date in dates:
-            date_string = date.get_attribute("datetime")
-            if not date_string:
-                continue
-            try:
-                # datetime 2024-08-01, 09:00–13:00
-                full_string = date_string
-                date_string = date_string.split(",")[0]
-                if len(date_string.split("–")) > 1:
-                    start, last = date_string.split("–")
-                    hour = full_string.split(",")[-1].split("–")[0]
-                    start += " " + hour
-                    last += " " + hour
-                    Logger.debug(f"start: {start} end: {last}")
-                    start_date_obj = parser.parse(start)
-                    end_date_obj = parser.parse(last)
-
-                    start_date_obj = DateFormatting.replace_year(start_date_obj)
-
-                    end_date_obj = DateFormatting.replace_year(end_date_obj)
-                    date_objects = list(DateFormatting.create_range(start_date_obj, end_date_obj))
-                else:
-                    date_string = date_string + " " + full_string.split(",")[-1].split("–")[0]
-                    date_obj = parser.parse(date_string)
-                    date_obj = DateFormatting.replace_year(date_obj)
-                    date_objects.append(date_obj)
-            except Exception as e:
-                Logger.error(f"date parse failed for {url}: {e}")
-        return date_objects
 
     @staticmethod
     def get_urls(page: Page, previous_urls: Set[str], urls_file: TextIO) -> Set[Tuple[str, str]]:

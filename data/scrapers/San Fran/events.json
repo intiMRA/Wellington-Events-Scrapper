@@ -1,85 +1,5 @@
 [
 {
-  "id": "Buckshot-San Fran, Wellington-San Fran",
-  "name": "Buckshot",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/x/q/a/bc827817-532e-4987-aa8f-ad4a1348ea4d.png",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-02-00:00"
-  ],
-  "displayDate": "Wed 02 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/buckshot-with-sidney-phillips-and-oscar18-tickets-ae1688826",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "Allegra Krieger-San Fran, Wellington-San Fran",
-  "name": "Allegra Krieger",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/t/e/h/0f55ee2d-4290-4088-b71e-a6d335dc2b91.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-03-00:00"
-  ],
-  "displayDate": "Thu 03 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/allegra-krieger-tickets-ae1702802",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "Park Rd-San Fran, Wellington-San Fran",
-  "name": "Park Rd",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/a/g/e/391e889c-4abb-4819-a9b4-fc82e3f2b6ef.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-04-00:00"
-  ],
-  "displayDate": "Fri 04 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/park-rd-tickets-ae1339523",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
-  "id": "Chop Shop-San Fran, Wellington-San Fran",
-  "name": "Chop Shop",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/m/r/a/3d0093f6-9402-48f1-9ce6-f50f2e84acd4.png",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-04-00:00"
-  ],
-  "displayDate": "Fri 04 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/chop-shop-tickets-ae1714897",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "",
-  "description": "",
-  "labels": []
-},
-{
   "id": "Call Me Maybe 2000s 2010s Party Wellington-San Fran, Wellington-San Fran",
   "name": "Call Me Maybe 2000s 2010s Party Wellington",
   "imageUrl": "https://dynamicmedia.livenationinternational.com/g/w/y/a5e8b2bc-dd3e-490b-a3ed-fab5bf4fe6a8.png",
@@ -180,6 +100,26 @@
   "labels": []
 },
 {
+  "id": "La Latina XL-San Fran, Wellington-San Fran",
+  "name": "La Latina XL",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/v/y/u/17626697-14dd-4e3b-8217-bea27931b2fc.png",
+  "venue": "San Fran, Wellington",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2026-12-18-00:00"
+  ],
+  "displayDate": "Fri 18 Dec",
+  "url": "https://www.sanfran.co.nz/all-events/la-latina-xl-tickets-ae1502083",
+  "source": "San Fran",
+  "eventType": "Music & Concerts",
+  "long_description": "",
+  "description": "",
+  "labels": []
+},
+{
   "id": "Recloose with Special Guests Benny Salvador-San Fran, Wellington-San Fran",
   "name": "Recloose with Special Guests Benny Salvador",
   "imageUrl": "https://dynamicmedia.livenationinternational.com/v/k/a/2ab67263-7c49-45f2-88d6-144fadc3a359.jpg",
@@ -193,6 +133,26 @@
   ],
   "displayDate": "Sat 19 Dec",
   "url": "https://www.sanfran.co.nz/all-events/recloose-tickets-ae1710833",
+  "source": "San Fran",
+  "eventType": "Music & Concerts",
+  "long_description": "",
+  "description": "",
+  "labels": []
+},
+{
+  "id": "The Todd Rundgren NZ Tour-San Fran, Wellington-San Fran",
+  "name": "The Todd Rundgren NZ Tour",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/Media/u/p/p/c9ab43fe-f3c8-4695-b6a9-a7f93a9bc0b0.jpg",
+  "venue": "San Fran, Wellington",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-01-07-00:00"
+  ],
+  "displayDate": "Thu 07 Jan",
+  "url": "https://www.sanfran.co.nz/all-events/todd-rundgren-tickets-ae27896",
   "source": "San Fran",
   "eventType": "Music & Concerts",
   "long_description": "",

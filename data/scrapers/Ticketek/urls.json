@@ -1,4 +1,8 @@
 [
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=NRLPARK27",
+  "Sports"
+],
+[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=ROCPARKU27",
   "Sports"
 ],
@@ -23,11 +27,11 @@
   "Concerts"
 ],
 [
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOSEGON27",
   "Concerts"
 ],
 [
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOSEGON27",
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
   "Concerts"
 ],
 [
@@ -55,7 +59,15 @@
   "Concerts"
 ],
 [
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
+  "Concerts"
+],
+[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=BENIAN2027",
+  "Concerts"
+],
+[
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=RUSSIANC27",
   "Concerts"
 ],
 [
@@ -64,10 +76,6 @@
 ],
 [
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOHNSPLI27",
-  "Concerts"
-],
-[
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
   "Concerts"
 ],
 [
@@ -75,6 +83,10 @@
   "Theatre & Arts"
 ],
 [
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=NRLPARK27",
+  "Sports"
+],
+[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=ROCPARKU27",
   "Sports"
 ],
@@ -99,11 +111,11 @@
   "Concerts"
 ],
 [
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOSEGON27",
   "Concerts"
 ],
 [
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOSEGON27",
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
   "Concerts"
 ],
 [
@@ -131,7 +143,15 @@
   "Concerts"
 ],
 [
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
+  "Concerts"
+],
+[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=BENIAN2027",
+  "Concerts"
+],
+[
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=RUSSIANC27",
   "Concerts"
 ],
 [
@@ -140,10 +160,6 @@
 ],
 [
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOHNSPLI27",
-  "Concerts"
-],
-[
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
   "Concerts"
 ],
 [
@@ -156,6 +172,10 @@
 ],
 [
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=PHXMEM427",
+  "Other"
+],
+[
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=NRLPARK27",
   "Other"
 ],
 [
@@ -187,10 +207,6 @@
   "Other"
 ],
 [
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
-  "Other"
-],
-[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=TINARI2027",
   "Other"
 ],
@@ -204,6 +220,10 @@
 ],
 [
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=BILMURI26",
+  "Other"
+],
+[
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=QUEENMAG27",
   "Other"
 ],
 [
@@ -239,7 +259,15 @@
   "Other"
 ],
 [
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
+  "Other"
+],
+[
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=BENIAN2027",
+  "Other"
+],
+[
+  "https://premier.ticketek.co.nz/shows/show.aspx?sh=RUSSIANC27",
   "Other"
 ],
 [
@@ -248,10 +276,6 @@
 ],
 [
   "https://premier.ticketek.co.nz/shows/show.aspx?sh=JOHNSPLI27",
-  "Other"
-],
-[
-  "https://premier.ticketek.co.nz/shows/show.aspx?sh=OSEES2027",
   "Other"
 ],
 [
