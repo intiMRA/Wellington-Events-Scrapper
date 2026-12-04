@@ -2,6 +2,7 @@ import math
 import random
 from typing import Optional, Set, List, Any, Dict, Tuple
 
+from util import CurrentFestivals
 from util import FileNames
 from model.Buger import Burger
 from model.EventInfo import EventInfo
@@ -208,6 +209,10 @@ class WoapScrapper:
 
         filter_response = requests.post(filters_url, headers=headers, data=json.dumps(data)).json()
         ids = filter_response["ids"]
+        if not ids:
+            # The search returns no ids once the festival season has ended.
+            print("no WOAP burgers listed, skipping Burger Wellington")
+            return
         batches = []
         batch: List[str] = []
         for i in range(0, len(ids)):
@@ -308,6 +313,13 @@ class WoapScrapper:
                 "proteins": sorted(list(proteins))
             }
         }
+        CurrentFestivals.CURRENT_FESTIVALS.append("BurgerWellington")
+        CurrentFestivals.CURRENT_FESTIVALS_DETAILS.append({
+            "id": "BurgerWellington",
+            "name": "BurgerWellington",
+            "icon": "burger",
+            "url": "https://raw.githubusercontent.com/intiMRA/Wellington-Events-Scrapper/refs/heads/main/burgers.json"
+        })
         with open(FileNames.BURGERS_COPY, mode="w") as cpy:
             with open(FileNames.BURGERS, mode="r") as f:
                 cpy.write(f.read())

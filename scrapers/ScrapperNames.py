@@ -1,4 +1,3 @@
-from datetime import datetime
 from enum import StrEnum
 
 
@@ -22,8 +21,6 @@ class ScraperName(StrEnum):
     FRINGE = "Fringe"
     Mangaroa = "Mangaroa"
 
-
-now = datetime.now()
 ALL_SCRAPER_NAMES: list[ScraperName] = [
     ScraperName.EVENT_BRITE,
     ScraperName.WELLINGTON_HIGH_SCHOOL,
@@ -42,7 +39,5 @@ ALL_SCRAPER_NAMES: list[ScraperName] = [
     ScraperName.ROXY,
     ScraperName.WELLINGTON_HERITAGE_FESTIVAL,
     ScraperName.FRINGE,
+    ScraperName.WOAP,
 ]
-
-if now.month <= 8 or now.month >= 6:
-    ALL_SCRAPER_NAMES.append(ScraperName.WOAP)
