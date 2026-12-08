@@ -8,17 +8,21 @@ training pool (the leakage this module was created to eliminate).
 
 Split protocol (fixed ``RANDOM_SEED``, balanced per class, group-aware + append-stable):
 * filter rows to the 16 canonical ``EventCategory`` labels (drops junk like ``Ignore``),
-* dedup by exact description/title,
+* dedup by exact description/title; among copies the one the manifest already assigned
+  wins (held-out first) and the survivors are sorted, so the row order of
+  ``generated_data.json`` has no effect on the split,
 * GROUP near-duplicates (same event scraped from multiple sources / recurring weekly
   events): rows with identical digit-masked signature OR char_wb(2,5) cosine >=
   ``NEAR_DUP_SIM`` are unioned into one group. Only rows with NO near-twin in the whole pool
   (singleton groups) are eligible for the held-out sets; every row that has a twin goes to
-  the training pool. This kills the near-duplicate leak that exact-string dedup misses.
+  the training pool, unless its group holds a pinned held-out row (see below). This kills the near-duplicate leak that exact-string dedup misses.
 * carve ``TEST_FRACTION`` and ``VALIDATION_FRACTION`` of the smallest class per class from
   those singleton rows into balanced test/validation sets; the remainder is the training pool.
 * APPEND-STABLE: assignments are persisted to ``assignment_manifest.json`` (signature ->
   split) and honoured on rebuild, so as the pool grows no held-out row ever migrates into
   training — the test set stays genuinely unseen across the continual retrain loop.
+* A pinned held-out row that later gains a near-twin keeps its place; the twins are left out
+  of every split, so the pin never turns into a train/held-out straddle.
 
 TF-IDF is fit on the training pool ONLY; validation/test are transformed with it. The
 module builds the splits on first import (or when ``REGENERATE`` is set / files are
@@ -59,6 +63,17 @@ class ModelChoice(StrEnum):
     NN = "NN"    # tokenizer + padded sequences + Keras
 
 
+class Split(StrEnum):
+    TEST = "test"
+    VALIDATION = "validation"
+    TRAINING = "training"
+
+
+# Dedup preference among same-description/title copies, by the split the manifest gave them.
+_DEDUP_RANK: Dict[Split, int] = {Split.TEST: 0, Split.VALIDATION: 0, Split.TRAINING: 1}
+_DEDUP_RANK_UNASSIGNED = 2
+
+
 MODEL_CHOICE = ModelChoice.LR
 # Rich surrogate features for the LR path: word (1,2)-grams + char_wb (2,5)-grams (sublinear, min_df=2)
 # scored with a LinearSVC. On the clean split this lifts held-out accuracy from ~0.71 (word-2000 unigram +
@@ -97,22 +112,25 @@ training_groups_file_name = os.path.join(_splits_dir, "training_group_ids.json")
 manifest_file_name = os.path.join(_splits_dir, "assignment_manifest.json")
 
 
-def _load_labelled() -> List[Dict[str, Any]]:
-    """Load generated_data.json, drop skipped/unlabelled rows and non-canonical labels,
-    and dedup by description and by title (first comma-separated token)."""
-    with open(paths.data_path("training/generated_data.json"), mode="r") as f:
-        data = json.loads(f.read())
+def _load_manifest() -> Dict[str, Split]:
+    if not os.path.exists(manifest_file_name):
+        return {}
+    with open(manifest_file_name, mode="r") as f:
+        return {sig: Split(value) for sig, value in json.loads(f.read()).items()}
 
-    kept: List[Dict[str, Any]] = []
-    dropped: Dict[str, int] = {}
+
+def _dedup(rows: List[Dict[str, Any]], manifest: Dict[str, Split]) -> List[Dict[str, Any]]:
+    """Keep one row per description and per title (first comma-separated token). Among
+    copies the manifest-assigned one wins (held-out, then training, then unassigned), ties
+    going to the smaller (description, label). The result is sorted by description, so neither the
+    winners nor their order depend on the row order of the input."""
+    def rank(d: Dict[str, Any]) -> int:
+        split = manifest.get(_signature(d["description"]))
+        return _DEDUP_RANK_UNASSIGNED if split is None else _DEDUP_RANK[split]
+
     seen: set = set()
-    for d in data:
-        if d.get("skip", False) or "label" not in d:
-            continue
-        label = d["label"]
-        if label not in CANONICAL_LABELS:
-            dropped[label] = dropped.get(label, 0) + 1
-            continue
+    kept: List[Dict[str, Any]] = []
+    for d in sorted(rows, key=lambda d: (rank(d), d["description"], d["label"])):
         description = d["description"]
         title = description.split(",")[0]
         if description in seen or title in seen:
@@ -120,10 +138,29 @@ def _load_labelled() -> List[Dict[str, Any]]:
         seen.add(description)
         seen.add(title)
         kept.append(d)
+    return sorted(kept, key=lambda d: d["description"])
+
+
+def _load_labelled(manifest: Dict[str, Split]) -> List[Dict[str, Any]]:
+    """Load generated_data.json, drop skipped/unlabelled rows and non-canonical labels,
+    and dedup by description and by title."""
+    with open(paths.data_path("training/generated_data.json"), mode="r") as f:
+        data = json.loads(f.read())
+
+    canonical: List[Dict[str, Any]] = []
+    dropped: Dict[str, int] = {}
+    for d in data:
+        if d.get("skip", False) or "label" not in d:
+            continue
+        label = d["label"]
+        if label not in CANONICAL_LABELS:
+            dropped[label] = dropped.get(label, 0) + 1
+            continue
+        canonical.append(d)
 
     if dropped:
         print(f"[dataset] dropped non-canonical labels: {dropped}")
-    return kept
+    return _dedup(canonical, manifest)
 
 
 _RE_DIGIT = re.compile(r"\d+")
@@ -183,20 +220,29 @@ def _near_dup_groups(descs: List[str]) -> np.ndarray:
     return np.array([find(i) for i in range(n)])
 
 
+def _held_out_group_owners(data: List[Dict[str, Any]], manifest: Dict[str, Split]) -> Dict[int, Split]:
+    """Near-dup group id -> the held-out split that owns the group, for every group holding
+    a pinned held-out row. Test outranks validation when a group holds both."""
+    owners: Dict[int, Split] = {}
+    for d in data:
+        pinned = manifest.get(d["_sig"])
+        if pinned == Split.TEST or (pinned == Split.VALIDATION and d["_grp"] not in owners):
+            owners[d["_grp"]] = pinned
+    return owners
+
+
 def build_splits() -> None:
     """Draw the balanced, group-aware, append-stable 3-way split and write the split files."""
     os.makedirs(_splits_dir, exist_ok=True)
-    data = _load_labelled()
+    manifest = _load_manifest()
+    data = _load_labelled(manifest)
     comp = _near_dup_groups([d["description"] for d in data])
     group_size = Counter(comp.tolist())
     for d, c in zip(data, comp):
         d["_grp"] = int(c)
         d["_sig"] = _signature(d["description"])
 
-    manifest: Dict[str, str] = {}
-    if os.path.exists(manifest_file_name):
-        with open(manifest_file_name, mode="r") as f:
-            manifest = json.loads(f.read())
+    owners = _held_out_group_owners(data, manifest)
 
     random.seed(RANDOM_SEED)
     random.shuffle(data)
@@ -216,12 +262,16 @@ def build_splits() -> None:
     validation: List[Dict[str, Any]] = []
     training: List[Dict[str, Any]] = []
     short: Dict[str, int] = {}
+    twins_left_out = 0
     for label, rows in by_class.items():
-        # Append-stability: rows whose signature was already assigned keep that split.
-        forced_test = [d for d in rows if manifest.get(d["_sig"]) == "test"]
-        forced_val = [d for d in rows if manifest.get(d["_sig"]) == "validation"]
+        # Append-stability: rows whose signature was already assigned keep that split, as
+        # long as that split owns their near-dup group.
+        forced_test = [d for d in rows if manifest.get(d["_sig"]) == Split.TEST]
+        forced_val = [d for d in rows if manifest.get(d["_sig"]) == Split.VALIDATION
+                      and owners[d["_grp"]] == Split.VALIDATION]
         forced_ids = {id(d) for d in forced_test + forced_val}
-        rest = [d for d in rows if id(d) not in forced_ids]
+        rest = [d for d in rows if id(d) not in forced_ids and d["_grp"] not in owners]
+        twins_left_out += len(rows) - len(forced_ids) - len(rest)
         # Only singletons (no near-twin anywhere in the pool) may enter the held-out sets;
         # any row that shares a near-duplicate group is routed to training.
         singles = [d for d in rest if group_size[d["_grp"]] == 1]
@@ -255,11 +305,11 @@ def build_splits() -> None:
     # Refresh the append-stability manifest: held-out assignments are authoritative and
     # sticky; training rows only fill signatures not already claimed by a held-out row.
     for d in test:
-        manifest[d["_sig"]] = "test"
+        manifest[d["_sig"]] = Split.TEST
     for d in validation:
-        manifest[d["_sig"]] = "validation"
+        manifest[d["_sig"]] = Split.VALIDATION
     for d in training:
-        manifest.setdefault(d["_sig"], "training")
+        manifest.setdefault(d["_sig"], Split.TRAINING)
 
     def _clean(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         return [{k: v for k, v in d.items() if k not in ("_grp", "_sig")} for d in rows]
@@ -279,7 +329,9 @@ def build_splits() -> None:
           f"test={len(test)} (test/val {test_n}/{val_n} per class over {len(by_class)} classes); "
           f"balanced seed={len(seed_indices)}")
     print(f"[dataset] near-dup groups: {multi} multi-row groups covering {in_multi} rows "
-          f"(all routed to training); {len(group_size)} groups total over {len(data)} rows")
+          f"(routed to training, or left out when a twin is held out); "
+          f"{len(group_size)} groups total over {len(data)} rows")
+    print(f"[dataset] near-twins of held-out rows left out of every split: {twins_left_out}")
 
 
 def load_split(path: str) -> List[Dict[str, Any]]:
