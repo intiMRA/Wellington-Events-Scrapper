@@ -6,9 +6,16 @@ from collections import Counter
 from util import paths
 
 GENERATED_FILE = paths.data_path("training/generated_data.json")
-skip_strings = [
-    "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket",
-    "BOK JOL WELLINGTON 2025, Age restriction. Under 18 only allowed with parents or legal guardian."
+MIN_DESCRIPTION_CHARS = 110
+# Text a ticketing site appends to every listing. It says nothing about the event, so it does not
+# count towards the minimum length. Matched with any whitespace between the words.
+BOILERPLATE = [
+    "All Tickets are Mobile Ticket Only. Mobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket",
+]
+_BOILERPLATE_PATTERNS = [re.compile(r"\s+".join(re.escape(word) for word in text.split())) for text in BOILERPLATE]
+# A row containing one of these is not a usable event description at all.
+JUNK_MARKERS = [
+    "BOK JOL WELLINGTON 2025, Age restriction. Under 18 only allowed with parents or legal guardian.",
 ]
 
 you_may_like_regex = "You may also like the following events from"
@@ -21,6 +28,15 @@ def clean_data(key: str, events):
         description = description.split(you_may_like_regex)[0]
         description = description.split(also_check_out_regex)[0]
         e[key] = description
+
+
+def should_skip(description: str) -> bool:
+    """True when a row is junk or has too little text of its own to learn a category from."""
+    if any(marker in description for marker in JUNK_MARKERS):
+        return True
+    for pattern in _BOILERPLATE_PATTERNS:
+        description = pattern.sub("", description)
+    return len(description) < MIN_DESCRIPTION_CHARS
 
 
 def generate_kid_friendly():
@@ -65,15 +81,11 @@ def generate_data():
     data = sorted(data, key=lambda k: k["description"])
     data = sorted(data, key=lambda k: k["label"])
     for entry in data:
-        should_skip = False
-        for skip_string in skip_strings:
-            description = entry["description"]
-            if (len(description) < 110
-                    or skip_string in description
-                    or len(re.sub(skip_string, "", description)) < 110):
-                should_skip = True
-                break
-        entry["skip"] = should_skip
+        skip = should_skip(entry["description"])
+        if entry.get("skip", False) and not skip:
+            # A row skipped until now was never reviewed: its label is still the scraper's.
+            entry["new"] = True
+        entry["skip"] = skip
 
     with open(GENERATED_FILE, mode="w") as out:
         json.dump(data, out, indent=2)
