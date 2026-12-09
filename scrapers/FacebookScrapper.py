@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from dateutil.relativedelta import relativedelta
 from typing import Any, Collection, List, Optional, Set, Tuple, TextIO
-from playwright.sync_api import sync_playwright, Page
+from playwright.sync_api import sync_playwright, Locator, Page
 from util.PlaywrightUtils import goto_with_retry, launch_stealth, human_delay, stealth_page
 from util.Logger import Logger
 
@@ -87,6 +87,16 @@ class FacebookScrapper:
         return []
 
     @staticmethod
+    def read_expanded_description(info: Locator) -> Optional[str]:
+        """The expanded description, or None when it is not expanded. "See less" is a button inside
+        the span that holds the description, so the text is read from that span, not the button."""
+        see_less = info.get_by_text("See less", exact=True)
+        if not see_less.count():
+            return None
+        description = see_less.first.locator("xpath=ancestor::span[1]").inner_text()
+        return re.sub(r"\s*See less\s*$", "", description)
+
+    @staticmethod
     def get_event(url: str, category: str, page: Page, banned_file: TextIO) -> Optional[EventInfo]:
         goto_with_retry(page, url)
         sleep(random.randint(1, 3))
@@ -110,17 +120,11 @@ class FacebookScrapper:
         if info.get_by_role("button", name="See more").count():
             info.get_by_role("button", name="See more").first.click()
         human_delay(page)
-        if info.get_by_text("See less").count():
-            long_desc = info.get_by_text("See less").first.inner_text()
-        else:
+        long_desc = FacebookScrapper.read_expanded_description(info)
+        if long_desc is None:
             json.dump(url, banned_file, indent=2)
             banned_file.write(",\n")
             raise Exception("No see less button")
-
-        if "..." in long_desc:
-            long_desc = "\n".join(long_desc.split("\n")[0:-2])
-        else:
-            long_desc = re.sub(r"See less", "", long_desc)
         address = info.locator("[aria-label='Location information for this event']")
         venue = address.first.inner_text().split("\n")[-1] if address.count() else ""
         image_url = page.locator("[data-imgperflogname='profileCoverPhoto']").first.evaluate(

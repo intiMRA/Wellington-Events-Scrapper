@@ -122,7 +122,7 @@ _CATEGORY_MAPPING: dict[str, EventCategory] = {
     "Film & Media": EventCategory.FILM_AND_MEDIA,
     "Music & Concerts": EventCategory.MUSIC_AND_CONCERTS,
     "Classes & Workshops": EventCategory.CLASSES_AND_WORKSHOPS,
-    "Business & Networking": EventCategory.OTHER,
+    "Business & Networking": EventCategory.BUSINESS_AND_NETWORKING,
     "Auto, Boat & Air": EventCategory.OTHER,
     "Experiences": EventCategory.OTHER,
     "Cycling": EventCategory.SPORTS_AND_FITNESS,
@@ -229,6 +229,8 @@ _CATEGORY_MAPPING: dict[str, EventCategory] = {
     "Market": EventCategory.MARKETS_AND_FAIRS,
     "Other": EventCategory.OTHER,
 }
+# EventInfo.from_dict re-maps the stored category on every reload, so a canonical value must map to itself.
+_CATEGORY_MAPPING.update({category.value: category for category in EventCategory})
 
 
 class CategoryMapping:

@@ -70,7 +70,7 @@ class EventFinderScrapper:
             date_items = page.locator("[class*='dt-start']").all()
             dates = []
             for item in date_items:
-                date_parts = item.get_attribute("datetime").split(", ")
+                date_parts = (item.get_attribute("datetime") or "").split(", ")
                 date_string = date_parts[0] + " " + date_parts[1].split("-")[0].split("–")[0]
                 dates.append(parser.parse(date_string))
         else:
