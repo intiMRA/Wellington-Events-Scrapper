@@ -8,14 +8,14 @@
 # WARM-START (anchor + forced finalist + gen-0 injection) — the subsets protected against regression:
 #   ga_output        = the deployed curation
 #   ga_output_backup = the one deploy rotated out
-# Each is mapped onto the current pool by (description,label), so a file holding stale holdout rows is
-# harmless here — build_prev_masks drops anything not in the pool. It is NOT harmless for
+# Each is mapped onto the current pool by description; the pool supplies the label, so rows relabelled
+# since the file was written stay in. A file holding stale holdout rows is harmless here —
+# build_prev_masks drops anything not in the pool. It is NOT harmless for
 # cnn_eval_subset.py, which aborts on such a file; re-filter before any eval.
 #
-# SEED-ONLY sources get gen-0 injection ONLY. A warm-start entry is three things at once, and the anchor
-# role is not free: the CNN floor is the ELEMENTWISE MAX of the anchors' per-class recall, so every extra
-# anchor can only RAISE the floor and silently tighten the gate. Use SAGA_SEED_ONLY_FROM for subsets you
-# want the search to explore FROM rather than ones you are protecting.
+# The FIRST warm-start source is the deployed curation and alone sets the recall floors. SEED-ONLY sources
+# get gen-0 injection ONLY: they are not anchors and not forced finalists. Use SAGA_SEED_ONLY_FROM for
+# subsets you want the search to explore FROM rather than ones you are protecting.
 #
 # GEN=30 IS DELIBERATE — do not cut it to save wall-clock. Across three cycles the winning generation was
 # 0, then 23, then none at all. One cycle's champion was displaced into the archive only at gen 23 and
@@ -33,7 +33,20 @@ export PYTHONPATH=$PWD RICH_FEATURES=0
 export SAGA_POP=40 SAGA_GEN=30 SAGA_CNN_EPOCHS=10
 export SAGA_WARMSTART_FROM=ga_output,ga_output_backup
 export SAGA_ANCHOR_SEEDS=42,7,123   # anchors seed-averaged so the floor is not one noisy run
-export SAGA_DEPLOY=1                # gated on `replaced`: a prev_* champion writes nothing
+export SAGA_DEPLOY=${SAGA_DEPLOY:-1}   # gated on `replaced`: a prev_* champion writes nothing; SAGA_DEPLOY=0 to decide by hand
+# Seconds allowed for the whole run. Cycles have taken ~18 h, and the 9 Dec 2026 run was on course for ~25 h
+# on a busy machine; 40 h leaves headroom over the slowest seen.
+saga_timeout=${SAGA_TIMEOUT:-144000}
 echo "=== SAGA start $(date '+%d/%m %H:%M') ==="
-.venv/bin/python -u run_saga.py
+# perl's alarm survives the exec, so the run itself is killed (SIGALRM, status 142) at the limit. It is a
+# single process, so there is no process tree to reap.
+perl -e 'alarm shift; exec @ARGV' $saga_timeout .venv/bin/python -u run_saga.py
+saga_status=$?
+if (( saga_status == 142 )); then
+  echo "=== SAGA TIMED OUT after ${saga_timeout}s $(date '+%d/%m %H:%M'); the last [saga] line above is where it was ==="
+  exit 1
+elif (( saga_status != 0 )); then
+  echo "=== SAGA FAILED (exit $saga_status) $(date '+%d/%m %H:%M') ==="
+  exit $saga_status
+fi
 echo "=== SAGA end $(date '+%d/%m %H:%M') ==="
