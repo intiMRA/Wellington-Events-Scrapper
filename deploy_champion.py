@@ -1,8 +1,10 @@
 """Deploy a SAGA champion: turn `saga_champion_rows.json` (written by run_saga.py) into the
 files the CNN trains on and the next SAGA loop warm-starts from.
 
-    data/training/ga_output.json           = champion rows (training-pool subset)     -> SAGA_WARMSTART_FROM=ga_output
-    data/training/ga_output_combined.json  = champion rows + validation + test rows   -> TextClassifier(use_ga=True)
+    data/training/ga_output.json           = champion rows (training-pool subset)     -> SAGA_WARMSTART_FROM=ga_output,
+                                                                                         TextClassifier train
+    data/training/ga_output_combined.json  = champion rows + validation + test rows   -> the tracked record of
+                                                                                         what was deployed
 
 Previous versions are rotated to `ga_output_backup.json` / `ga_output_combined_backup.json` first.
 Replaces the writer that lived in classification/DataCreator.py (deleted 13 Sep 2026).
@@ -17,13 +19,15 @@ import json
 import os
 import shutil
 import sys
+from typing import Any, Dict, List
 
 from classification import Dataset as ds
-from util import paths
+from classification import TextClassifier
+from util import FileNames, paths
 
 CHAMP_ROWS = paths.data_path("training/saga_champion_rows.json")
 CHAMP_MASK = paths.data_path("training/saga_champion_mask.npy")
-GA_OUTPUT = paths.data_path("training/ga_output.json")
+GA_OUTPUT = FileNames.GA_OUTPUT
 GA_OUTPUT_BACKUP = paths.data_path("training/ga_output_backup.json")
 GA_COMBINED = paths.data_path("training/ga_output_combined.json")
 GA_COMBINED_BACKUP = paths.data_path("training/ga_output_combined_backup.json")
@@ -35,7 +39,15 @@ def _rotate_backup(path: str, backup_path: str) -> None:
         shutil.copy(path, backup_path)
 
 
-def load_champion_rows(from_mask: bool) -> list:
+def _write_json(path: str, payload: List[Dict[str, Any]]) -> None:
+    """Replace `path` in one step, so an interrupted deploy never leaves a truncated file."""
+    temporary = f"{path}.tmp"
+    with open(temporary, "w") as f:
+        json.dump(payload, f, indent=2)
+    os.replace(temporary, path)
+
+
+def load_champion_rows(from_mask: bool) -> List[Dict[str, Any]]:
     if from_mask:
         import numpy as np
         mask = np.load(CHAMP_MASK)
@@ -50,13 +62,22 @@ def load_champion_rows(from_mask: bool) -> list:
 
 def main() -> None:
     rows = load_champion_rows("--from-mask" in sys.argv)
+    held_out = ds.load_split(ds.validation_file_name) + ds.load_split(ds.test_file_name)
+    try:
+        TextClassifier.check_subset_matches_split(rows, ds.load_split(ds.training_file_name), held_out)
+    except TextClassifier.StaleSubsetError as error:
+        raise SystemExit(f"champion rows do not match the current split: {error}; nothing deployed. "
+                         f"Re-run SAGA on the current split.") from error
+    if os.path.exists(GA_OUTPUT):
+        with open(GA_OUTPUT) as f:
+            if json.load(f) == rows:
+                print("[deploy] champion is already deployed; nothing rotated or written")
+                return
     _rotate_backup(GA_OUTPUT, GA_OUTPUT_BACKUP)
     _rotate_backup(GA_COMBINED, GA_COMBINED_BACKUP)
-    with open(GA_OUTPUT, "w") as f:
-        json.dump(rows, f, indent=2)
-    combined = rows + ds.load_split(ds.validation_file_name) + ds.load_split(ds.test_file_name)
-    with open(GA_COMBINED, "w") as f:
-        json.dump(combined, f, indent=2)
+    _write_json(GA_OUTPUT, rows)
+    combined = rows + held_out
+    _write_json(GA_COMBINED, combined)
     print(f"[deploy] ga_output.json={len(rows)} rows  ga_output_combined.json={len(combined)} rows "
           f"(prev versions -> *_backup.json)")
 

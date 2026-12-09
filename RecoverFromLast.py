@@ -63,9 +63,10 @@ for file in FileUtils.all_event_file_names():
             print("-" * 100)
 
 print(f"classifying {len(data)} events...")
-TextClassifier.classify_events(data)
+classifier_model_id = TextClassifier.classify_feed(data)
 
 FileUtils.write_to_events_file(data)
+FileUtils.write_classifier_model_applied(classifier_model_id)
 
 Logger.divider()
 Logger.table(["scraper", "new events"],

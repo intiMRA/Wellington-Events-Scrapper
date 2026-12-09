@@ -25,9 +25,10 @@ for scrapper_name in ScrapperNames.ALL_SCRAPER_NAMES:
 
 Logger.set_source("")
 Logger.info(f"classifying {len(data)} events...")
-TextClassifier.classify_events(data)
+classifier_model_id = TextClassifier.classify_feed(data)
 
 FileUtils.write_to_events_file(data)
+FileUtils.write_classifier_model_applied(classifier_model_id)
 
 Logger.divider()
 Logger.table(["scraper", "new events"],

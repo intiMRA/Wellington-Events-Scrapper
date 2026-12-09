@@ -92,7 +92,7 @@ train_from_manual_training_files()
 ### 4. Classify Events
 
 ```python
-labels = predict_from_file("generated_data.json", update_labels=True)
+labels = predict_from_file("generated_data.json", update_labels=False)
 ```
 
 ## Architecture
@@ -288,7 +288,7 @@ should_train = True
 train_from_manual_training_files()
 
 # Prediction
-labels = predict_from_file("generated_data.json", update_labels=True)
+labels = predict_from_file("generated_data.json", update_labels=False)
 ```
 
 ## Training-Set Curation: SAGA (`run_saga.py`)
@@ -321,8 +321,8 @@ PyGAD `DataCreator.py` and the standalone `tribes_ga` runner were removed in Sep
    the champion *is* the deployed curation and deploy is a no-op.
 6. **Deploy** (`deploy_champion.py`, run automatically at the end unless `SAGA_DEPLOY=0`): rotates the
    current `ga_output.json` / `ga_output_combined.json` to `*_backup.json`, then writes the champion as
-   `ga_output.json` (next warm start) and `ga_output_combined.json` (champion + validation + test, what
-   `TextClassifier` trains on).
+   `ga_output.json` (next warm start, and what `TextClassifier` trains on) and `ga_output_combined.json`
+   (champion + validation + test, the tracked record of the deployment).
 
 ### Running it
 
@@ -331,7 +331,7 @@ cd Wellington-Events-Scrapper
 python -m classification.Dataset --rebuild
 nohup caffeinate -i -m ./run_saga.sh > saga_run.log 2>&1 &
 # ~18h later the log prints "SAGA DONE" and ga_output*.json already hold the new champion.
-# Then retrain the CNN (TextClassifier, use_ga=True) on ga_output_combined.json.
+# Then retrain the CNN on ga_output.json:  .venv/bin/python -m classification.TextClassifier train
 ```
 
 `run_saga.sh` sets the parameters below and documents why each is what it is; override any of them by
@@ -493,7 +493,8 @@ Wellington-Events-Scrapper/
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `min_description_length` | 110 | Minimum characters (shorter = skipped) |
-| `skip_strings` | [...] | Boilerplate text to remove |
+| `BOILERPLATE` | [...] | Ticketing text that does not count towards the minimum |
+| `JUNK_MARKERS` | [...] | Text that marks a row as unusable |
 
 ## Workflow
 
@@ -531,7 +532,7 @@ Wellington-Events-Scrapper/
 ┌─────────────────────────────────────────────────────────────────┐
 │ STEP 5: CLASSIFY EVENTS                                         │
 │ In TextClassifier.py:                                           │
-│   predict_from_file("generated_data.json", update_labels=True)│
+│   predict_from_file("generated_data.json", update_labels=False)│
 │ Output: predictions_log.txt, updated labels in source file      │
 └─────────────────────────────────────────────────────────────────┘
 ```

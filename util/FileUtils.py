@@ -1,4 +1,4 @@
-from typing import List, Set, Tuple, TextIO
+from typing import List, Optional, Set, Tuple, TextIO
 
 from util import CurrentFestivals
 from util import FileNames
@@ -6,6 +6,7 @@ from util import paths
 from scrapers import ScrapperNames
 from model.EventInfo import EventInfo
 import json
+import os
 from dateutil import parser
 import re
 import pytz
@@ -92,6 +93,19 @@ def write_last_scrapper(scrapper_name: str):
 
 def load_last_scrapper() -> str:
     with open(FileNames.LAST_SCRAPPER, mode="r") as f:
+        return f.read()
+
+
+def write_classifier_model_applied(model_id: str) -> None:
+    with open(FileNames.CLASSIFIER_MODEL_APPLIED, mode="w") as f:
+        f.write(model_id)
+
+
+def load_classifier_model_applied() -> Optional[str]:
+    """Id of the model that labelled the published feed, or None before the first recorded run."""
+    if not os.path.exists(FileNames.CLASSIFIER_MODEL_APPLIED):
+        return None
+    with open(FileNames.CLASSIFIER_MODEL_APPLIED, mode="r") as f:
         return f.read()
 
 

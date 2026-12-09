@@ -1,10 +1,10 @@
 import numpy as np
 from keras.preprocessing.text import tokenizer_from_json
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.utils.class_weight import compute_class_weight
 from keras.preprocessing.text import Tokenizer
 from keras.utils import pad_sequences, to_categorical,set_random_seed
+import hashlib
 import json
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, Conv1D, GlobalMaxPooling1D, Dense
@@ -13,9 +13,9 @@ from keras.callbacks import EarlyStopping
 from tensorflow.keras.models import load_model
 import joblib
 import sys
-from typing import List
+from typing import Any, Dict, List, Tuple
 
-from util import paths
+from util import FileNames, FileUtils, paths
 from model.EventInfo import EventInfo
 
 max_sequence_length = 1500
@@ -26,25 +26,70 @@ max_sequence_length = 1500
 # that separate the minority classes, leaving mostly the generic vocabulary the categories share.
 num_words = 20000
 embedding_dim = 400
-def train_from_manual_training_files():
-    use_ga = True
-    training_data_file_name = paths.data_path("training/ga_output_combined.json") if use_ga else paths.data_path("training/generated_data.json")
+# Files whose bytes identify the deployed model: a retrain rewrites all three.
+_MODEL_ARTEFACTS = ("trained_model/variables/variables.data-00000-of-00001",
+                    "tokenizer_config.json", "label_encoder.joblib")
 
-    all_texts = []
-    with open(training_data_file_name, mode="r") as f:
-        data = json.loads(f.read())
-        all_texts.extend([item["description"] for item in data if not item["skip"]])
+
+def _load_rows(file_name: str) -> List[Dict[str, Any]]:
+    with open(file_name, mode="r") as f:
+        rows: List[Dict[str, Any]] = json.loads(f.read())
+    return rows
+
+
+class StaleSubsetError(ValueError):
+    """A curated subset that was written against a different split than the current one."""
+
+    def __init__(self, held_out: int, not_in_pool: int) -> None:
+        super().__init__(f"{held_out} rows are held out in the current split and {not_in_pool} are missing "
+                         f"from the training pool or labelled differently there")
+        self.held_out = held_out
+        self.not_in_pool = not_in_pool
+
+
+def check_subset_matches_split(subset: List[Dict[str, Any]], pool: List[Dict[str, Any]],
+                               held_out: List[Dict[str, Any]]) -> None:
+    """Raise StaleSubsetError unless every row is a training-pool row carrying the pool's label."""
+    pool_label = {row["description"]: row["label"] for row in pool}
+    held_out_descriptions = {row["description"] for row in held_out}
+    leaked = sum(1 for row in subset if row["description"] in held_out_descriptions)
+    stale = sum(1 for row in subset
+                if row["description"] not in held_out_descriptions
+                and pool_label.get(row["description"]) != row["label"])
+    if leaked or stale:
+        raise StaleSubsetError(leaked, stale)
+
+
+def train_from_manual_training_files(subset_file: str = FileNames.GA_OUTPUT) -> float:
+    """Train and save the model the way cnn_eval_subset.py measures a subset: fit on the whole
+    curated subset, stop on the clean validation split, and never fit a held-out row. Returns
+    the accuracy on the test split, which is therefore the saved model's own."""
+    subset = _load_rows(subset_file)
+    validation = _load_rows(FileNames.VALIDATION_SPLIT)
+    test = _load_rows(FileNames.TEST_SPLIT)
+    try:
+        check_subset_matches_split(subset, _load_rows(FileNames.TRAINING_SPLIT), validation + test)
+    except StaleSubsetError as error:
+        raise SystemExit(f"{subset_file}: {error}. Redeploy the curation against the current split "
+                         f"before training.") from error
 
     tokenizer = Tokenizer(num_words=num_words, oov_token="<unk>")
-    tokenizer.fit_on_texts(all_texts)
+    tokenizer.fit_on_texts([row["description"] for row in subset])
     label_encoder = LabelEncoder()
+    label_encoder.fit([row["label"] for row in subset])
+    num_classes = len(label_encoder.classes_)
     set_random_seed(13453379)
     enable_op_determinism()
-    X_train, X_test, Y_train, Y_test, num_classes = get_data(training_data_file_name, label_encoder, tokenizer)
 
-    X_train, X_val, Y_train, Y_val = train_test_split(X_train, Y_train, test_size=0.2, random_state=42)
+    def encode(rows: List[Dict[str, Any]]) -> Tuple[np.ndarray, np.ndarray]:
+        sequences = tokenizer.texts_to_sequences([row["description"] for row in rows])
+        return (pad_sequences(sequences, maxlen=max_sequence_length, padding='post'),
+                to_categorical(label_encoder.transform([row["label"] for row in rows]), num_classes=num_classes))
 
-    train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_encoder, tokenizer)
+    X_train, Y_train = encode(subset)
+    X_val, Y_val = encode(validation)
+    X_test, Y_test = encode(test)
+    return train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_encoder, tokenizer)
 
 def train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_encoder=None, tokenizer=None, epochs=100, verbose=1) -> float:
     model = Sequential()
@@ -102,38 +147,24 @@ def train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_enc
     joblib.dump(label_encoder, paths.model_path('label_encoder.joblib'))
     return accuracy
 
-def get_data(file_name: str, label_encoder, tokenizer):
-    texts = []
-    labels = []
-    with open(file_name, mode="r") as f:
-        dictionary = json.loads(f.read())
-        seen = set()
-        for value in dictionary:
-            if value["skip"]:
-                continue
-            description = value["description"]
-            if description in seen:
-                # Drop duplicate descriptions so identical text can't land in both
-                # the train and test halves of the split and inflate accuracy.
-                continue
-            seen.add(description)
-            label = value["label"]
-            texts.append(description)
-            labels.append(label)
 
-        sequences = tokenizer.texts_to_sequences(texts)
+def deployed_model_id() -> str:
+    digest = hashlib.sha256()
+    for name in _MODEL_ARTEFACTS:
+        with open(paths.model_path(name), mode="rb") as f:
+            digest.update(f.read())
+    return digest.hexdigest()
 
-        padded_sequences = pad_sequences(sequences, maxlen=max_sequence_length, padding='post')
 
-        encoded_labels = label_encoder.fit_transform(labels)
+def classify_feed(events: List[EventInfo]) -> str:
+    """Label the published feed's events. Events that already carry labels keep them unless the
+    deployed model is not the one that labelled the feed, in which case every event is relabelled.
+    Returns the deployed model's id, for the caller to record once the feed is written."""
+    model_id = deployed_model_id()
+    classify_events(events, only_empty=FileUtils.load_classifier_model_applied() == model_id)
+    return model_id
 
-        number_of_classes = len(np.unique(encoded_labels))
 
-        one_hot_labels = to_categorical(encoded_labels, num_classes=number_of_classes)
-
-        x_train, x_test, y_train, y_test = train_test_split(padded_sequences, one_hot_labels, test_size=0.2,
-                                                                random_state=42)
-        return x_train, x_test, y_train, y_test, number_of_classes
 def classify_events(events: List[EventInfo], only_empty: bool = True) -> None:
     """Populate events' `labels` with the classifier's predicted category via a single batched
     prediction. By default only events whose `labels` are empty are classified (events that
@@ -164,11 +195,12 @@ def _predict_label_lists(classification_model, loaded_tokenizer, loaded_label_en
 
         label_lists.append([str(label) for label in loaded_label_encoder.inverse_transform(indecies)])
     return label_lists
-def predict_from_file(file_name, update_labels=True):
+def predict_from_file(file_name, update_labels=False):
     """
     Predicts the labels for descriptions in a given file.
-    If update_labels is True, updates the source file with predicted labels
-    for categories: Music & Concerts, Markets & Fairs, Classes & Workshops.
+    If update_labels is True, OVERWRITES the label in the source file whenever the top
+    prediction is Music & Concerts, Markets & Fairs, Classes & Workshops or Film & Media,
+    whatever its confidence and whether or not a human set the existing label.
     """
     # Labels that should be auto-accepted when predicted
     AUTO_ACCEPT_LABELS = {"Music & Concerts", "Markets & Fairs", "Classes & Workshops", "Film & Media"}
@@ -276,10 +308,10 @@ def load_models_from_file():
     return classification_model, loaded_tokenizer, loaded_label_encoder
 
 if __name__ == "__main__":
-    # `train` retrains from data/training/ga_output_combined.json (the deployed curation plus the
-    # validation and test rows) and OVERWRITES models/. `predict` only reads the deployed model.
+    # `train` retrains from data/training/ga_output.json (the deployed curation), stopping on the
+    # validation split, and OVERWRITES models/. `predict` only reads the deployed model.
     #     .venv/bin/python -m classification.TextClassifier [train|predict] [file.json]
-    # Default target is generated_data.json; pass ga_output_combined.json to re-score training rows,
+    # Default target is generated_data.json; pass ga_output.json to re-score training rows,
     # remembering that the deployed model was fitted on them, so that measures memorisation.
     mode = sys.argv[1] if len(sys.argv) > 1 else "predict"
     if mode not in ("train", "predict"):
