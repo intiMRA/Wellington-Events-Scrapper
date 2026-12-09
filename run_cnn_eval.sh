@@ -25,12 +25,30 @@
 # a different seed count so results from other runs are not overwritten.
 cd "$(dirname "$0")"
 export PYTHONPATH=$PWD RICH_FEATURES=0
+# Seconds allowed per subset. A 5-seed subset took 40-50 min on 9 Dec 2026; 3 h leaves ~4x headroom.
+eval_timeout=${CNN_EVAL_TIMEOUT:-10800}
 files=("$@")
 if [[ ${#files[@]} -eq 0 ]]; then
   files=(data/training/ga_output.json data/training/ga_output_backup.json data/training/splits/training.json)
 fi
+failed=()
 for f in $files; do
   echo "=== $f  $(date '+%d/%m %H:%M') ==="
-  .venv/bin/python -u cnn_eval_subset.py "$f" 2>&1 | grep --line-buffered -v "warn\|Warning"
+  # perl's alarm survives the exec, so the eval itself is killed (SIGALRM, status 142) at the limit. The eval
+  # is a single process (TensorFlow uses threads, not child processes), so there is no process tree to reap.
+  perl -e 'alarm shift; exec @ARGV' $eval_timeout .venv/bin/python -u cnn_eval_subset.py "$f" 2>&1 \
+    | grep --line-buffered -v "warn\|Warning"
+  eval_status=$pipestatus[1]
+  if (( eval_status == 142 )); then
+    echo "TIMED OUT after ${eval_timeout}s: $f (the lines above are the last output)"
+    failed+=("$f")
+  elif (( eval_status != 0 )); then
+    echo "FAILED (exit $eval_status): $f"
+    failed+=("$f")
+  fi
 done
+if (( ${#failed[@]} )); then
+  echo "EVALS FAILED $(date '+%d/%m %H:%M'): $failed"
+  exit 1
+fi
 echo "ALL EVALS DONE $(date '+%d/%m %H:%M')"

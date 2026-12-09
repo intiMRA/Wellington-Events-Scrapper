@@ -62,6 +62,10 @@ class TribesConfig:
     # worst flips `mut_genes_max`, linear between. Clamped to the genome length.
     mut_genes_min: int = 5
     mut_genes_max: int = 400
+    # Optional cap on the flips as a fraction of the genome, for runs whose genomes differ in
+    # length (one tribe per class): without it a 100-gene tribe's worst offspring are fully
+    # re-randomised while a 3,000-gene tribe's lose 13%.
+    mut_max_fraction: Optional[float] = None
 
     # --- shaped fitness (borrowed from DataCreator) ---
     floor_tolerance: float = 0.03

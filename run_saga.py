@@ -5,22 +5,19 @@ A fast class-weighted linear surrogate ranks candidates inside each generation; 
 CNN-scored subsets. On top of that sits the continual-loop piece: inject the previous best curation
 (`ga_output.json`, the last DEPLOYED subset) into the search so the run can only IMPROVE on it. Two injection
 points, both cheap and complementary:
-  * PREV-CURATION ANCHORS: CNN-evaluate each prior subset (deployed + backup) up front so they live in the archive,
-    define the CNN-side recall floor, and are forced finalists — the run can only replace the deployed subset by
-    beating it. (14 Sep: the full pool is no longer tracked as an anchor/reference; it is only the tribes' gen-0
-    base genome and the fallback floor for a first run with nothing deployed.)
+  * PREV-CURATION ANCHORS: CNN-evaluate each prior subset (deployed + backup) up front so they live in the archive
+    and are forced finalists — the run can only replace the deployed subset by beating it. The DEPLOYED subset
+    (the first warm-start source) alone defines the recall floors. The full pool is a forced finalist too, so
+    "keep every row" is an answer the run can give.
   * POPULATION SEED: each tribe's gen-0 population gets the prior curation's per-class slice as one individual
-    (next to the full-pool clone + perturbations). Elitism then guarantees the run ends >= max(full_pool,
-    prev_curation); crossover/mutation can refine it. The no-regression FLOOR is still measured against the FULL
-    pool seed, so the design's safety net is intact (this is why we ADD a seed individual rather than swap the
-    base_mask to the subset).
+    (next to the full-pool clone + perturbations), for crossover and mutation to refine.
 Also persists the champion (mask .npy + deployable rows json) so this run is materialisable AND the NEXT loop can
 warm-start from it. Honest: surrogate & CNN fit on TRAIN subset, selected on VAL, TEST touched once.
 
 Launch with RICH_FEATURES=0 and PYTHONPATH=<repo>. Env: SAGA_VOCAB/POP/GEN/TOPK/FOLDS/CNN_EPOCHS/FINAL_EPOCHS/
 FINAL_SEEDS/SEED/ANCHOR_SEEDS/OUT, plus SAGA_WARMSTART_FROM (comma list, default "ga_output,ga_output_backup" = the deployed
 curation AND the one before it; "none" disables warm-start), SAGA_SEED_ONLY_FROM (comma list, default empty: subsets that
-seed the gen-0 populations but are NOT anchors and NOT forced finalists, so they cannot raise the CNN floor) and SAGA_DEPLOY (default 1: at the end run
+seed the gen-0 populations but are NOT anchors and NOT forced finalists) and SAGA_DEPLOY (default 1: at the end run
 deploy_champion.py, rotating ga_output*.json -> *_backup.json and writing the champion into ga_output*.json).
 Prior curations are always finalists, so the deployed subset is only replaced if the 3-seed re-check beats it.
 """
@@ -52,34 +49,45 @@ TOPK         = int(os.environ.get("SAGA_TOPK", "3"))
 FOLDS        = int(os.environ.get("SAGA_FOLDS", "3"))
 CNN_EPOCHS   = int(os.environ.get("SAGA_CNN_EPOCHS", "10"))   # in-loop = steering signal only
 FINAL_EPOCHS = int(os.environ.get("SAGA_FINAL_EPOCHS", "100"))
-FINAL_SEEDS  = [int(s) for s in os.environ.get("SAGA_FINAL_SEEDS", "42,7,123").split(",")]
+FINAL_SEEDS  = [int(s) for s in os.environ.get("SAGA_FINAL_SEEDS", "1009,2003,3001").split(",")]
 FINAL_TOPN   = int(os.environ.get("SAGA_FINAL_TOPN", "4"))    # leaves room for the forced prev_curation finalists
 SEED         = int(os.environ.get("SAGA_SEED", "42"))
 ANCHOR_SEEDS = [int(s) for s in os.environ.get("SAGA_ANCHOR_SEEDS", "42,7,123").split(",")]
+# Training is deterministic per (subset, seed), so a final seed that an anchor or the in-loop steering already
+# used re-reads an old measurement: an anchor would reproduce the runs its own floor was built from, and a
+# finalist the score that selected it. The final re-check has to be a fresh draw for every finalist.
+_REUSED_SEEDS = set(FINAL_SEEDS) & (set(ANCHOR_SEEDS) | {SEED})
+if _REUSED_SEEDS:
+    raise SystemExit(f"SAGA_FINAL_SEEDS must not repeat SAGA_ANCHOR_SEEDS or SAGA_SEED; repeated: {sorted(_REUSED_SEEDS)}")
 # Comma-separated list of data/training/<name>.json subsets to inject (14 Sep: BOTH the deployed curation and
 # the previous one, which deploy_champion.py rotates into *_backup). "none" disables warm-start.
 WARMSTART_FROM = os.environ.get("SAGA_WARMSTART_FROM", "ga_output,ga_output_backup")
 WARMSTART_SOURCES = [w.strip() for w in WARMSTART_FROM.split(",") if w.strip() and w.strip() != "none"]
-# 19 Sep: SEED-ONLY sources. A SAGA_WARMSTART_FROM entry is three things at once — (a) an individual injected into
-# every tribe's gen-0 population, (b) a CNN ANCHOR, and (c) a forced finalist. (b) is not free: the CNN floor is the
-# ELEMENTWISE MAX of the anchors' per-class recall, so every extra anchor can only RAISE the floor, never lower it —
-# which would undo the 17 Sep seed-averaging fix that was loosening it. Sources listed here get (a) ONLY: they seed
-# the search and can win on their merits, but they do not define the floor and are not forced into the final.
-# Use for exploratory seeds we want the search to explore FROM, not subsets we are protecting against regression.
+# The first warm-start source is the deployed curation: it sets the recall floors and is the subset a "KEPT"
+# verdict refers to.
+DEPLOYED_TAG = f"prev_{WARMSTART_SOURCES[0]}" if WARMSTART_SOURCES else None
+# SEED-ONLY sources. A SAGA_WARMSTART_FROM entry is (a) an individual injected into every tribe's gen-0
+# population, (b) a CNN-scored anchor in the archive and (c) a forced finalist; the FIRST entry additionally sets
+# the recall floors. Sources listed here get (a) ONLY: they seed the search and can win on their merits, but are
+# not forced into the final. Use for subsets we want the search to explore FROM, not ones we are protecting.
 SEED_ONLY_FROM = os.environ.get("SAGA_SEED_ONLY_FROM", "")
 SEED_ONLY_SOURCES = [w.strip() for w in SEED_ONLY_FROM.split(",") if w.strip() and w.strip() != "none"]
 DEPLOY = os.environ.get("SAGA_DEPLOY", "1") == "1"   # run deploy_champion at the end (prev -> *_backup, champ -> main)
-# CNN-side no-regression gate (14 Sep): archive/steering/final scores are BALANCED val accuracy minus a penalty
-# for every class whose CNN val recall falls more than FLOOR_TOL below the best recall any prior curation
-# achieved on it (elementwise max over prev_* anchors; full pool if there are none). 0.03 ≈ one val example.
+FULL_POOL_TAG = "full_pool"
+# Most genes one mutation may flip, as a share of the tribe's class size. 0.14 keeps the largest class at the
+# 400-gene maximum it had (400 of ~2,900 rows) and stops the smallest (~115 rows) being re-randomised.
+MUT_MAX_FRACTION = float(os.environ.get("SAGA_MUT_MAX_FRACTION", "0.14"))
+# CNN-side no-regression gate: archive/steering/final scores are BALANCED val accuracy minus a penalty for every
+# class whose CNN val recall falls more than FLOOR_TOL below what the DEPLOYED curation achieved on it (the full
+# pool if nothing is deployed). 0.03 ≈ one val example. The floor is the deployed subset's alone, not the
+# per-class maximum over deployed and backup: that maximum is a bar neither of them reaches, so no newcomer
+# of equal quality could clear it.
 CNN_FLOOR_TOL = float(os.environ.get("SAGA_CNN_FLOOR_TOL", "0.03"))
 CNN_FLOOR_PEN = float(os.environ.get("SAGA_CNN_FLOOR_PEN", "2.0"))
-# 17 Sep: the anchors define the floor, so a single noisy run makes the floor unbeatable. Evidence: on 14 Sep the
-# floor was built from one 10-epoch run per anchor, and the DEPLOYED subset then scored -0.53 against it at the
-# 3-seed re-check — i.e. the floor encoded seed noise, not data quality, and the run ended in a 16h no-op. Anchors
-# are now averaged over these seeds (per-class recalls averaged, then the elementwise max across anchors is taken
-# as before). Candidates are still scored single-seed IN-LOOP: 3x-ing every generation would turn a 16h run into
-# ~48h, and finalists get a multi-seed re-check.
+# The floor is an estimate of what the deployed curation achieves, so its anchor is averaged over ANCHOR_SEEDS
+# (per-class recalls averaged, then read off): a floor built from one run encodes that run's luck. Candidates are
+# scored single-seed IN-LOOP, since tripling every generation would triple the run; finalists get a multi-seed
+# re-check.
 #
 # 5 Oct: the finalists' multi-seed re-check was averaging in the WRONG PLACE, and it cost us the best subset of
 # the 3-4 Oct cycle. It computed mean_s[ shaped(r_s) ] — penalty applied per seed, then averaged — instead of
@@ -146,7 +154,7 @@ def _cnn(sel, epochs, seed=SEED, want_test=False) -> Dict:
         Dense(units=NC, activation="softmax"),
     ])
     m.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"])
-    es = EarlyStopping(monitor="val_loss", patience=3, mode="min", restore_best_weights=True, min_delta=1e-4)
+    es = EarlyStopping(monitor="val_loss", patience=5, mode="min", restore_best_weights=True, min_delta=1e-4)
     ysel = y_tr[sel]
     present = np.unique(ysel)
     _w = compute_class_weight("balanced", classes=present, y=ysel)
@@ -169,14 +177,13 @@ def _cnn(sel, epochs, seed=SEED, want_test=False) -> Dict:
 
 def build_prev_masks(sources: Optional[List[str]] = None,
                      seen: Optional[set] = None) -> List[Tuple[str, np.ndarray, int]]:
-    """Map each subset named in `sources` (default: WARMSTART_SOURCES) onto the current pool by (description,label).
+    """Map each subset named in `sources` (default: WARMSTART_SOURCES) onto the current pool by description. The
+    pool supplies the label, so a row relabelled since the subset was written stays in its mask.
     Returns [(name, mask over POOL_N, n_hits)] for sources that exist and map at least one row; a source that is a
     duplicate of an earlier one (identical mask) is dropped so we don't inject the same individual twice.
     `seen` lets a second call (the seed-only sources) dedup against the masks the first call already produced."""
     sources = WARMSTART_SOURCES if sources is None else sources
-    idx: Dict[Tuple[str, str], int] = {}
-    for i, d in enumerate(ds._training):
-        idx[(d["description"], d["label"])] = i
+    idx: Dict[str, int] = {d["description"]: i for i, d in enumerate(ds._training)}
     out: List[Tuple[str, np.ndarray, int]] = []
     seen = set() if seen is None else seen
     for name in sources:
@@ -185,9 +192,9 @@ def build_prev_masks(sources: Optional[List[str]] = None,
             print(f"[saga] warm-start: {name}.json not found, skipping", flush=True); continue
         m = np.zeros(POOL_N, np.int8); hit = 0
         for r in json.load(open(path)):
-            k = (r.get("description"), r.get("label"))
-            if k in idx:
-                m[idx[k]] = 1; hit += 1
+            i = idx.get(r.get("description"))
+            if i is not None:
+                m[i] = 1; hit += 1
         if hit == 0 or m.tobytes() in seen:
             print(f"[saga] warm-start: {name}.json mapped {hit} rows / duplicate of earlier source, skipping", flush=True)
             continue
@@ -202,7 +209,8 @@ def main():
           f"pool={POOL_N} nc={NC}", flush=True)
     rng = np.random.default_rng(SEED)
     cfg = TribesConfig(diploid=True, pop_per_tribe=POP, n_folds=FOLDS, elitism=2,
-                       crossover_prob=0.7, tournament_k=3, mut_genes_min=5, mut_genes_max=400)
+                       crossover_prob=0.7, tournament_k=3, mut_genes_min=5, mut_genes_max=400,
+                       mut_max_fraction=MUT_MAX_FRACTION)
     fitness.set_folds(cfg.n_folds)
     seed = warmstart.seed_mask()                 # full pool (all ones) — the tribes' gen-0 base
     seed_sel = np.where(seed == 1)[0]
@@ -222,13 +230,14 @@ def main():
     for name, m, hit in prevs:
         print(f"[saga] warm-start: mapped {hit} rows from {name}.json into pool ({100*hit/POOL_N:.1f}% of {POOL_N})",
               flush=True)
-    # SURROGATE FLOOR (14 Sep): gated to the PREVIOUS BEST, not just all-data — per-class recall floor = elementwise
-    # max over {full pool} ∪ {each prior curation}. A class may not drop below what any prior achieved (−tolerance).
-    # (14 Sep, user) the full pool is no longer tracked: floor = prior curations only; full pool is the fallback
-    # for a first run with nothing deployed yet.
-    floor_sets = [np.where(pm == 1)[0] for _, pm, _ in prevs] or [seed_sel]
+    # SURROGATE FLOOR: per-class recall of the deployed curation (the first warm-start source); the full pool
+    # for a first run with nothing deployed yet. A class may not drop below it (−tolerance).
+    if prevs and prevs[0][0] != WARMSTART_SOURCES[0]:
+        raise SystemExit(f"[saga] the deployed curation ({WARMSTART_SOURCES[0]}.json) is missing or maps no pool "
+                         f"rows, so there is nothing to set the floors from. Fix it or set SAGA_WARMSTART_FROM.")
+    floor_sets = [np.where(prevs[0][1] == 1)[0]] if prevs else [seed_sel]
     fitness.set_baseline_multi(floor_sets)
-    print(f"[saga] surrogate floor = max({', '.join(n for n, _, _ in prevs) or 'full_pool (no prior curation)'}); "
+    print(f"[saga] surrogate floor = {prevs[0][0] if prevs else 'full_pool (no prior curation)'}; "
           f"min class recall floor={fitness.baseline_min_recall():.3f} tol={cfg.floor_tolerance}", flush=True)
 
     bests = [genome.from_mask(seed[class_idx[c]], True) for c in range(NC)]
@@ -255,8 +264,8 @@ def main():
             ind.fitness = make_eval(c)(ind)
             tribe_pops[c][-(1 + j)] = ind
 
-    # Anchors = the prior curations only (14 Sep, user: stop tracking the full pool). Fallback for a first run
-    # with nothing deployed: the full pool itself, so a floor and a forced finalist still exist.
+    # Anchors = the prior curations, deployed first. Fallback for a first run with nothing deployed: the full
+    # pool itself, so a floor and a forced finalist still exist.
     archive: List[Dict] = []
     anchors = [(f"prev_{name}", np.where(pm == 1)[0], pm.copy()) for name, pm, _ in prevs]
     if not anchors:
@@ -277,13 +286,14 @@ def main():
         spread = [round(x["acc"], 4) for x in rs]
         print(f"[saga] anchor {nm:22} cnn_val={r['acc']:.4f} bal={r['bal']:.4f} min_recall={r['min_recall']:.3f} "
               f"size={sel.shape[0]} seeds={ANCHOR_SEEDS} per_seed_val={spread}", flush=True)
-    # CNN FLOOR = elementwise max of per-class val recall over the prior curations (all anchors are prev_*).
-    floor_src = list(archive)
-    _cnn_floor = np.max([a["recalls"] for a in floor_src], axis=0)
+    # CNN FLOOR = per-class val recall of the first anchor: the deployed curation, or the full pool without one.
+    _cnn_floor = archive[0]["recalls"].copy()
     for a in archive:
         a["score"] = shaped(a)   # re-score anchors against the floor so they rank comparably
-    print(f"[saga] CNN floor from {[a['tag'] for a in floor_src]}: min={_cnn_floor.min():.3f} "
+    print(f"[saga] CNN floor from {archive[0]['tag']}: min={_cnn_floor.min():.3f} "
           f"mean={_cnn_floor.mean():.3f} tol={CNN_FLOOR_TOL} pen={CNN_FLOOR_PEN}", flush=True)
+    if all(a["size"] != POOL_N for a in archive):
+        archive.append(_rec(FULL_POOL_TAG, -1, _cnn(full_sel, CNN_EPOCHS), full_sel, np.ones(POOL_N, np.int8)))
 
     for gen in range(GEN):
         for c in range(NC):
@@ -335,14 +345,16 @@ def main():
                             _tags=np.array([a["tag"] for a in top10]))
 
     # ---- final: re-check top-N archive with full CNN (multi-seed val), TEST once on champion ----
-    # The prior curations are ALWAYS finalists (14 Sep): the run may only replace the deployed subset if the
-    # 3-seed re-check says the new champion beats it — otherwise the champion IS the prior and deploy is a no-op.
+    # The prior curations and the full pool are ALWAYS finalists: the run may only replace the deployed subset
+    # if the 3-seed re-check says the new champion beats it — otherwise the champion IS the prior and deploy is
+    # a no-op.
     uniq: Dict[bytes, Dict] = {}
     for a in archive:
-        if a["tag"].startswith("prev_"):
+        if a["tag"].startswith("prev_") or a["tag"] == FULL_POOL_TAG:
             uniq.setdefault(a["mask"].tobytes(), a)
+    forced = len(uniq)
     for a in sorted(archive, key=lambda a: -a["score"]):
-        if len(uniq) >= FINAL_TOPN + len(prevs):
+        if len(uniq) >= FINAL_TOPN + forced:
             break
         uniq.setdefault(a["mask"].tobytes(), a)
     finalists = list(uniq.values())
@@ -351,7 +363,8 @@ def main():
     for a in finalists:
         sel = np.where(a["mask"] == 1)[0]
         rs = [_cnn(sel, FINAL_EPOCHS, seed=s) for s in FINAL_SEEDS]
-        a["final_val_mean"] = float(np.mean([r["acc"] for r in rs])); a["final_val_std"] = float(np.std([r["acc"] for r in rs]))
+        a["final_val_mean"] = float(np.mean([r["acc"] for r in rs]))
+        a["final_val_std"] = float(np.std([r["acc"] for r in rs], ddof=1)) if len(rs) > 1 else 0.0
         a["final_bal_mean"] = float(np.mean([r["bal"] for r in rs]))
         # 5 Oct fix: average the per-class recall vector ACROSS SEEDS, then score once. Scoring per seed and
         # averaging the scores biases against noisy-but-equal subsets because the penalty's max(0, .) is convex
@@ -374,12 +387,13 @@ def main():
     champ_rows = [ds._training[i] for i in csel.tolist()]
     json.dump(champ_rows, open(CHAMP_ROWS_OUT, "w"), indent=2)
 
-    prev_anchor = next((a for a in archive if a["tag"] == "prev_ga_output"), None)
+    prev_anchor = next((a for a in archive if a["tag"] == DEPLOYED_TAG), None)
     payload = {
-        "note": "SAGA diploid-coev + CNN-elite archive + warm-start (deployed + backup curations). Surrogate floor "
-                "= max recall over full pool and prior curations. CNN scores GATED: balanced val acc − penalty for "
-                "classes below the prior curations' CNN recall floor. Prior curations always finalists; select by "
-                "3-seed mean gated score; test once. champion mask/rows persisted.",
+        "note": "SAGA diploid-coev + CNN-elite archive + warm-start (deployed + backup curations). Floors = the "
+                "deployed curation's per-class recall (surrogate and CNN). CNN scores GATED: balanced val acc − "
+                "penalty for classes below that floor. Prior curations and the full pool are forced finalists; "
+                "select by 3-seed mean gated score on seeds no anchor or steering run used; test once. champion "
+                "mask/rows persisted.",
         "config": {"engine": "diploid_coevolution", "vocab": VOCAB, "pop": POP, "gen": GEN, "topk": TOPK,
                    "folds": FOLDS, "surrogate": "word-2000 shaped-CV (RICH_FEATURES=0)",
                    "cnn_epochs": CNN_EPOCHS, "final_epochs": FINAL_EPOCHS, "final_seeds": FINAL_SEEDS,
@@ -412,7 +426,7 @@ def main():
     replaced = not champ["tag"].startswith("prev_")
     if replaced:
         verdict = "NEW subset beats the deployed one"
-    elif champ["tag"] == "prev_ga_output":
+    elif champ["tag"] == DEPLOYED_TAG:
         verdict = "deployed curation KEPT (nothing beat it)"
     else:
         # 17 Sep: a prior OTHER than the deployed one won — i.e. the deployed subset is not the best thing we

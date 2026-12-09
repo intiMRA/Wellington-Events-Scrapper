@@ -62,7 +62,8 @@ def mutate_batch(offspring: List[Individual], evaluate: Evaluator, cfg: TribesCo
                  rng: np.random.Generator) -> None:
     """Flip a batch-relative number of bits per offspring: the fittest in the batch
     flips `mut_genes_min`, the worst `mut_genes_max` (scaled to this batch's fitness
-    range), so the best candidates fine-tune while the rest explore. In place."""
+    range), so the best candidates fine-tune while the rest explore. `mut_max_fraction`,
+    when set, lowers that maximum to a share of the genome length. In place."""
     if not offspring:
         return
     fits = np.array([evaluate(o) for o in offspring], dtype=np.float64)
@@ -71,7 +72,10 @@ def mutate_batch(offspring: List[Individual], evaluate: Evaluator, cfg: TribesCo
     span = hi - lo
     for i, o in enumerate(offspring):
         frac = 0.0 if span == 0.0 else (hi - float(fits[i])) / span
-        k = cfg.mut_genes_min + int(round(frac * (cfg.mut_genes_max - cfg.mut_genes_min)))
+        most = cfg.mut_genes_max
+        if cfg.mut_max_fraction is not None:
+            most = max(cfg.mut_genes_min, min(most, int(round(cfg.mut_max_fraction * genome_length(o)))))
+        k = cfg.mut_genes_min + int(round(frac * (most - cfg.mut_genes_min)))
         _flip(o, k, rng)
 
 

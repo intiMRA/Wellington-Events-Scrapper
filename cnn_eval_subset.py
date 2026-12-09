@@ -50,13 +50,17 @@ rows = json.load(open(subset_path))
 # real. Training on holdout rows makes every number from this script invalid, silently and in the favourable
 # direction, so this aborts rather than warns. Escape hatch for a deliberate diagnostic: CNN_EVAL_ALLOW_LEAK=1.
 # The fix for a stale file is to re-filter it against the current pool, not to set the override.
-_te = {(d, ds._label_encoder.classes_[i]) for d, i in zip(ds._test_desc, ds.test_labels)}
-_va = {(d, ds._label_encoder.classes_[i]) for d, i in zip(ds._val_desc, ds.val_labels)}
-_sub = {(r["description"], r["label"]) for r in rows}
+# A subset is a set of POOL rows. Rows outside the pool are held-out rows or their near-twins, which the
+# split leaves out of training on purpose, so either kind contaminates the score.
+_pool_label = {d["description"]: d["label"] for d in ds._training}
+_te, _va = set(ds._test_desc), set(ds._val_desc)
+_sub = {r["description"] for r in rows}
 _n_te, _n_va = len(_sub & _te), len(_sub & _va)
-if _n_te or _n_va:
-    msg = (f"[cnn-eval] LEAK: subset {os.path.basename(subset_path)} contains {_n_te} of {len(_te)} TEST rows and "
-           f"{_n_va} of {len(_va)} VAL rows. Any score from it would be inflated and not comparable to clean runs. "
+_n_outside = sum(1 for d in _sub if d not in _pool_label)
+if _n_outside:
+    msg = (f"[cnn-eval] LEAK: subset {os.path.basename(subset_path)} contains {_n_outside} rows that are not in the "
+           f"training pool, including {_n_te} of {len(_te)} TEST rows and {_n_va} of {len(_va)} VAL rows. Any score "
+           f"from it would be inflated and not comparable to clean runs. "
            f"Re-filter the file against data/training/splits/training.json, or set CNN_EVAL_ALLOW_LEAK=1 to "
            f"measure it anyway (and label the result as contaminated).")
     if os.environ.get("CNN_EVAL_ALLOW_LEAK") != "1":
@@ -64,9 +68,12 @@ if _n_te or _n_va:
     print(msg.replace("LEAK:", "LEAK (ALLOWED, RESULT IS CONTAMINATED):"), flush=True)
 
 sub_x = [r["description"] for r in rows]
-ytr = ds._label_encoder.transform([r["label"] for r in rows])
+# The pool supplies the label, so a subset written before a relabel is scored the way SAGA scores it.
+_n_relabelled = sum(1 for r in rows if _pool_label.get(r["description"], r["label"]) != r["label"])
+ytr = ds._label_encoder.transform([_pool_label.get(r["description"], r["label"]) for r in rows])
 print(f"[cnn-eval] subset={subset_path.split('/')[-1]} rows={len(sub_x)} classes={len(set(ytr.tolist()))} "
-      f"vocab={NW} class_weight={CLASS_WEIGHT} holdout_leak=(test {_n_te}, val {_n_va})", flush=True)
+      f"vocab={NW} class_weight={CLASS_WEIGHT} holdout_leak=(test {_n_te}, val {_n_va}) "
+      f"outside_pool={_n_outside} labels_taken_from_pool={_n_relabelled}", flush=True)
 
 tok = Tokenizer(num_words=NW, oov_token="<unk>"); tok.fit_on_texts(sub_x)
 pad = lambda xs: np.array(pad_sequences(tok.texts_to_sequences(xs), maxlen=MAXLEN, padding="post"))
@@ -106,24 +113,32 @@ vacc = float((Pv.argmax(1) == ds.val_labels).mean()); tacc = float((Pt.argmax(1)
 pred_t = Pt.argmax(1)
 per_class = {str(c): round(float(r), 4) for c, r in zip(ds._label_encoder.classes_, _recalls(pred_t))}
 _R = np.array(per_seed_recalls)
+
+
+def _sample_std(values) -> float:
+    return float(np.std(values, ddof=1)) if len(values) > 1 else 0.0
+
+
 single_per_class = {str(c): {"per_seed": [round(float(v), 4) for v in _R[:, i]],
-                             "mean": round(float(_R[:, i].mean()), 4), "std": round(float(_R[:, i].std()), 4)}
+                             "mean": round(float(_R[:, i].mean()), 4), "std": round(_sample_std(_R[:, i]), 4)}
                     for i, c in enumerate(ds._label_encoder.classes_)}
 tag = os.path.splitext(os.path.basename(subset_path))[0]
 n = len(SEEDS)
 res = {"subset": os.path.basename(subset_path), "rows": len(sub_x), "seeds": SEEDS, "n_seeds": n,
        # Recorded on every result so a contaminated number can never be mistaken for a clean one later.
-       # (0, 0) is the only value a comparable result may have; anything else means CNN_EVAL_ALLOW_LEAK was set.
-       "holdout_leak": {"test_rows": _n_te, "val_rows": _n_va},
+       # All zeros is the only value a comparable result may have; anything else means CNN_EVAL_ALLOW_LEAK was set.
+       "holdout_leak": {"test_rows": _n_te, "val_rows": _n_va, "outside_pool_rows": _n_outside},
+       "labels_taken_from_pool": _n_relabelled,
        # The training configuration this number describes. A result is only comparable to another
        # with the SAME vocab and class_weight — that drift is what this field exists to catch.
        "config": {"vocab": NW, "class_weight": CLASS_WEIGHT, "maxlen": MAXLEN, "embedding_dim": EMB},
        "per_seed_test_acc": per_seed_test,
-       "per_seed_test_mean": float(np.mean(per_seed_test)), "per_seed_test_std": float(np.std(per_seed_test)),
+       "per_seed_test_mean": float(np.mean(per_seed_test)), "per_seed_test_std": _sample_std(per_seed_test),
        # Single-model per-class recall, one value per seed — the per-class figures that may be compared
        # across subsets with a paired t. The ensemble's per_class_recall below is ONE measurement.
        "per_seed_test_per_class_recall": single_per_class,
-       "per_seed_test_min_class_recall_mean": round(float(_R.min(axis=1).mean()), 4),
+       # The worst class of the seed-averaged recalls, the definition SAGA's finalists use.
+       "test_min_class_recall_of_seed_mean": round(float(_R.mean(axis=0).min()), 4),
        f"cnn_{n}seed": {
         "val_acc": vacc, "test_acc": tacc,
         "test_balanced": float(balanced_accuracy_score(ds.test_labels, pred_t)),
@@ -132,7 +147,7 @@ out = paths.data_path(f"training/cnn_eval_{tag}{OUT_SUFFIX}.json")
 json.dump(res, open(out, "w"), indent=2)
 print(f"[cnn-eval] {n}-seed prob-avg  val={vacc:.4f}  TEST={tacc:.4f}  balanced={res[f'cnn_{n}seed']['test_balanced']:.4f}  "
       f"min-class-recall={res[f'cnn_{n}seed']['test_min_class_recall']:.3f}  | SINGLE-MODEL TEST mean={res['per_seed_test_mean']:.4f} "
-      f"±{res['per_seed_test_std']:.4f} min-class={res['per_seed_test_min_class_recall_mean']:.3f}  -> {out}", flush=True)
+      f"±{res['per_seed_test_std']:.4f} min-class={res['test_min_class_recall_of_seed_mean']:.3f}  -> {out}", flush=True)
 print("[cnn-eval] judge subsets on the SINGLE-MODEL mean; the prob-avg column is an ensemble production "
       "does not ship.", flush=True)
 print("CNN EVAL DONE", flush=True)
