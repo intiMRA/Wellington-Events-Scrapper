@@ -67,9 +67,14 @@ class EventInfo:
         og_dates = dates
         try:
             dates = list(filter(lambda date: date >= datetime.now(), dates))
+            dates = list(sorted(dates, key=lambda date: date))
         except:
-            dates = list(filter(lambda date: date >= datetime.now(nz_tz), dates))
-        dates = list(sorted(dates, key=lambda date: date))
+            now = datetime.now(nz_tz)
+            dates = [
+                d.astimezone(nz_tz) if d.tzinfo is not None else d.replace(tzinfo=nz_tz)
+                for d in dates
+            ]
+            dates = sorted(d for d in dates if d >= now)
         if not dates:
             print(f"in: {og_dates}")
             print(f"out: {dates}")

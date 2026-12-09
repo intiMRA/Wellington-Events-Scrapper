@@ -64,14 +64,14 @@ class EventFinderScrapper:
         venue_address = page.locator(".adr")
         venue: str = venue_name.first.inner_text() + ", " + venue_address.first.inner_text()
         if page.locator("[class*='list-sessions-upcoming']").count():
-            if page.locator("[class*='btn-outline-primary jsAllSessions']").count():
-                page.locator("[class*='btn-outline-primary jsAllSessions']").first.click()
+            if page.locator(".show-more").count():
+                page.locator(".show-more").first.click()
                 sleep(random.uniform(1, 2))
-            date_items = page.locator("[class*='dt-start']").all()
+            date_items = page.locator("[class*='list-sessions-upcoming']").first.locator("[class*='dt-start']").all()
             dates = []
             for item in date_items:
                 date_parts = (item.get_attribute("datetime") or "").split(", ")
-                date_string = date_parts[0] + " " + date_parts[1].split("-")[0].split("–")[0]
+                date_string = "-".join(date_parts[0].split("–")[:3]) + " " + date_parts[1].split("-")[0].split("–")[0]
                 dates.append(parser.parse(date_string))
         else:
             date_string = page.locator(".date").first.inner_text().split(" - ")[0]
@@ -97,11 +97,15 @@ class EventFinderScrapper:
     def get_urls(page: Page, previous_urls: Set[str], urls_file: TextIO) -> Set[Tuple[str, str]]:
         urls: Set[Tuple[str, str]] = set()
         start_date = datetime.now()
-        end_date = start_date + relativedelta(days=30)
+        end_date = start_date + relativedelta(days=60)
+        if end_date.year > start_date.year:
+            wellington_region_url = f"https://www.eventfinda.co.nz/whatson/events/wellington-region/date/to-year/{end_date.year}/to-month/{end_date.month}/to-day/{end_date.day}"
 
-        wellington_region_url = f"https://www.eventfinda.co.nz/whatson/events/wellington-region/date/to-month/{end_date.month}/to-day/{end_date.day}"
+            wellington_url = f"https://www.eventfinda.co.nz/whatson/events/wellington/date/to-year/{end_date.year}/to-month/{end_date.month}/to-day/{end_date.day}"
+        else:
+            wellington_region_url = f"https://www.eventfinda.co.nz/whatson/events/wellington-region/date/to-month/{end_date.month}/to-day/{end_date.day}"
 
-        wellington_url = f"https://www.eventfinda.co.nz/whatson/events/wellington/date/to-month/{end_date.month}/to-day/{end_date.day}"
+            wellington_url = f"https://www.eventfinda.co.nz/whatson/events/wellington/date/to-month/{end_date.month}/to-day/{end_date.day}"
         fetch_urls = [wellington_region_url, wellington_url]
         urls_file.write("[\n")
         for url in fetch_urls:
@@ -109,11 +113,14 @@ class EventFinderScrapper:
             Logger.info(f"fetching listing: {url}")
             goto_with_retry(page, url + f'/page/{2}')
             last_page = 1
-            pagination = page.locator('.lead')
+            pagination = page.locator('.pagination')
             if pagination.count():
-                last_page = int(re.sub(r'\W+', ' ', pagination.first.inner_text()).strip().split("of")[-1])
+                last_page_item = pagination.first.locator("[class*='page-item last']").first.locator("a")
+                last_page_url = last_page_item.first.evaluate("a => a.href")
+                last_page = int(last_page_url.split("/")[-1])
             else:
-                Logger.error(f"pagination not found for {url}")
+                last_page = 1
+                Logger.warning(f"pagination not found for {url}")
             Logger.info(f"{last_page} page(s) to fetch")
             current_page = 1
             while current_page <= last_page:

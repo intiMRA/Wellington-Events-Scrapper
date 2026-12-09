@@ -111,51 +111,45 @@ class HumanitixScrapper:
         urls_file.write("[\n")
         goto_with_retry(page, 'https://humanitix.com/nz/events/nz--wellington-region--wellington')
         sleep(random.uniform(2, 4))
-        categories_button = page.locator("#search-and-explore-dropdown")
-        sleep(1)
-        categories_button.click()
-        wait_for_items(page.locator("[data-dropdown-option='true']"))
-        category_locators = page.locator("[data-dropdown-option='true']").all()
-        categories = [(HumanitixScrapper.format_input(category.inner_text()), category.inner_text()) for category in category_locators]
+        search_button = page.locator("[aria-label*='Search events']")
+        search_button.click()
+        sleep(random.uniform(1, 2))
+        show_everything_button = page.locator("#s1-everything")
+        show_everything_button.click()
         event_urls: Set[Tuple[str, str, bool]] = set()
-        for category, categoryName in categories:
-            if category == "allCategories":
-                continue
-            url = f'https://humanitix.com/nz/events/nz--wellington-region--wellington/{category}'
-            Logger.info(f"category name: {categoryName} {category} {url}")
-            goto_with_retry(page, url)
+        while True:
+            sleep(random.uniform(1, 2))
+            height = page.evaluate("document.body.scrollHeight")
+            scrolled_amount = 0
             while True:
-                sleep(random.uniform(1, 2))
-                height = page.evaluate("document.body.scrollHeight")
-                scrolled_amount = 0
-                while True:
-                    if scrolled_amount > height:
-                        break
-                    page.evaluate(f"window.scrollBy(0, {100})")
-
-                    scrolled_amount += 100
-                # New category page — wait for its events to render before snapshotting.
-                wait_for_items(page.locator('.test'))
-                events_data = page.locator('.test').all()
-                # Process this page's events BEFORE deciding to paginate — otherwise a category
-                # with no "Show More" (a single page) breaks out having collected nothing.
-                for event in events_data:
-                    event_url = event.evaluate('event => event.href')
-                    if not event_url or event_url in previous_urls:
-                        continue
-                    previous_urls.add(event_url)
-                    divs = [x.inner_text() for x in event.locator('div').all()]
-                    multiple_dates = any("more times" in date_string for date_string in divs)
-                    url_tuple = (event_url, categoryName, multiple_dates)
-                    event_urls.add(url_tuple)
-                    json.dump(url_tuple, urls_file, indent=2)
-                    urls_file.write(",\n")
-                if page.get_by_text("Show More").count():
-                    page.get_by_text("Show More").first.click()
-                    sleep(1)
-                else:
+                if scrolled_amount > height:
                     break
-                sleep(random.uniform(1, 3))
+                page.evaluate(f"window.scrollBy(0, {1000})")
+
+                scrolled_amount += 1000
+            # New category page — wait for its events to render before snapshotting.
+            wait_for_items(page.locator("[class*='MarketplaceEventCard']"))
+            events_data = page.locator("[class*='MarketplaceEventCard']").all()
+            # Process this page's events BEFORE deciding to paginate — otherwise a category
+            # with no "Show More" (a single page) breaks out having collected nothing.
+            for event in events_data:
+                event = event.locator("a").first
+                event_url = event.evaluate('event => event.href')
+                if not event_url or event_url in previous_urls:
+                    continue
+                previous_urls.add(event_url)
+                divs = [x.inner_text() for x in event.locator('div').all()]
+                multiple_dates = any("more times" in date_string for date_string in divs)
+                url_tuple = (event_url, "Other", multiple_dates)
+                event_urls.add(url_tuple)
+                json.dump(url_tuple, urls_file, indent=2)
+                urls_file.write(",\n")
+            if page.get_by_text("Show More").count():
+                page.get_by_text("Show More").first.click()
+                sleep(random.uniform(1, 2))
+            else:
+                break
+            sleep(random.uniform(1, 3))
         urls_file.write("]\n")
         return event_urls
 

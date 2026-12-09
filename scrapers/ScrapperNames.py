@@ -27,7 +27,6 @@ ALL_SCRAPER_NAMES: list[ScraperName] = [
     ScraperName.VALHALLA,
     ScraperName.UNDER_THE_RADAR,
     ScraperName.TICKET_MASTER,
-    ScraperName.TICKETEK,
     ScraperName.SAN_FRAN,
     ScraperName.ROGUE_AND_VAGABOND,
     ScraperName.HUMANITIX,

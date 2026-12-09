@@ -1,2 +1,42 @@
 [
+{
+  "id": "Mat Enright And The Cuzzies-The Rogue & Vagabond-Rogue & Vagabond",
+  "name": "Mat Enright And The Cuzzies",
+  "imageUrl": "https://www.undertheradar.co.nz/images/showImages/106154-760990.jpg",
+  "venue": "The Rogue & Vagabond",
+  "coordinates": {
+    "lat": -41.29336,
+    "long": 174.7745002
+  },
+  "dates": [
+    "2026-12-11-21:30"
+  ],
+  "displayDate": "Fri 11 Dec",
+  "url": "http://www.undertheradar.co.nz/gig/106154/Mat-Enright-And-The-Cuzzies.utr",
+  "source": "Rogue & Vagabond",
+  "eventType": "Music & Concerts",
+  "long_description": "New Orleans voodoo, blues, swing, jazz, two great singers, it's all on at the rogue. Come and see the latest installment of the Cuzzies, with guest singer Evy, along with the usual suspects, and Darren on the pots and pans!\n\nMusic from 9:30, FREE ENTRY",
+  "description": "New Orleans voodoo, blues, swing, jazz, two great singers, it's all on at the rogue.\nCome and see the latest installment of the Cuzzies, with guest singer Evy, along with the usual suspects, and Darren on the pots and pans!\nMusic from 9:30, FREE ENTRY",
+  "labels": []
+},
+{
+  "id": "Yawner-The Rogue & Vagabond-Rogue & Vagabond",
+  "name": "Yawner",
+  "imageUrl": "https://www.undertheradar.co.nz/images/showImages/106155-664214.jpeg",
+  "venue": "The Rogue & Vagabond",
+  "coordinates": {
+    "lat": -41.29336,
+    "long": 174.7745002
+  },
+  "dates": [
+    "2026-12-12-21:30"
+  ],
+  "displayDate": "Sat 12 Dec",
+  "url": "http://www.undertheradar.co.nz/gig/106155/Yawner.utr",
+  "source": "Rogue & Vagabond",
+  "eventType": "Music & Concerts",
+  "long_description": "Yawner celebrates the end of 2026 with the release of their latest single Puppet followed by a headline show at the Rogue and Vagabond on December 12th.\n\nYawner is a R&B and Alternative project which arose from the depths of P\u014dneke\u2019s vibrant and colourful jazz scene. Led by the immense vocal prowess of Eden Mekkelholt, she is backed by a band which grew from a mere guitar/bass/drum trio, to a now heavy hitting 7-piece lineup. They aim to deliver a tightly arranged live show consisting of heart-melting vocals, and groove-driven instrumentation.\n\nMusic from 9:30pm FREE ENTRY\n",
+  "description": "Yawner celebrates the end of 2026 with the release of their latest single Puppet followed by a headline show at the Rogue and Vagabond on December 12th.\nYawner is a R&B and Alternative project which arose from the depths of P\u014dneke\u2019s vibrant and colourful jazz scene.\nLed by the immense vocal prowess of Eden Mekkelholt, she is backed by a band which grew from a mere guitar/bass/drum trio, to a now heavy hitting 7-piece lineup.\nThey aim to deliver a tightly arranged live show consisting of heart-melting vocals, and groove-driven instrumentation.\nMusic from 9:30pm FREE ENTRY",
+  "labels": []
+},
 ]

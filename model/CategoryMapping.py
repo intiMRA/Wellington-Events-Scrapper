@@ -227,6 +227,8 @@ _CATEGORY_MAPPING: dict[str, EventCategory] = {
     "Food Trucks": EventCategory.FOOD_AND_DRINK,
     "Christmas Markets & Fairs": EventCategory.MARKETS_AND_FAIRS,
     "Market": EventCategory.MARKETS_AND_FAIRS,
+    "Games, Carnivals": EventCategory.FESTIVALS,
+    "Conservation, Environment": EventCategory.CONSERVATION_AND_NATURE,
     "Other": EventCategory.OTHER,
 }
 # EventInfo.from_dict re-maps the stored category on every reload, so a canonical value must map to itself.

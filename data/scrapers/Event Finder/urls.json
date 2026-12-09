@@ -1,26 +1,702 @@
 [
-[
-  "https://www.eventfinda.co.nz/2026/raw-circus/wellington",
-  "Circus"
-],
-[
-  "https://www.eventfinda.co.nz/2026/christmas-market-thorndon-farmers-market/wellington",
-  "Markets and Fairs"
-],
-[
-  "https://www.eventfinda.co.nz/2026/yet-another-not-so-disastrous-event/wellington",
-  "Metal"
-],
-[
-  "https://www.eventfinda.co.nz/2026/love-is-born-christmas-concert/wellington-region",
-  "Choir, Vocal Music"
-],
-[
-  "https://www.eventfinda.co.nz/2026/artisan-craft-market/porirua-mana",
-  "Markets and Fairs"
-],
-[
-  "https://www.eventfinda.co.nz/2026/masterton-christmas-fair/wairarapa",
-  "Markets and Fairs"
-],
+  [
+    "https://www.eventfinda.co.nz/2026/fight-for-the-fire-fighters/wellington",
+    "Rock"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/gorilla-theatre/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christmas-cheers-sweet-beers/paraparaumu",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/live-jazz-mondays/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/moon-jam-nite6/wellington",
+    "Open Mic, Jams"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/april-phillips-at-the-cabletop2/wellington-region",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/xmas-latin-fiesta-at-el-barrio/wellington",
+    "Bar DJs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/the-bon-temps-bros/wellington-region",
+    "Blues"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/friday-laughs-with-cori-gonzalez-macuer-and-friends/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/french-pastry-for-beginners/wellington",
+    "Education"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/bigboyband-christmas-special-vol-5/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christmas-themed-vibratory-attunement-celebration/lower-hutt",
+    "Mind & Body"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/ceremony-of-carols/wellington-region",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/welcomeback-nz-launch-party/wellington",
+    "Drum & Bass"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christmas-carols-at-erskine-chapel/wellington",
+    "Variety Concerts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/doin-it-tough-comedy-the-beer-engine/porirua-mana",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/bojack-funkman5/wellington",
+    "Funk"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/white-line-fever/lower-hutt",
+    "Covers, Tribute Bands"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/fundrasing-quiz-night-u19-womens-national-floorball-team/wellington-region",
+    "Quiz, Karaoke"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/lyall-bay-christmas-mini-fest2/wellington",
+    "Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/sunday-jazz-sloppy-seconds/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/a-very-creepy-cute-christmas-market/wellington",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/seatoun-kids-christmas-market/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christmas-party-at-nzartmarket-in-greytown/wairarapa",
+    "Lifestyle Shows, Expos"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/fight-for-the-firefighters/wellington",
+    "Alternative, Indie"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/xmas-karaoke/porirua-mana",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/white-ferns-bangladesh-t20/wellington-region",
+    "Cricket"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/the-waikanae-beach-indoor-christmas-market/waikanae",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/rainbow-wellington-friendsmas-potluck/wellington-region",
+    "Socials, Singles, Balls"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/bootleg-rascal-asleep-in-the-machine-10th-anniversary-tour/wellington",
+    "Alternative, Indie"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/shp-christmas-party/wellington",
+    "Bar DJs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/nz-comedy-school-holiday-extravanganza/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/album-pre-release-summer-tour-2026-27/wellington",
+    "Pop"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/tgf-dark-club-005/wellington",
+    "Drum & Bass"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/rocky-1976-50th-anniversary-screening/masterton",
+    "Film"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/high-tea-in-martinborough2/wairarapa",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/white-ferns-bangladesh-odi/wellington-region",
+    "Cricket"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/sunday-jazz-josh-hindmarsh-and-hot-tonic/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/twin-peaks-the-return-parts-16-17-18-finale/wellington",
+    "Film"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/carols-with-the-angels-2026/wellington",
+    "Music Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/yuletide-adventures/wellington",
+    "Metal"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/an-upper-hutt-christmas-market-pop-up/wellington-region",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/circus-in-the-gardens/wellington",
+    "Circus"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/upper-hutt-repair-cafe6/upper-hutt",
+    "Education"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/org%C3%A1nica-volume-viii/wellington",
+    "Drum & Bass"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/linden-tawa-market/wellington",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/newtown-night-market/wellington-region",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/nine-lessons-carols/wellington-region",
+    "Choir, Vocal Music"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/tritone-los-punkys-electric-tapestry-my-name-is-fate/wellington",
+    "Alternative, Indie"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/paint-and-wine-night-botanical-flowers/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/the-pharcyde-wellington/wellington",
+    "Hip Hop, Rap"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/courtney-carnival-new-years-2026-27/wellington",
+    "Alternative, Indie"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/slay-the-new-year/wellington",
+    "Drag Performance"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/summer-of-space-at-star-safari-observatory/carterton",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christingle-nativity-service/wellington-region",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/community-carols-midnight-mass/wellington",
+    "Commemorations, Ceremonies"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/mat-time-at-zealandia/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2025/cooking-classes4/wellington",
+    "Ethnic, Multicultural"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/the-toffeepops-live-at-the-cabletop/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-new-zealand-stationery-festival-2027/greytown",
+    "Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/wildflower-stained-glass-day/otaki",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/new-years-eve/wellington",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/jewellery-making-creative-arts-holiday-programme-for-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/childrens-creative-arts-holiday-programme/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/brew-years-eve-26/upper-hutt",
+    "Music Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/mat-time-at-zealandia2/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/book-group-january-catch-up/wellington",
+    "Public Talks & Tours"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/paint-your-pet-creative-arts-holiday-programme-for-tweens-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/fundamentals-of-drawing-creative-arts-holiday-programme/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/whanau-fantastical-sculptures-creative-arts-holiday-programme/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/whanau-fairy-garden-sculptures-creative-arts-holiday-programme/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/new-years-eve-party-with-limelight-karaoke/masterton",
+    "Open Mic, Jams"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/the-first-ever-new-years-eve-at-afters/wellington",
+    "Drum & Bass"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/sculpting-with-clay-tweens-teens-creative-arts-holiday-programme/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-secrets-of-colour-theory/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/christmas-carols-at-brewtown-26/upper-hutt",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/salt-and-water-experimental-casting/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/marquetry-for-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/flat-bridge/wellington",
+    "Folk"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/silver-clay-taster/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/natural-textured-rings-summer-taster/otaki",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/nye-latino-fiesta-at-the-grand-bar/wellington",
+    "Latin"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/string-bean-puppets-flutter/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/nga-mokopuna-tour2/wellington",
+    "Public Talks & Tours"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/intro-to-2d-traditional-animation-for-tweens-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/book-binding-creative-arts-holiday-programme-for-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/conservation-stations/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/creative-writing-creative-arts-holiday-programme-for-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/printmaking-creative-arts-holiday-programme-for-teens/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/cuntry-wild-wild-west-country-music-show/wellington",
+    "Drag Performance"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/album-pre-release-summer-tour-2026-27/raumati",
+    "Pop"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/martinborough-sunset-lavender-picking/wairarapa",
+    "Lifestyle Shows, Expos"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/wellington-sunset-comedy-cruise/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/andrew-london-the-swing-voters/paekakariki",
+    "Swing, Big Bands"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/yoga-in-the-sanctuary/wellington",
+    "Mind & Body"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/grand-new-years-dinner-dance/wairarapa",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/what-the-washi-with-yvonne-nikolaison/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/travel-journalling-with-dan-keane/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/resonance-tour-lgbtqia-rainbow-walk-tour-through-wellington/wellington",
+    "Public Talks & Tours"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/waterfront-bar-kitchen-new-years-eve-party-2026/kapiti-coast",
+    "Rock"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/new-zealand-esperanto-association-mini-congress/wellington-region",
+    "Education"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/kirtan-fest-aotearoa-2027/te-horo",
+    "Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/string-bean-puppets-nan-and-tuna/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/soundsplash/waikanae",
+    "Swimming"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/d%C3%B3nal-gunning-the-bucks-no-other-option-album-tour/wellington",
+    "Rock"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/est%C3%A8re-diaspora-baby-tour-wgtn/wellington",
+    "R&B, Soul"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/only-the-new-stuff/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/natural-textured-rings-summer-taster/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/sip-and-sail-with-babydoll-wines/wellington-region",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/artisan-craft-market-wellington/wellington",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/wairarapa-music-in-the-country-2027/featherston",
+    "Music Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-big-rib-off-bbq-braai-competition/waikanae",
+    "Charity, Fundraisers"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/lets-play-at-mungavin-playground/wellington-region",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/gardens-magic/wellington",
+    "Music Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/gardens-magic-light-display/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/gardens-magic-kids-garden-trail/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/introduction-to-book-making-with-liz-constable/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/your-journalling-practice-your-way-with-mira-bradshaw/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/add-art-to-your-travel-journal-with-elena-brambilla/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/creative-journalling-studio-with-mira-bradshaw/greytown",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-jillett-street-park/wellington-region",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/gardens-magic-kids-explorer-days/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/discovery-days-school-holiday-fun2/wellington",
+    "Children, Kids, Holidays"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/stained-glass-4-weeks-friday-block/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/sunday-cellar-sessions-vol-2-featherston-vinyl-club/greytown",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-aotea-lagoon/porirua-mana",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/waitangi-day-2027/porirua-mana",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-male-gayz-10-year-celebration-victory-tour/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/otaki-market-pop-up/otaki",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/discover-te-muna-go-behind-the-scenes/martinborough",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/book-group-the-alexandria-quartet-by-lawrence-durrell/wellington",
+    "Public Talks & Tours"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/sunday-jazz-fernanda-diaz/wellington",
+    "Jazz"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/gardens-magic-relaxed-evenings/wellington",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-snow-fairy/carterton",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/tulua-ireland/wellington",
+    "Folk"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/jewellery-making-on-thursdays-8-week-block-level-2/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/summer-laughs-with-tofiga-and-friends/lower-hutt",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-kura-park/porirua-mana",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/pick-your-own-lavender-at-lavender-abbey/carterton",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/summer-concert-series/porirua-mana",
+    "Covers, Tribute Bands"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/kaitoke-amazing-race/upper-hutt",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/pop-up-carnival-at-brewtown-2027/upper-hutt",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/a-welly-full-of-laughs/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/a-state-of-siege/paraparaumu",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-manu-world-champs-poneke-wellington2/wellington",
+    "Swimming"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-wellington-comedy-club-with-chris-parker-and-friends/wellington",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/pachyman-usa-the-lahaar/wellington",
+    "Reggae"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/parasites-of-paradise/wellington",
+    "Musicals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/cringeworthy-boppin-in-the-50-s/wellington",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/summer-meltdown-26/upper-hutt",
+    "Music Festivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/laughs-on-tour-presents-summer-of-laughs/carterton",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/summer-laughs-with-chris-parker-and-gabby-anderson/carterton",
+    "Comedy"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-greenmeadows-park/wellington-region",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/pick-your-own-lavender-at-lavender-abbey2/carterton",
+    "Family Entertainment"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/meowlesque-variety-show-fundraiser-for-poneke-ngeru-rescue/wellington",
+    "Cabaret, Burlesque"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/bob-marley-experience-one-love-one-heart/paekakariki",
+    "Reggae"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/spiller-italy/wellington",
+    "Electronica"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-aotea-lagoon2/porirua-mana",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/beginners-weekend-spring-jewellery-class/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/nz-pie-fest/wellington",
+    "Food, Gourmet, Wine"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-inadequates-the-borough/carterton",
+    "Blues"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lets-play-at-karehana-reserve/porirua-mana",
+    "Games, Carnivals"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2026/producers-night-market/otaki",
+    "Markets and Fairs"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/summer-songwriting-retreat-with-charlotte-yates/wairarapa",
+    "Education"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/its-great-day-for-the-irish/carterton",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/tuesday-jewellery-making-8-week-course-for-beginners/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/lost-wax-casting-6-weeks-course-wednesdays/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/propagandhi/wellington-region",
+    "Punk"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/its-great-day-for-the-irish/lower-hutt",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/its-great-day-for-the-irish/paraparaumu",
+    "Theatre"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/kiwi-moot-tolkien-conference/wellington-region",
+    "Education"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/system-of-down-with-faith-no-more/wellington",
+    "Rock"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/sunday-morning-jewellery-making-in-4-weeks-mixed-level/wellington",
+    "Arts and Crafts"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/the-borough-and-the-inadequates-at-the-wellington-bluegrass-society/lower-hutt",
+    "Folk"
+  ],
+  [
+    "https://www.eventfinda.co.nz/2027/martinborough-fair/martinborough",
+    "Markets and Fairs"
+  ]
 ]

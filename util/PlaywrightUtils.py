@@ -76,7 +76,7 @@ def launch_stealth(playwright: Playwright, headless: bool = False) -> BrowserCon
     profile = chrome_profile_dir()
     Logger.info(f"launching stealth Chrome (profile: {profile})")
     context = playwright.chromium.launch_persistent_context(
-        profile, headless=headless, args=_STEALTH_ARGS, no_viewport=True,
+        profile, channel="chrome", headless=headless, args=_STEALTH_ARGS, no_viewport=True,
         # Drop Playwright's default --enable-automation switch: it's what shows the "Chrome is
         # being controlled by automated test software" infobar and sets navigator.webdriver.
         ignore_default_args=["--enable-automation"])

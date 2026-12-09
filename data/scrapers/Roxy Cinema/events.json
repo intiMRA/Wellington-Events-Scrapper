@@ -1,2 +1,22 @@
 [
+{
+  "id": "Star Trek: Insurrection-The Roxy Cinema, 5 Park Road, Miramar, Wellington-Roxy Cinema",
+  "name": "Star Trek: Insurrection",
+  "imageUrl": "https://img.vwassets.com/roxycinema.co.nz/vertical_c0bffc58-b9c9-432b-b057-eed6fe5bb334.jpg",
+  "venue": "The Roxy Cinema, 5 Park Road, Miramar, Wellington",
+  "coordinates": {
+    "lat": -41.3158511,
+    "long": 174.816259
+  },
+  "dates": [
+    "2026-12-11-18:30"
+  ],
+  "displayDate": "Fri 11 Dec",
+  "url": "https://www.roxycinema.co.nz/movie/star-trek-insurrection",
+  "source": "Roxy Cinema",
+  "eventType": "Film & Media",
+  "long_description": "Details\n\nDirected by Jonathan Frakes\n\nStarring Patrick Stewart, F. Murray Abraham, Jonathan Frakes, Brent Spiner, LeVar Burton, Michael Dorn, Gates McFadden, Marina Sirtis\n\nPatrick Stewart Tribute Screening\n\nThe battle for paradise has begun.\n\nWhen an alien race and factions within Starfleet attempt to take over a planet that has \u201cregenerative\u201d properties, it falls upon Captain Picard and the crew of the Enterprise to defend the planet\u2019s people as well as the very ideals upon which the Federation itself was founded.\n\nUpgrade you ticket to include the \"Earl Grey, Hot\" cocktail designed and replicated by nolo+",
+  "description": "Details Directed by Jonathan Frakes Starring Patrick Stewart, F. Murray Abraham, Jonathan Frakes, Brent Spiner, LeVar Burton, Michael Dorn, Gates McFadden, Marina Sirtis Patrick Stewart Tribute Screening The battle for paradise has begun.\nWhen an alien race and factions within Starfleet attempt to take over a planet that has \u201cregenerative\u201d properties, it falls upon Captain Picard and the crew of the Enterprise to defend the planet\u2019s people as well as the very ideals upon which the Federation itself was founded.\nUpgrade you ticket to include the \"Earl Grey, Hot\" cocktail designed and replicated by nolo+",
+  "labels": []
+},
 ]
