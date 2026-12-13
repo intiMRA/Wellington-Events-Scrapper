@@ -37,7 +37,7 @@ This project scrapes event data from various Wellington event sources and classi
 ## Features
 
 - **Multi-source Scraping**: Aggregates events from 18+ Wellington event platforms
-- **Automatic Classification**: CNN-based text classifier with ~85%+ accuracy
+- **Automatic Classification**: linear text classifier (TF-IDF + logistic regression), ~79% on a clean held-out test set
 - **Data Augmentation**: AI-generated synthetic training data support
 - **Genetic Algorithm Optimization**: Finds optimal training data subsets
 - **Duplicate Detection**: Identifies and handles duplicate events across sources
@@ -83,16 +83,14 @@ Processes scraped events into training and unclassified datasets.
 
 ### 3. Train the Classifier
 
-```python
-# In TextClassifier.py, set:
-should_train = True
-train_from_manual_training_files()
+```bash
+python -m classification.TextClassifier train
 ```
 
 ### 4. Classify Events
 
-```python
-labels = predict_from_file("generated_data.json", update_labels=False)
+```bash
+python -m classification.TextClassifier predict
 ```
 
 ## Architecture
@@ -134,15 +132,13 @@ labels = predict_from_file("generated_data.json", update_labels=False)
 │                          ▼                                              │
 │                 ┌─────────────────┐                                     │
 │                 │ TextClassifier  │                                     │
-│                 │   (CNN Model)   │                                     │
+│                 │ (linear model)  │                                     │
 │                 └────────┬────────┘                                     │
 │                          │                                              │
-│            ┌─────────────┼─────────────┐                                │
-│            ▼             ▼             ▼                                │
-│     ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                  │
-│     │trained_model/│ │  tokenizer_  │ │label_encoder │                  │
-│     │              │ │ config.json  │ │   .joblib    │                  │
-│     └──────────────┘ └──────────────┘ └──────────────┘                  │
+│                          ▼                                              │
+│             ┌──────────────────────────┐                                │
+│             │ event_classifier.joblib  │                                │
+│             └──────────────────────────┘                                │
 │                                                                         │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -225,54 +221,37 @@ Prints the label distribution of `generated_data.json` to spot class imbalance.
 
 ## Text Classifier (`TextClassifier.py`)
 
-A CNN-based text classifier using TensorFlow/Keras.
+Unigram TF-IDF into a class-weighted logistic regression (scikit-learn). It replaced a Conv1D
+network in Dec 2026: on the held-out test split the linear model scored 0.788 against the network's
+0.753 (mean of 5 seeds, same training rows), and a network given the linear model as a starting
+point ended exactly where it started. The linear model also has no seed, so one training subset
+gives one score.
 
-### Architecture
-
-```
-Embedding Layer (400 dimensions)
-    ↓
-Conv1D (512 filters, kernel size 3, ReLU)
-    ↓
-GlobalMaxPooling1D
-    ↓
-Dense (64 units, ReLU)
-    ↓
-Dense (16 units, Softmax) → Category Prediction
-```
-
-### Key Parameters
+### Model (`fit_model()`)
 
 | Parameter | Value |
 |-----------|-------|
-| Max Sequence Length | 1500 tokens |
-| Vocabulary Size | 20000 words |
-| Embedding Dimension | 400 |
-| Batch Size | 32 |
-| Early Stopping Patience | 5 epochs |
-| Class weighting | per-sample inverse frequency |
+| Features | TF-IDF, unigrams, sublinear term frequency |
+| Vocabulary | the 20,000 most frequent words of the training subset |
+| Classifier | logistic regression, `C=20`, `class_weight="balanced"` |
 
-These must stay in step with `cnn_eval_subset.py` (`CNN_EVAL_VOCAB`, `CNN_EVAL_CLASS_WEIGHT`) and the
-SAGA defaults. Subsets are selected under the eval configuration, so if it differs from what is
-deployed, the per-class recall floors the GA enforces protect a model that never ships.
+`fit_model()` is the only place the model is configured. Production training, `eval_subset.py` and
+SAGA all call it, so the model a subset is selected under is the model that ships.
 
 ### Training (`train_from_manual_training_files()`)
 
-1. Loads training data from JSON files
-2. Tokenizes text using Keras `Tokenizer` with OOV token handling
-3. Encodes labels using `LabelEncoder`
-4. Splits data: 80% train, 20% validation
-5. Trains with early stopping based on validation loss
-6. Saves model artifacts:
-   - `trained_model/` - Keras model
-   - `tokenizer_config.json` - Tokenizer configuration
-   - `label_encoder.joblib` - Label encoder
+1. Loads the deployed curation `data/training/ga_output.json` and refuses it if it holds rows that
+   are not in the current training pool (redeploy against the current split first)
+2. Fits the model on the whole subset
+3. Prints accuracy on the validation and test splits
+4. Saves `models/event_classifier.joblib`
 
 ### Prediction (`predict_from_file()`)
 
 Predicts categories for events in a file:
-1. Loads trained model, tokenizer, and label encoder
-2. Returns top 2 predictions if confidence is similar (within 50%)
+1. Loads the trained model
+2. Returns the top 2 predictions when the second is at least 0.3 times as probable as the first and at
+   least 0.20 probable itself
 3. Auto-updates labels for high-confidence predictions in select categories:
    - Music & Concerts
    - Markets & Fairs
@@ -282,18 +261,14 @@ Predicts categories for events in a file:
 
 ### Usage
 
-```python
-# Training
-should_train = True
-train_from_manual_training_files()
-
-# Prediction
-labels = predict_from_file("generated_data.json", update_labels=False)
+```bash
+.venv/bin/python -m classification.TextClassifier train     # retrain from ga_output.json, then predict
+.venv/bin/python -m classification.TextClassifier predict   # predict generated_data.json
 ```
 
 ## Training-Set Curation: SAGA (`run_saga.py`)
 
-SAGA (surrogate-assisted genetic algorithm) searches for the subset of labelled rows that the CNN
+SAGA (surrogate-assisted genetic algorithm) searches for the subset of labelled rows that the classifier
 trains best on, without regressing any single class. It is the one GA in the repo; the older
 PyGAD `DataCreator.py` and the standalone `tribes_ga` runner were removed in Sep 2026.
 
@@ -305,20 +280,22 @@ PyGAD `DataCreator.py` and the standalone `tribes_ga` runner were removed in Sep
    `python -m classification.Dataset --rebuild`.
 2. **Warm start**: the deployed subset (`ga_output.json`) *and* the one before it
    (`ga_output_backup.json`) are mapped onto the pool and injected into every tribe's starting
-   population, and both are forced into the final re-check, so each run can only improve on the last.
+   population, and both are always finalists, so each run can only improve on the last.
 3. **Tribes** (`tribes_ga/`): one diploid population per class (cooperative coevolution). A fast
-   class-weighted linear surrogate scores candidates with a shaped fitness: balanced accuracy minus a
-   penalty for any class whose recall drops below the **previous-best floor**, the per-class max over
-   the prior curations (deployed + backup). The full pool is not tracked as a reference; it is only the
-   tribes' starting genome, and the fallback floor on a first run with nothing deployed.
-4. **CNN in the loop**: each generation the stitched champion plus a few alternates are trained
-   with a short CNN run. Candidates are scored with the same gate on the CNN side: balanced validation
-   accuracy minus a penalty for any class whose CNN recall falls below the prior curations' recall
-   (`SAGA_CNN_FLOOR_TOL`, default 0.03 ≈ one validation example). The archive keeps the best gated score.
-5. **Final pick**: top archive entries plus the prior curations are re-checked with the full CNN across
-   3 seeds and ranked by mean gated score; the winner is tested once and persisted as
-   `saga_champion_rows.json` + `saga_champion_mask.npy`. If nothing beats the deployed curation,
-   the champion *is* the deployed curation and deploy is a no-op.
+   class-weighted linear surrogate scores candidates with a shaped fitness: balanced accuracy, vetoed when
+   any class's recall is more than 0.08 below the **floor**, the deployed curation's per-class
+   recall. The full pool is the tribes' starting genome, and the fallback floor on a first run with
+   nothing deployed.
+4. **Production model in the loop**: each generation the stitched champion plus a few alternates are
+   fitted with the production model (`TextClassifier.fit_model`, ~5 s each) and scored on balanced
+   validation accuracy. A candidate is **vetoed** when any class's recall is more than `SAGA_VETO`
+   (0.11, i.e. five or more of a class's ~38 validation rows) below the deployed curation's. A slice the model
+   prefers is adopted into the search and held for `SAGA_ADOPT_HOLD` generations. The archive keeps
+   the best scores.
+5. **Final pick**: the model has no seed, so nothing is re-measured: the champion is the
+   highest-scoring subset among the archive, the prior curations and the full pool. It is tested once
+   and persisted as `saga_champion_rows.json` + `saga_champion_mask.npy`. If nothing beats the deployed
+   curation, the champion *is* the deployed curation and deploy is a no-op.
 6. **Deploy** (`deploy_champion.py`, run automatically at the end unless `SAGA_DEPLOY=0`): rotates the
    current `ga_output.json` / `ga_output_combined.json` to `*_backup.json`, then writes the champion as
    `ga_output.json` (next warm start, and what `TextClassifier` trains on) and `ga_output_combined.json`
@@ -330,17 +307,21 @@ PyGAD `DataCreator.py` and the standalone `tribes_ga` runner were removed in Sep
 cd Wellington-Events-Scrapper
 python -m classification.Dataset --rebuild
 nohup caffeinate -i -m ./run_saga.sh > saga_run.log 2>&1 &
-# ~18h later the log prints "SAGA DONE" and ga_output*.json already hold the new champion.
-# Then retrain the CNN on ga_output.json:  .venv/bin/python -m classification.TextClassifier train
+# When the log prints "SAGA DONE", ga_output*.json already hold the new champion.
+# Then retrain on ga_output.json:  .venv/bin/python -m classification.TextClassifier train
 ```
 
 `run_saga.sh` sets the parameters below and documents why each is what it is; override any of them by
 exporting the env var before calling it. Progress is checkpointed every generation to
-`data/training/saga_archive_ckpt.npz` (top-10 masks), which is how a crashed run still leaves a
-materialisable subset behind.
+`data/training/saga_archive_ckpt.npz` (top-10 masks) and `data/training/saga_results.json` (scores,
+per-class recalls, every subset scored). The run's full state goes to `data/training/saga_state.pkl`: if
+a run dies, `SAGA_RESUME=1 ./run_saga.sh` continues it from its last finished generation. While that file
+exists a fresh run refuses to start; move it aside to start over. It is deleted when a run finishes.
+Stopping `run_saga.sh` (time limit, Ctrl-C, `launchctl bootout`) stops the scoring workers with it.
 
-Before deploying or believing any champion, confirm it with `./run_cnn_eval.sh`: SAGA's end-of-run
-`TEST=` is a SINGLE measurement, and its finalist ordering is a shortlist, not a result.
+The champion is chosen on the validation split, so its validation score is optimistic; its end-of-run
+`TEST=` is the honest number. `eval_subset.py <subset.json> ...` scores any subsets on the holdout in
+seconds each.
 
 ### SAGA Parameters (env vars)
 
@@ -349,14 +330,16 @@ Before deploying or believing any champion, confirm it with `./run_cnn_eval.sh`:
 | `SAGA_POP` | 40 | Population per class tribe |
 | `SAGA_GEN` | 30 | Generations |
 | `SAGA_FOLDS` | 3 | Surrogate CV folds |
-| `SAGA_CNN_EPOCHS` | 10 | In-loop steering CNN epochs |
-| `SAGA_FINAL_EPOCHS` / `SAGA_FINAL_SEEDS` | 100 / 42,7,123 | Final re-check |
-| `SAGA_VOCAB` | 20000 | CNN vocabulary |
+| `SAGA_TOPK` | 3 | Subsets scored with the production model per generation |
+| `SAGA_FINAL_TOPN` | 7 | Search-found finalists listed besides the forced ones |
 | `SAGA_WARMSTART_FROM` | `ga_output,ga_output_backup` | Prior subsets to inject, comma list (`none` to disable) |
 | `SAGA_DEPLOY` | 1 | Run `deploy_champion.py` at the end (`0` to only persist the champion files) |
-| `SAGA_CNN_FLOOR_TOL` / `SAGA_CNN_FLOOR_PEN` | 0.03 / 2.0 | CNN-side per-class recall gate vs prior curations |
+| `SAGA_VETO` | 0.11 | Gate: veto a subset with a class this far below the deployed curation |
+| `SAGA_ADOPT_HOLD` | 3 | Generations a model-adopted slice is protected |
+| `SAGA_WORKERS` | 8 | Processes scoring the surrogate |
+| `SAGA_RESUME` | 0 | `1` continues the run in `saga_state.pkl` |
 | `SAGA_PREFIX` | `saga` | Artifact filename prefix (use another value for test runs) |
-| `RICH_FEATURES` | 1 | Set `0` for the fast word-2000 surrogate |
+| `RICH_FEATURES` | 1 | Set `0` for the fast unigram surrogate |
 
 ## Project Structure
 
@@ -392,17 +375,16 @@ Wellington-Events-Scrapper/
 │   └── CategoryMapping.py       # Source-to-standard category mapping
 │
 ├── classification/              # ML pipeline (run as: python -m classification.<name>)
-│   ├── TextClassifier.py        # CNN event-type classifier (train/predict)
+│   ├── TextClassifier.py        # Event-type classifier (train/predict)
 │   ├── KidFriendlyClassifier.py # Kid-friendly binary classifier
 │   ├── GenerateData.py          # Build/clean training + unclassified datasets
 │   ├── Dataset.py               # Canonical group-aware train/val/test split
 │   └── LabelEvents.py           # Label events with the trained model
 │
-├── run_saga.py                  # SAGA: CNN-in-the-loop GA training-set curation
+├── run_saga.py                  # SAGA: GA training-set curation scored by the classifier
 ├── run_saga.sh                  # One curation cycle, with the rationale for each setting
 ├── deploy_champion.py           # Champion rows -> ga_output*.json
-├── cnn_eval_subset.py           # Multi-seed CNN score of a subset on the clean holdout
-├── run_cnn_eval.sh              # Run that eval over several subsets, with how to read it
+├── eval_subset.py               # Score curated subsets on the clean holdout
 ├── tribes_ga/                   # GA library used by SAGA (genome, engine, fitness, stitch)
 │
 ├── util/                        # Shared helpers and I/O
@@ -419,7 +401,7 @@ Wellington-Events-Scrapper/
 │   ├── scrapers/<Source>/       # Per-scraper checkpoints: events.json, urls.json, banned.json
 │   ├── training/                # Training/GA datasets (generated_data, ga_*, ...)
 │   └── logs/                    # Prediction/debug logs
-├── models/                      # Saved Keras models, tokenizers, label encoder
+├── models/                      # Saved models (event_classifier.joblib, kid-friendly Keras model)
 │
 ├── events.json                  # Published feed (aggregated events), read via raw URL
 ├── events_filtered.json         # Published filtered feed
@@ -481,12 +463,9 @@ Wellington-Events-Scrapper/
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `max_sequence_length` | 1500 | Maximum tokens per input |
-| `num_words` | 20000 | Vocabulary size (must match `CNN_EVAL_VOCAB`) |
-| `embedding_dim` | 400 | Embedding vector dimensions |
-| `batch_size` | 32 | Training batch size |
-| `patience` | 5 | Early stopping patience |
-| class weighting | on | Per-sample inverse frequency (must match `CNN_EVAL_CLASS_WEIGHT`) |
+| `num_words` | 20000 | Vocabulary size |
+| `REGULARISATION_C` | 20 | Inverse regularisation strength of the logistic regression |
+| class weighting | balanced | Loss reweighted by inverse class frequency |
 
 ### GenerateData Parameters
 
@@ -523,16 +502,13 @@ Wellington-Events-Scrapper/
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │ STEP 4: TRAIN CLASSIFIER                                        │
-│ In TextClassifier.py:                                           │
-│   should_train = True                                           │
-│   train_from_manual_training_files()           │
-│ Output: trained_model/, tokenizer_config.json, label_encoder    │
+│ $ python -m classification.TextClassifier train                 │
+│ Output: models/event_classifier.joblib                          │
 └─────────────────────────────┬───────────────────────────────────┘
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │ STEP 5: CLASSIFY EVENTS                                         │
-│ In TextClassifier.py:                                           │
-│   predict_from_file("generated_data.json", update_labels=False)│
+│ $ python -m classification.TextClassifier predict               │
 │ Output: predictions_log.txt, updated labels in source file      │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -563,8 +539,6 @@ Run from the repo root (or set `PYTHONPATH` to it) and rebuild the split first w
 
 **Memory issues during training:**
 - Reduce `num_words` vocabulary size
-- Reduce `embedding_dim`
-- Use smaller batch size
 
 ### Checking Training Data Quality
 

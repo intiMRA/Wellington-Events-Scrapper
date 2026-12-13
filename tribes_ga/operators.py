@@ -3,7 +3,7 @@ fitness-scaled mutation (bit flips; the anti-collapse trick from DataCreator),
 tournament selection, elitism, and ring migration."""
 from __future__ import annotations
 
-from typing import Callable, List
+from typing import Callable, List, Optional
 
 import numpy as np
 
@@ -11,6 +11,15 @@ from tribes_ga.config import TribesConfig
 from tribes_ga.genome import Individual, genome_length
 
 Evaluator = Callable[[Individual], float]
+# Scores a whole batch at once, in order; lets a caller spread the evaluations over processes.
+BatchEvaluator = Callable[[List[Individual]], List[float]]
+
+
+def evaluate_all(individuals: List[Individual], evaluate: Evaluator,
+                 evaluate_many: Optional[BatchEvaluator]) -> List[float]:
+    if evaluate_many is not None:
+        return evaluate_many(individuals)
+    return [evaluate(individual) for individual in individuals]
 
 
 def crossover(p1: Individual, p2: Individual, rng: np.random.Generator, cfg: TribesConfig) -> Individual:
@@ -59,14 +68,14 @@ def _flip(ind: Individual, k: int, rng: np.random.Generator) -> None:
 
 
 def mutate_batch(offspring: List[Individual], evaluate: Evaluator, cfg: TribesConfig,
-                 rng: np.random.Generator) -> None:
+                 rng: np.random.Generator, evaluate_many: Optional[BatchEvaluator] = None) -> None:
     """Flip a batch-relative number of bits per offspring: the fittest in the batch
     flips `mut_genes_min`, the worst `mut_genes_max` (scaled to this batch's fitness
     range), so the best candidates fine-tune while the rest explore. `mut_max_fraction`,
     when set, lowers that maximum to a share of the genome length. In place."""
     if not offspring:
         return
-    fits = np.array([evaluate(o) for o in offspring], dtype=np.float64)
+    fits = np.array(evaluate_all(offspring, evaluate, evaluate_many), dtype=np.float64)
     fits = np.where(np.isfinite(fits), fits, fits[np.isfinite(fits)].min() if np.any(np.isfinite(fits)) else 0.0)
     hi, lo = float(fits.max()), float(fits.min())
     span = hi - lo

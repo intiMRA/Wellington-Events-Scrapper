@@ -2,7 +2,7 @@
 
 > **Status (Sep 2026): library only.** The standalone runner (`python -m tribes_ga`), the
 > `benchmark`, `output`, and the island / hybrid / pipeline strategies were removed once the
-> CNN-in-the-loop driver **`run_saga.py`** (repo root) became the single production path.
+> model-in-the-loop driver **`run_saga.py`** (repo root) became the single production path.
 > SAGA uses the modules that remain: `config`, `genome` (diploid), `operators`, `engine`
 > (per-class populations, i.e. the coevolution tribe), `fitness` (shaped no-regression CV
 > fitness), `stitch`, and `warmstart`. Sections below describing the four strategies and the
@@ -217,19 +217,16 @@ A subset is scored by training on its samples and validating over the host pipel
 fixed CV folds. Per fold:
 
 ```
-fold_score = overall_accuracy
-           + reward_weight  · mean_c(recall_c)
-           − penalty_weight · Σ_c max(0, (baseline_recall_c − floor_tolerance) − recall_c)
+recall_c = a class's recall averaged over the folds
+fitness  = mean_c(recall_c)
+           − penalty_weight   (once, if any recall_c < baseline_recall_c − floor_tolerance)
 ```
 
-- **accuracy** is the primary signal.
-- the **reward** term gives an uphill gradient on mean per-class recall, so the search
-  always has somewhere to climb.
-- the **penalty** term is the no-regression floor: for every class whose recall falls more
-  than `floor_tolerance` below the *baseline* (measured once from the seed at the start of a
-  run), subtract the shortfall scaled by `penalty_weight`. The tolerance widens the seed
-  from a sharp spike into a navigable plateau — without it, warm-started search collapses
-  straight back onto the seed.
+- **balanced accuracy** (mean per-class recall) is the signal the search ranks by.
+- the **penalty** is the no-regression floor, applied as a veto: a subset in which any class's
+  recall is more than `floor_tolerance` below the *baseline* (measured once from the deployed
+  curation at the start of a run) scores `penalty_weight` lower, below every subset that keeps
+  all its classes. Smaller dips are not charged separately; they already cost balanced accuracy.
 
 Fitness is the mean fold score.
 
@@ -296,9 +293,9 @@ mask, fitness = run(TribesConfig(
 | `tournament_k` | `3` | Tournament size. |
 | `elitism` | `3` | Individuals carried over unchanged. |
 | `mut_genes_min` / `mut_genes_max` | `5` / `400` | Bit-flip range for batch-relative mutation. |
-| `floor_tolerance` | `0.03` | Allowed per-class recall dip below baseline before penalising. |
-| `reward_weight` | `0.25` | Weight on mean per-class recall. |
-| `penalty_weight` | `2.0` | Weight on the no-regression shortfall. |
+| `floor_tolerance` | `0.08` | Per-class recall dip below baseline that vetoes a subset. |
+| `reward_weight` | `0.25` | Unused; kept for the fitness signature. |
+| `penalty_weight` | `1.0` | Score lost by a vetoed subset. |
 | `n_folds` | `5` | CV folds used for fitness (fewer = faster, noisier). |
 | `warm_start` | `True` | Seed the initial population near the seed subset. |
 | `perturb_min` / `perturb_max` | `0.02` / `0.20` | Per-individual init perturbation range. |

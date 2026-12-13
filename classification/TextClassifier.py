@@ -1,34 +1,44 @@
-import numpy as np
-from keras.preprocessing.text import tokenizer_from_json
-from sklearn.preprocessing import LabelEncoder
-from sklearn.utils.class_weight import compute_class_weight
-from keras.preprocessing.text import Tokenizer
-from keras.utils import pad_sequences, to_categorical,set_random_seed
 import hashlib
 import json
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Embedding, Conv1D, GlobalMaxPooling1D, Dense
-from tensorflow.config.experimental import enable_op_determinism
-from keras.callbacks import EarlyStopping
-from tensorflow.keras.models import load_model
-import joblib
 import sys
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, NamedTuple, Sequence
+
+import joblib
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline, make_pipeline
 
 from util import FileNames, FileUtils, paths
 from model.EventInfo import EventInfo
 
-max_sequence_length = 1500
-# MUST match cnn_eval_subset.py (CNN_EVAL_VOCAB / CNN_EVAL_CLASS_WEIGHT) and the SAGA defaults.
-# These three are the configuration every subset is selected under, so when they drift from what is
-# deployed, the GA's per-class recall floors protect a model that is never shipped. Raised from 2,000
-# on 5 Oct 2026 for exactly that reason: a 2,000-word cap truncates the venue, artist and te reo tokens
-# that separate the minority classes, leaving mostly the generic vocabulary the categories share.
+# The event-category model: unigram TF-IDF into a class-weighted logistic regression. It has no
+# seed: one training subset gives one model and one score.
+# fit_model is the ONLY place the model is configured. Production, eval_subset.py and SAGA all
+# call it, so the model a subset is selected under is the model that ships.
 num_words = 20000
-embedding_dim = 400
-# Files whose bytes identify the deployed model: a retrain rewrites all three.
-_MODEL_ARTEFACTS = ("trained_model/variables/variables.data-00000-of-00001",
-                    "tokenizer_config.json", "label_encoder.joblib")
+REGULARISATION_C = 20.0
+MAX_ITERATIONS = 1000
+MODEL_FILE = "event_classifier.joblib"
+# An event gets its runner-up label too when that label is at least RUNNER_UP_MIN_RATIO as probable
+# as the first AND at least RUNNER_UP_MIN_PROBABILITY probable itself. The second condition drops
+# the rows where the model is lost: a top label near 0.3 with a runner-up near 0.15, both wrong.
+RUNNER_UP_MIN_RATIO = 0.3
+RUNNER_UP_MIN_PROBABILITY = 0.2
+# Files whose bytes identify the deployed model: a retrain rewrites them.
+_MODEL_ARTEFACTS = (MODEL_FILE,)
+
+
+def fit_model(texts: Sequence[str], labels: Sequence[Any]) -> Pipeline:
+    """Fit the event-category model on `texts`. The vocabulary is the 20,000 most frequent words
+    of `texts` themselves. class_weight="balanced" reweights the loss by inverse class frequency:
+    the largest class has about 26 times the rows of the smallest, and without it the small
+    classes are barely learned."""
+    model: Pipeline = make_pipeline(
+        TfidfVectorizer(max_features=num_words, sublinear_tf=True),
+        LogisticRegression(C=REGULARISATION_C, class_weight="balanced", max_iter=MAX_ITERATIONS))
+    model.fit(list(texts), list(labels))
+    return model
 
 
 def _load_rows(file_name: str) -> List[Dict[str, Any]]:
@@ -60,10 +70,15 @@ def check_subset_matches_split(subset: List[Dict[str, Any]], pool: List[Dict[str
         raise StaleSubsetError(leaked, stale)
 
 
+def _accuracy(model: Pipeline, rows: List[Dict[str, Any]]) -> float:
+    predicted = model.predict([row["description"] for row in rows])
+    return float(np.mean(predicted == np.array([row["label"] for row in rows])))
+
+
 def train_from_manual_training_files(subset_file: str = FileNames.GA_OUTPUT) -> float:
-    """Train and save the model the way cnn_eval_subset.py measures a subset: fit on the whole
-    curated subset, stop on the clean validation split, and never fit a held-out row. Returns
-    the accuracy on the test split, which is therefore the saved model's own."""
+    """Train and save the model the way eval_subset.py measures a subset: fit on the whole curated
+    subset and never on a held-out row. Returns the accuracy on the test split, which is therefore
+    the saved model's own."""
     subset = _load_rows(subset_file)
     validation = _load_rows(FileNames.VALIDATION_SPLIT)
     test = _load_rows(FileNames.TEST_SPLIT)
@@ -73,78 +88,11 @@ def train_from_manual_training_files(subset_file: str = FileNames.GA_OUTPUT) -> 
         raise SystemExit(f"{subset_file}: {error}. Redeploy the curation against the current split "
                          f"before training.") from error
 
-    tokenizer = Tokenizer(num_words=num_words, oov_token="<unk>")
-    tokenizer.fit_on_texts([row["description"] for row in subset])
-    label_encoder = LabelEncoder()
-    label_encoder.fit([row["label"] for row in subset])
-    num_classes = len(label_encoder.classes_)
-    set_random_seed(13453379)
-    enable_op_determinism()
-
-    def encode(rows: List[Dict[str, Any]]) -> Tuple[np.ndarray, np.ndarray]:
-        sequences = tokenizer.texts_to_sequences([row["description"] for row in rows])
-        return (pad_sequences(sequences, maxlen=max_sequence_length, padding='post'),
-                to_categorical(label_encoder.transform([row["label"] for row in rows]), num_classes=num_classes))
-
-    X_train, Y_train = encode(subset)
-    X_val, Y_val = encode(validation)
-    X_test, Y_test = encode(test)
-    return train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_encoder, tokenizer)
-
-def train(num_classes, X_train, Y_train, X_val, Y_val, X_test, Y_test, label_encoder=None, tokenizer=None, epochs=100, verbose=1) -> float:
-    model = Sequential()
-    model.add(Embedding(input_dim=num_words, output_dim=embedding_dim, input_length=max_sequence_length))
-    model.add(Conv1D(filters=512, kernel_size=3, activation='relu'))
-    model.add(GlobalMaxPooling1D())
-    model.add(Dense(units=64, activation='relu'))
-    model.add(Dense(units=num_classes, activation='softmax'))
-
-    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
-
-    early_stopping_callback = EarlyStopping(
-        monitor='val_loss',
-        patience=5,
-        mode='min',
-        restore_best_weights=True,
-        min_delta=0.0001
-    )
-
-    # Per-sample inverse-frequency weights. The class distribution is heavily skewed (the scarcest
-    # class has ~115 pool rows against thousands for the largest), and without this the loss is
-    # dominated by the majority classes, so the minority ones are never learned well. Reweighting
-    # rather than undersampling is deliberate: this CNN is data-hungry, and cutting the majority
-    # classes down to balance measured WORSE (0.737) than weighting all the data (0.752).
-    # Validation is deliberately left unweighted so val_loss — what EarlyStopping monitors — keeps
-    # meaning plain held-out loss, matching the eval harness.
-    y_int = Y_train.argmax(axis=1)
-    present = np.unique(y_int)
-    weight_for = dict(zip(present.tolist(),
-                          compute_class_weight("balanced", classes=present, y=y_int).tolist()))
-    sample_weight = np.array([weight_for[int(c)] for c in y_int], dtype="float32")
-
-    model.fit(
-        X_train, Y_train,
-        epochs=epochs,
-        batch_size=32,
-        validation_data=(X_val, Y_val),
-        callbacks=[early_stopping_callback],
-        sample_weight=sample_weight,
-        verbose=verbose
-    )
-
-    loss, accuracy = model.evaluate(X_test, Y_test)
-    print(f"Test Loss: {loss:.4f}, Test Accuracy: {accuracy:.4f}")
-    if not label_encoder and not tokenizer:
-        return accuracy
-    # include_optimizer=False: Adam's m/v moment tensors are two extra copies of every trainable
-    # weight (66 of 99 MB at 20k vocab) and are only needed to RESUME training. Nothing here does —
-    # every retrain builds a fresh model, and load_model() is prediction-only. Keeping them tripled
-    # the deployed artifact for nothing.
-    model.save(paths.model_path('trained_model'), include_optimizer=False)
-    tokenizer_json = tokenizer.to_json()
-    with open(paths.model_path('tokenizer_config.json'), 'w', encoding='utf-8') as f:
-        f.write(json.dumps(tokenizer_json, ensure_ascii=False))
-    joblib.dump(label_encoder, paths.model_path('label_encoder.joblib'))
+    model = fit_model([row["description"] for row in subset], [row["label"] for row in subset])
+    accuracy = _accuracy(model, test)
+    print(f"Trained on {len(subset)} rows. Validation Accuracy: {_accuracy(model, validation):.4f}, "
+          f"Test Accuracy: {accuracy:.4f}")
+    joblib.dump(model, paths.model_path(MODEL_FILE))
     return accuracy
 
 
@@ -172,29 +120,34 @@ def classify_events(events: List[EventInfo], only_empty: bool = True) -> None:
     targets = [event for event in events if not event.labels] if only_empty else list(events)
     if not targets:
         return
-    classification_model, loaded_tokenizer, loaded_label_encoder = load_models_from_file()
     texts = [f"{event.name}, {event.long_description}" for event in targets]
-    label_lists = _predict_label_lists(classification_model, loaded_tokenizer, loaded_label_encoder, texts)
+    label_lists = _predict_label_lists(load_model_from_file(), texts)
     for event, labels in zip(targets, label_lists):
         event.labels = labels
 
 
-def _predict_label_lists(classification_model, loaded_tokenizer, loaded_label_encoder, texts: List[str]) -> List[List[str]]:
-    sequences = loaded_tokenizer.texts_to_sequences(texts)
-    padded_sequences = pad_sequences(sequences, maxlen=max_sequence_length, padding='post')
+class LabelProbability(NamedTuple):
+    label: str
+    probability: float
 
-    predictions = classification_model.predict(padded_sequences)
 
-    label_lists = []
-    for predictions_array in predictions:
-        indecies = np.argpartition(predictions_array, -2)[-2:]
-        indecies = indecies[np.argsort(-predictions_array[indecies])]
+def _top_labels(model: Pipeline, texts: List[str]) -> List[List[LabelProbability]]:
+    """Each text's most probable label, plus the runner-up when it is probable enough
+    (RUNNER_UP_MIN_RATIO and RUNNER_UP_MIN_PROBABILITY)."""
+    top: List[List[LabelProbability]] = []
+    for probabilities in model.predict_proba(texts):
+        first, second = np.argsort(-probabilities)[:2]
+        runner_up_counts = (probabilities[second] >= probabilities[first] * RUNNER_UP_MIN_RATIO
+                            and probabilities[second] >= RUNNER_UP_MIN_PROBABILITY)
+        top.append([LabelProbability(str(model.classes_[index]), float(probabilities[index]))
+                    for index in ([first, second] if runner_up_counts else [first])])
+    return top
 
-        if predictions_array[indecies[1]] < predictions_array[indecies[0]] * 0.5:
-            indecies = indecies[:1]
 
-        label_lists.append([str(label) for label in loaded_label_encoder.inverse_transform(indecies)])
-    return label_lists
+def _predict_label_lists(model: Pipeline, texts: List[str]) -> List[List[str]]:
+    return [[item.label for item in labels] for labels in _top_labels(model, texts)]
+
+
 def predict_from_file(file_name, update_labels=False):
     """
     Predicts the labels for descriptions in a given file.
@@ -205,7 +158,7 @@ def predict_from_file(file_name, update_labels=False):
     # Labels that should be auto-accepted when predicted
     AUTO_ACCEPT_LABELS = {"Music & Concerts", "Markets & Fairs", "Classes & Workshops", "Film & Media"}
 
-    classification_model, loaded_tokenizer, loaded_label_encoder = load_models_from_file()
+    model = load_model_from_file()
     with open(file_name, mode="r") as f:
         data = json.loads(f.read())
         texts_to_predict = []
@@ -221,24 +174,9 @@ def predict_from_file(file_name, update_labels=False):
             else:
                 given_labels.append(item["label"])
 
-    sequences = loaded_tokenizer.texts_to_sequences(texts_to_predict)
-    padded_sequences = pad_sequences(sequences, maxlen=max_sequence_length, padding='post')
-
-    predictions = classification_model.predict(padded_sequences)
-
-    predicted_labels = []
-    for predictions_array in predictions:
-        indecies = np.argpartition(predictions_array, -2)[-2:]
-        indecies = indecies[np.argsort(-predictions_array[indecies])]
-
-        if predictions_array[indecies[1]] < predictions_array[indecies[0]] * 0.5:
-            indecies = [indecies[0]]
-
-        if len(indecies) == 0:
-            predicted_labels.append([{"label": None, "confidence": f"Confidence 0%"}])
-        else:
-            label_dict = [{"label": label, "confidence": f"Confidence: {predictions_array[index] * 100:.2f}%"} for label, index in zip(loaded_label_encoder.inverse_transform(indecies), indecies)]
-            predicted_labels.append(label_dict)
+    predicted_labels = [[{"label": item.label, "confidence": f"Confidence: {item.probability * 100:.2f}%"}
+                         for item in labels]
+                        for labels in _top_labels(model, texts_to_predict)]
 
     # Track label updates
     labels_updated = 0
@@ -298,18 +236,14 @@ def predict_from_file(file_name, update_labels=False):
 
     return predicted_labels
 
-def load_models_from_file():
-    classification_model = load_model(paths.model_path("trained_model"), compile=False)
-    with open(paths.model_path('tokenizer_config.json'), 'r', encoding='utf-8') as f:
-        tokenizer_config_string = json.loads(f.read())
-    loaded_tokenizer = tokenizer_from_json(tokenizer_config_string)
+def load_model_from_file() -> Pipeline:
+    model: Pipeline = joblib.load(paths.model_path(MODEL_FILE))
+    return model
 
-    loaded_label_encoder = joblib.load(paths.model_path('label_encoder.joblib'))
-    return classification_model, loaded_tokenizer, loaded_label_encoder
 
 if __name__ == "__main__":
-    # `train` retrains from data/training/ga_output.json (the deployed curation), stopping on the
-    # validation split, and OVERWRITES models/. `predict` only reads the deployed model.
+    # `train` retrains from data/training/ga_output.json (the deployed curation) and OVERWRITES the
+    # model in models/. `predict` only reads the deployed model.
     #     .venv/bin/python -m classification.TextClassifier [train|predict] [file.json]
     # Default target is generated_data.json; pass ga_output.json to re-score training rows,
     # remembering that the deployed model was fitted on them, so that measures memorisation.

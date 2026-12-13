@@ -14,12 +14,14 @@ import numpy as np
 from tribes_ga import genome, operators, warmstart
 from tribes_ga.config import TribesConfig
 from tribes_ga.genome import Individual
+from tribes_ga.operators import BatchEvaluator
 
 Evaluator = Callable[[Individual], float]
 
 
 def make_population(length: int, size: int, base_mask: Optional[np.ndarray],
-                    cfg: TribesConfig, rng: np.random.Generator, evaluate: Evaluator) -> List[Individual]:
+                    cfg: TribesConfig, rng: np.random.Generator, evaluate: Evaluator,
+                    evaluate_many: Optional[BatchEvaluator] = None) -> List[Individual]:
     """Build and score one population of `size` genomes over a mask of `length` genes.
 
     Warm start clones the seed once and fills the rest with near-seed perturbations
@@ -35,13 +37,13 @@ def make_population(length: int, size: int, base_mask: Optional[np.ndarray],
     else:
         for _ in range(size):
             pop.append(genome.from_mask(warmstart.random_mask(length, rng), cfg.diploid))
-    for ind in pop:
-        ind.fitness = evaluate(ind)
+    for ind, fit in zip(pop, operators.evaluate_all(pop, evaluate, evaluate_many)):
+        ind.fitness = fit
     return pop
 
 
 def evolve(pop: List[Individual], evaluate: Evaluator, cfg: TribesConfig,
-           rng: np.random.Generator) -> List[Individual]:
+           rng: np.random.Generator, evaluate_many: Optional[BatchEvaluator] = None) -> List[Individual]:
     """Advance one population by a single generation: elitism carried over, the rest
     filled by tournament-selected crossover then batch-relative fitness-scaled
     mutation. Returns the next population (same size)."""
@@ -52,9 +54,9 @@ def evolve(pop: List[Individual], evaluate: Evaluator, cfg: TribesConfig,
         p1 = operators.tournament_select(pop, cfg.tournament_k, rng)
         p2 = operators.tournament_select(pop, cfg.tournament_k, rng)
         offspring.append(operators.crossover(p1, p2, rng, cfg))
-    operators.mutate_batch(offspring, evaluate, cfg, rng)
-    for o in offspring:
-        o.fitness = evaluate(o)
+    operators.mutate_batch(offspring, evaluate, cfg, rng, evaluate_many)
+    for o, fit in zip(offspring, operators.evaluate_all(offspring, evaluate, evaluate_many)):
+        o.fitness = fit
     return next_gen + offspring
 
 

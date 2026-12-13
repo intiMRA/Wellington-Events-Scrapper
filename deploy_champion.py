@@ -1,5 +1,5 @@
 """Deploy a SAGA champion: turn `saga_champion_rows.json` (written by run_saga.py) into the
-files the CNN trains on and the next SAGA loop warm-starts from.
+files the classifier trains on and the next SAGA loop warm-starts from.
 
     data/training/ga_output.json           = champion rows (training-pool subset)     -> SAGA_WARMSTART_FROM=ga_output,
                                                                                          TextClassifier train

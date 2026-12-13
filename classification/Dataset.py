@@ -34,6 +34,7 @@ Run ``python -m classification.Dataset --rebuild`` to force a rebuild.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -60,6 +61,11 @@ from classification import TextClassifier
 from model.CategoryMapping import EventCategory
 from util import FileNames, paths
 
+# Shape of the 'NN' surrogate's token input and embedding.
+NN_SEQUENCE_LENGTH = 1500
+NN_EMBEDDING_DIM = 400
+
+
 class ModelChoice(StrEnum):
     LR = "LR"    # TF-IDF + LogisticRegression
     NN = "NN"    # tokenizer + padded sequences + Keras
@@ -80,7 +86,7 @@ MODEL_CHOICE = ModelChoice.LR
 # Rich surrogate features for the LR path: word (1,2)-grams + char_wb (2,5)-grams (sublinear, min_df=2)
 # scored with a LinearSVC. On the clean split this lifts held-out accuracy from ~0.71 (word-2000 unigram +
 # LogReg) to ~0.82 — i.e. the ~0.75 wall the GA plateaued at was the *representation*, not the data. The GA
-# fitness surrogate uses fit_predict/X_pool, so this makes the GA curate the CNN's training data on a far
+# fitness surrogate uses fit_predict/X_pool, so this makes the GA curate the classifier's training data on a far
 # stronger signal. Set False (or env RICH_FEATURES=0) to restore the legacy word-2000 unigram + LogReg
 # surrogate — much faster, which the coevolution search (thousands of fitness calls) needs.
 RICH_FEATURES = os.environ.get("RICH_FEATURES", "1") == "1"
@@ -95,6 +101,10 @@ VALIDATION_FRACTION = 0.2    # per-class fraction held out for validation
 # single split so no near-twin ever straddles train/val/test. Only rows with NO near-twin
 # anywhere in the pool are eligible for the held-out sets. See build_splits().
 NEAR_DUP_SIM = 0.80
+# A row carrying this key was collected from an archive to enrich a scarce class (its value is the
+# page URL), not scraped for the live feed. Such rows train the model but never enter the held-out
+# sets and do not count towards their size, so validation and test stay a sample of the live feed.
+ENRICHMENT_KEY = "source"
 
 # The canonical training labels: every EventCategory except the OTHER catch-all. Rows
 # whose label is not one of these (e.g. "Ignore") are dropped before splitting.
@@ -287,7 +297,7 @@ def build_splits() -> None:
     for d in data:
         by_class[d["label"]].append(d)
 
-    min_class = min(len(v) for v in by_class.values())
+    min_class = min(sum(1 for d in v if ENRICHMENT_KEY not in d) for v in by_class.values())
     test_n = int(min_class * TEST_FRACTION)
     val_n = int(min_class * VALIDATION_FRACTION)
     if test_n < 1 or val_n < 1:
@@ -309,8 +319,8 @@ def build_splits() -> None:
         twins_left_out += len(rows) - len(forced_ids) - len(rest)
         # Only singletons (no near-twin anywhere in the pool) may enter the held-out sets;
         # any row that shares a near-duplicate group is routed to training.
-        singles = [d for d in rest if group_size[d["_grp"]] == 1]
-        grouped = [d for d in rest if group_size[d["_grp"]] > 1]
+        singles = [d for d in rest if group_size[d["_grp"]] == 1 and ENRICHMENT_KEY not in d]
+        grouped = [d for d in rest if group_size[d["_grp"]] > 1 or ENRICHMENT_KEY in d]
 
         need_t = max(0, test_n - len(forced_test))
         need_v = max(0, val_n - len(forced_val))
@@ -400,6 +410,12 @@ _label_encoder.fit(sorted(CANONICAL_LABELS))
 num_classes = int(len(_label_encoder.classes_))
 ALL_LABELS = list(range(num_classes))
 
+# Identifies the split this process loaded. A long run compares its workers' value with its own, so a split
+# rebuilt on disk mid-run (which a respawned worker would load) stops the run instead of mixing two pools.
+SPLIT_FINGERPRINT = hashlib.sha256(json.dumps(
+    [[(d["description"], d["label"]) for d in rows] for rows in (_training, _validation, _test)]
+).encode("utf-8")).hexdigest()
+
 _train_desc = [d["description"] for d in _training]
 _val_desc = [d["description"] for d in _validation]
 _test_desc = [d["description"] for d in _test]
@@ -410,7 +426,7 @@ if MODEL_CHOICE == ModelChoice.NN:
 
     def _pad(descs: List[str]) -> np.ndarray:
         seqs = _tokenizer.texts_to_sequences(descs)
-        return np.array(pad_sequences(seqs, maxlen=TextClassifier.max_sequence_length, padding="post"))
+        return np.array(pad_sequences(seqs, maxlen=NN_SEQUENCE_LENGTH, padding="post"))
 
     X_pool = _pad(_train_desc)
     X_val = _pad(_val_desc)
@@ -452,8 +468,8 @@ def fit_predict(train_idx: np.ndarray, eval_idx: np.ndarray) -> Optional[np.ndar
         set_random_seed(CV_SEED)
         enable_op_determinism()
         model = Sequential()
-        model.add(Embedding(input_dim=TextClassifier.num_words, output_dim=TextClassifier.embedding_dim,
-                            input_length=TextClassifier.max_sequence_length))
+        model.add(Embedding(input_dim=TextClassifier.num_words, output_dim=NN_EMBEDDING_DIM,
+                            input_length=NN_SEQUENCE_LENGTH))
         model.add(GlobalAveragePooling1D())
         model.add(Dense(units=num_classes, activation="softmax"))
         model.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"])

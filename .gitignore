@@ -39,9 +39,13 @@ data/training/saga_*
 data/training/review_queue.json
 data/training/carry_over_proposals.json
 data/training/classifier_proposals.json
-# Eval harness outputs (cnn_eval_subset.py) and the curation head-to-head.
+# Eval harness outputs (eval_subset.py).
+data/training/eval_*.json
+# Results of the retired Conv1D network's evals, kept on disk as the record behind the model switch.
 data/training/cnn_eval_*.json
 data/training/compare_curations_results.json
+data/training/arch_eval_*
+arch_eval_*.log
 # Run logs from the GA, the eval harness and retraining.
 saga*.log
 cnn_eval_*.log

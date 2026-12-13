@@ -67,10 +67,12 @@ class TribesConfig:
     # re-randomised while a 3,000-gene tribe's lose 13%.
     mut_max_fraction: Optional[float] = None
 
-    # --- shaped fitness (borrowed from DataCreator) ---
-    floor_tolerance: float = 0.03
+    # --- shaped fitness: balanced accuracy, vetoed by `penalty_weight` when a class's recall is more
+    # than `floor_tolerance` below the baseline's. 0.08 fired on the one subset of 30 that had lost
+    # nearly half of a class; 0.05 fired on six that scored as well held-out as the rest. ---
+    floor_tolerance: float = 0.08
     reward_weight: float = 0.25
-    penalty_weight: float = 2.0
+    penalty_weight: float = 1.0
     n_folds: int = 5             # CV folds used for fitness (fewer = faster, noisier; max 5)
 
     # --- warm start (near-seed init that stabilised DataCreator) ---

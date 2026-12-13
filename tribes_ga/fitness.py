@@ -1,19 +1,29 @@
 """Shaped cross-validated fitness over the shared training pool.
 
-Data (pool, labels, folds, per-fold trainer) comes from ``classification.Dataset`` — the
-single source of truth shared with the incumbent DataCreator GA. The scoring itself is
-reimplemented here so a tribes run owns its own baseline / tolerance / reward weights.
+Data (pool, labels, folds, per-fold trainer) comes from ``classification.Dataset``. The scoring
+is here so a run owns its own baseline and tolerance.
 
-fold_score = mean_c(recall_c)   # balanced accuracy (surrogate trains class-weighted)
-           - penalty_weight * sum_c max(0, (baseline_recall_c - floor_tolerance) - recall_c)
+recall_c = a class's recall averaged over the folds
+fitness  = mean_c(recall_c)                    # balanced accuracy (surrogate trains class-weighted)
+           - penalty_weight                    # once, when ANY class has
+             if recall_c < baseline_recall_c - floor_tolerance
+
+The floor is a veto on a deep hole in one class, not a charge for every small shortfall: adding the
+shortfalls of 16 classes up swamps the balanced accuracy the fitness is meant to rank by, and the
+ranking then follows held-out accuracy far less well (Spearman +0.29 against +0.72 on 30 subsets).
 
 `selected` are GLOBAL training-pool indices (into Dataset.X_pool / pool_labels).
 """
 from __future__ import annotations
 
+from concurrent.futures import Executor
 from typing import List, Optional
 
 import numpy as np
+# loky (vendored in joblib, so no extra dependency) rather than multiprocessing: its workers do not
+# re-import the launching script, and run_saga.py does heavy module-level work (tokenizers, padded
+# arrays) that a multiprocessing "spawn" child would repeat. "fork" is unsafe once TensorFlow is loaded.
+from joblib.externals.loky import get_reusable_executor
 from sklearn.metrics import recall_score
 
 from classification import Dataset as ds
@@ -28,9 +38,45 @@ _baseline_fold_recall: Optional[List[np.ndarray]] = None
 _folds: List[np.ndarray] = list(ds.POOL_FOLDS)
 
 
+# Worker processes for cv_fitness_many, or None to score in this process. Evaluations are
+# independent and deterministic, so the scores are the same either way.
+_executor: Optional[Executor] = None
+# Seconds an idle worker survives. A worker costs ~30 s to start (it imports Dataset); between
+# generations the workers idle for under a minute while the production model scores the candidates,
+# so ten minutes keeps them alive through a run and lets strays of a dead run exit soon.
+WORKER_IDLE_SECONDS = 600
+
+
 def set_folds(n: int) -> None:
     global _folds
     _folds = list(ds.POOL_FOLDS)[:n] if n else list(ds.POOL_FOLDS)
+
+
+def _init_worker(n_folds: int, baseline: Optional[List[np.ndarray]], split_fingerprint: str) -> None:
+    global _baseline_fold_recall
+    # A worker loads the split from disk when it starts, and workers are respawned during a run. If the
+    # split was rebuilt since the run began, this worker's pool differs from the run's: refuse to score.
+    if ds.SPLIT_FINGERPRINT != split_fingerprint:
+        raise RuntimeError("worker loaded a different split from the run's; was the split rebuilt mid-run?")
+    set_folds(n_folds)
+    _baseline_fold_recall = baseline
+
+
+def start_workers(n_workers: int) -> None:
+    """Score cv_fitness_many batches in `n_workers` processes from now on. Call after the folds
+    and the baseline are set: each worker is started with a copy of both."""
+    global _executor
+    _executor = get_reusable_executor(max_workers=n_workers, timeout=WORKER_IDLE_SECONDS,
+                                      initializer=_init_worker,
+                                      initargs=(len(_folds), _baseline_fold_recall, ds.SPLIT_FINGERPRINT))
+
+
+def stop_workers() -> None:
+    """Shut the worker processes down and score in this process again."""
+    global _executor
+    if _executor is not None:
+        _executor.shutdown(wait=True)
+        _executor = None
 
 
 def set_baseline(seed_indices: np.ndarray) -> None:
@@ -71,21 +117,30 @@ def cv_fitness(selected: np.ndarray, floor_tolerance: float, reward_weight: floa
     the subset's samples outside each fold, validates on the whole fold."""
     if selected.shape[0] < 2:
         return float("-inf")
-    scores: List[float] = []
-    for fold, (train_fold, val_fold) in enumerate(_folds):
+    fold_recalls: List[np.ndarray] = []
+    for train_fold, val_fold in _folds:
         train_idx = np.intersect1d(selected, train_fold)
         preds = ds.fit_predict(train_idx, val_fold)
         if preds is None:
             return 0.0
-        y_true = ds.pool_labels[val_fold]
-        recalls = recall_score(y_true, preds, labels=ds.ALL_LABELS, average=None, zero_division=0)
-        # BALANCED accuracy (mean per-class recall), not raw accuracy: the surrogate now trains
-        # class-weighted (Dataset.fit_predict), so raw accuracy would let the 3k-row classes
-        # dominate the ruler. reward_weight is retained in the signature but folded in here.
-        balanced = float(recalls.mean())
-        if _baseline_fold_recall is None:
-            scores.append(balanced)
-        else:
-            deficit = float(np.maximum(0.0, (_baseline_fold_recall[fold] - floor_tolerance) - recalls).sum())
-            scores.append(balanced - penalty_weight * deficit)
-    return float(np.mean(scores))
+        fold_recalls.append(recall_score(ds.pool_labels[val_fold], preds, labels=ds.ALL_LABELS,
+                                         average=None, zero_division=0))
+    recalls = np.mean(fold_recalls, axis=0)
+    # BALANCED accuracy (mean per-class recall), not raw accuracy: the surrogate trains
+    # class-weighted (Dataset.fit_predict), so raw accuracy would let the 3k-row classes
+    # dominate the ruler. reward_weight is retained in the signature and unused.
+    balanced = float(recalls.mean())
+    if _baseline_fold_recall is None:
+        return balanced
+    floor = np.mean(_baseline_fold_recall, axis=0) - floor_tolerance
+    return balanced - (penalty_weight if bool(np.any(recalls < floor)) else 0.0)
+
+
+def cv_fitness_many(selections: List[np.ndarray], floor_tolerance: float, reward_weight: float,
+                    penalty_weight: float) -> List[float]:
+    """cv_fitness of each subset, in order; scored across the workers when start_workers has run."""
+    if _executor is None:
+        return [cv_fitness(selected, floor_tolerance, reward_weight, penalty_weight) for selected in selections]
+    futures = [_executor.submit(cv_fitness, selected, floor_tolerance, reward_weight, penalty_weight)
+               for selected in selections]
+    return [future.result() for future in futures]
