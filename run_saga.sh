@@ -24,8 +24,8 @@
 # DEPLOY is gated on `replaced`: if the champion is a prev_* subset the run prints ROLLBACK CANDIDATE and
 # writes nothing, because rotating a backup into place is a rollback and that is a human decision.
 #
-# AFTER THE RUN: the champion was chosen on the validation split, so its validation score is optimistic.
-# Its end-of-run TEST= is the honest number; compare subsets with eval_subset.py (seconds each).
+# AFTER THE RUN: the champion has to be ahead on the pool folds and not behind on the validation split, so most
+# runs keep the deployed curation. Its end-of-run TEST= is the number no part of the run has seen; compare subsets with eval_subset.py (seconds each).
 cd "$(dirname "$0")"
 export PYTHONPATH=$PWD RICH_FEATURES=0
 export SAGA_POP=${SAGA_POP:-40} SAGA_GEN=${SAGA_GEN:-30}

@@ -58,6 +58,7 @@ from tensorflow.keras.layers import Dense, Embedding, GlobalAveragePooling1D
 from tensorflow.keras.models import Sequential
 
 from classification import TextClassifier
+from classification.GenerateData import strip_boilerplate
 from model.CategoryMapping import EventCategory
 from util import FileNames, paths
 
@@ -101,6 +102,28 @@ VALIDATION_FRACTION = 0.2    # per-class fraction held out for validation
 # single split so no near-twin ever straddles train/val/test. Only rows with NO near-twin
 # anywhere in the pool are eligible for the held-out sets. See build_splits().
 NEAR_DUP_SIM = 0.80
+# Two rows with the same title key are the same event only when their bodies also share this much text
+# (char_wb cosine). Without it a generic title ("Prize Giving", "Open Day") chains different organisers'
+# events into one group.
+TITLE_MATCH_MIN_SIM = 0.30
+# Venue and ticketing notes Ticketmaster attaches to listings, removed (with the boilerplate GenerateData
+# strips) before rows are compared: many listings carry little else, so the notes alone made different
+# shows look like copies of one another.
+_TICKETING_NOTES = [re.compile(p, re.DOTALL) for p in (
+    r"Note:\s*Fees for Primary Tickets.*",
+    r"Please note: There is no elevator in the Opera House.*?1205\.?",
+    r"Nearby Attractions\s*\n[^\n]*upcoming events\.",
+    r"Child Policy:[^\n]*",
+    r"\bInformation\b",
+)]
+
+
+def _comparable_text(description: str) -> str:
+    """The description as near-duplicate detection compares it: without ticketing boilerplate and notes."""
+    text = strip_boilerplate(description)
+    for pattern in _TICKETING_NOTES:
+        text = pattern.sub(" ", text)
+    return text
 # A row carrying this key was collected from an archive to enrich a scarce class (its value is the
 # page URL), not scraped for the live feed. Such rows train the model but never enter the held-out
 # sets and do not count towards their size, so validation and test stay a sample of the live feed.
@@ -196,8 +219,10 @@ def _title_key(description: str) -> str:
 
 
 def _near_dup_groups(descs: List[str]) -> np.ndarray:
-    """Union-find over the pool: rows are merged when their signatures match, their title keys
-    match, OR their char_wb(2,5) TF-IDF cosine >= NEAR_DUP_SIM. Returns a component id per row."""
+    """Union-find over the pool: rows are merged when their signatures match, their title keys match
+    and their bodies share some text, OR their char_wb(2,5) TF-IDF cosine >= NEAR_DUP_SIM. Cosines are
+    taken with ticketing boilerplate and notes removed: on short listings the shared boilerplate alone
+    passes NEAR_DUP_SIM and once chained 61 different shows into one group. Returns a component id per row."""
     n = len(descs)
     parent = list(range(n))
 
@@ -221,20 +246,23 @@ def _near_dup_groups(descs: List[str]) -> np.ndarray:
         else:
             first_by_sig[s] = i
 
-    # 2) identical title keys (catches re-listings whose body was rewritten or extended)
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True)
+    X = normalize(vec.fit_transform([_comparable_text(d) for d in descs]))
+
+    # 2) identical title keys whose bodies share some text (re-listings whose body was rewritten or extended)
     first_by_title: Dict[str, int] = {}
     for i, d in enumerate(descs):
         key = _title_key(d)
         if not key:
             continue
         if key in first_by_title:
-            union(first_by_title[key], i)
+            j = first_by_title[key]
+            if float(X[i].multiply(X[j]).sum()) >= TITLE_MATCH_MIN_SIM:
+                union(j, i)
         else:
             first_by_title[key] = i
 
     # 3) char_wb cosine >= NEAR_DUP_SIM (catches same event across sources / reworded copies)
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True)
-    X = normalize(vec.fit_transform(descs))
     block = 512
     for b0 in range(0, n, block):
         b1 = min(b0 + block, n)

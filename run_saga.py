@@ -1,9 +1,10 @@
-"""Surrogate-assisted GA (SAGA) — DIPLOID COEVOLUTION + model-scored archive + WARM-START from prev curation.
+"""Surrogate-assisted GA (SAGA) — DIPLOID COEVOLUTION + judged archive + WARM-START from prev curation.
 
 A fast class-weighted linear surrogate ranks candidates inside each generation on cross-validation folds of the
-pool; the PRODUCTION model (classification.TextClassifier.fit_model) is then fitted on the stitched champion and
-two alternates and scored on the validation split; an archive keeps the best model-scored subsets. The production
-model has no seed, so one subset has one score and nothing is re-measured. On top of that sits the continual-loop
+pool; the stitched champion and two alternates are then JUDGED: ranked by balanced accuracy over all five pool
+folds, and vetoed when the PRODUCTION model (classification.TextClassifier.fit_model) fitted on them loses a class
+on the validation split. An archive keeps the best judged subsets. Neither model has a seed, so one subset has one
+score and nothing is re-measured. On top of that sits the continual-loop
 piece: inject the previous best curation (`ga_output.json`, the last DEPLOYED subset) into the search so the run
 can only IMPROVE on it. Two injection points, both cheap and complementary:
   * PREV-CURATION ANCHORS: score each prior subset (deployed + backup) up front so they live in the archive and
@@ -21,13 +22,14 @@ it; "none" disables warm-start), SAGA_SEED_ONLY_FROM (comma list, default empty:
 populations but are NOT anchors and NOT forced finalists), SAGA_DEPLOY (default 1: at the end run
 deploy_champion.py, rotating ga_output*.json -> *_backup.json and writing the champion into ga_output*.json),
 SAGA_WORKERS (processes scoring the surrogate, default 8), SAGA_VETO (the gate's deep-hole threshold),
-SAGA_ADOPT_HOLD (generations a model-adopted slice is protected) and SAGA_RESUME (1 = continue the run whose
+SAGA_ADOPT_HOLD (generations an adopted slice is protected) and SAGA_RESUME (1 = continue the run whose
 state file a dead run left behind).
 Prior curations are always finalists, so the deployed subset is only replaced by a subset that scores higher.
 """
 from __future__ import annotations
 
 import hashlib
+from collections import Counter
 import json
 import os
 import pickle
@@ -39,7 +41,7 @@ from sklearn.metrics import accuracy_score, recall_score
 
 from classification import Dataset as ds
 from classification import TextClassifier
-from tribes_ga import engine, fitness, genome, stitch, warmstart
+from tribes_ga import engine, fitness, genome, stitch, units, warmstart
 from tribes_ga.config import TribesConfig
 from util import paths
 
@@ -68,7 +70,7 @@ WARMSTART_SOURCES = [w.strip() for w in WARMSTART_FROM.split(",") if w.strip() a
 # verdict refers to.
 DEPLOYED_TAG = f"prev_{WARMSTART_SOURCES[0]}" if WARMSTART_SOURCES else None
 # SEED-ONLY sources. A SAGA_WARMSTART_FROM entry is (a) an individual injected into every tribe's gen-0
-# population, (b) a model-scored anchor in the archive and (c) a forced finalist; the FIRST entry additionally sets
+# population, (b) a judged anchor in the archive and (c) a forced finalist; the FIRST entry additionally sets
 # the recall floors. Sources listed here get (a) ONLY: they seed the search and can win on their merits, but are
 # not forced into the final. Use for subsets we want the search to explore FROM, not ones we are protecting.
 SEED_ONLY_FROM = os.environ.get("SAGA_SEED_ONLY_FROM", "")
@@ -78,23 +80,30 @@ FULL_POOL_TAG = "full_pool"
 # Processes scoring surrogate candidates. The surrogate is ~70% of a generation and single-threaded;
 # 8 leaves two of the ten performance cores free.
 WORKERS = int(os.environ.get("SAGA_WORKERS", "8"))
-# Generations a model-adopted slice is protected from the tribe's surrogate champion, which always outranks its own
+# Generations an adopted slice is protected from the tribe's surrogate champion, which always outranks its own
 # runner-up on the surrogate and would otherwise displace the adoption at once. Short, because one adoption rests
-# on one comparison over the ~620 validation rows.
+# on one comparison of two subsets that differ in a single class's rows.
 ADOPT_HOLD = int(os.environ.get("SAGA_ADOPT_HOLD", "3"))
 # Most genes one mutation may flip, as a share of the tribe's class size. 0.14 keeps the largest class at the
 # 400-gene maximum it had (400 of ~2,900 rows) and stops the smallest (~115 rows) being re-randomised.
 MUT_MAX_FRACTION = float(os.environ.get("SAGA_MUT_MAX_FRACTION", "0.14"))
-# GATE. A model-scored subset's score is its BALANCED val accuracy. It is VETOED — scored VETO_COST lower, so it
-# ranks below every subset that passes — when any class's val recall is more than VETO below the floor, the
-# per-class recall of the DEPLOYED curation (the full pool when nothing is deployed).
+# GATE. A judged subset has to win on TWO measurements that share no rows before it can outrank the deployed
+# curation: its score is its balanced accuracy over all five pool folds (fitness.cv_balanced_accuracy), and it
+# loses BEHIND_COST when the production model fitted on it scores lower balanced val accuracy than the deployed
+# curation does. It is VETOED — VETO_COST lower, below everything else — when a class's val recall is more than
+# VETO below the floor, the per-class val recall of the DEPLOYED curation (the full pool when nothing is deployed).
 #
-# The model is deterministic, so two subsets differ on the validation rows by what the rows they train on
-# changed, not by a seed. A class has ~38 validation rows, so 0.11 vetoes a loss of FIVE or more of them
-# (four rows is 0.105): up to four is within what a different validation sample would move, and still costs
-# balanced accuracy, which is what ranks.
+# Neither measurement ranks subsets on its own. Validation has ~38 rows per class, and its pick among one run's
+# ten best subsets lost 7 test rows to the deployed curation. The pool folds are what the search itself climbs:
+# in a run judged on them alone the score rose from 0.810 to 0.824 while every one of the ten best subsets fell
+# below the deployed curation on test, and over that run's 57 judged subsets the score ranked AGAINST test
+# accuracy (Spearman -0.58). A subset that is ahead on both is ahead on rows the search never optimised.
+#
+# A class has ~38 validation rows, so 0.11 vetoes a loss of FIVE or more of them (four rows is 0.105): up to
+# four is within what a different validation sample would move.
 VETO = float(os.environ.get("SAGA_VETO", "0.11"))
-VETO_COST = 1.0   # balanced accuracy is in [0, 1], so a vetoed score sorts below every passing one
+VETO_COST = 1.0   # balanced accuracy is in [0, 1], so a vetoed score sorts below every other one
+BEHIND_COST = 0.5   # below every subset that matches the deployed curation on validation, above the vetoed
 
 if ds.RICH_FEATURES:
     print("[saga] WARNING: RICH_FEATURES is ON — coev surrogate will be slow. Launch with RICH_FEATURES=0.", flush=True)
@@ -105,6 +114,7 @@ NC = len(ds._label_encoder.classes_)
 
 _score_cache: Dict[bytes, Dict] = {}          # key = the selected pool indices
 _floor: Optional[np.ndarray] = None           # per-class val recall floor (set after the anchors)
+_floor_bal: Optional[float] = None            # the floor subset's balanced val accuracy
 
 
 def vetoed(recalls: np.ndarray, floor: Optional[np.ndarray]) -> bool:
@@ -113,9 +123,17 @@ def vetoed(recalls: np.ndarray, floor: Optional[np.ndarray]) -> bool:
     return floor is not None and bool(np.any(recalls < floor - VETO))
 
 
+def behind(balanced_val: float) -> bool:
+    """True when a subset's balanced val accuracy is below the deployed curation's."""
+    return _floor_bal is not None and balanced_val < _floor_bal - 1e-9
+
+
 def gated(r: Dict[str, Any], floor: Optional[np.ndarray]) -> float:
-    """Balanced val accuracy, VETO_COST lower when a class falls through the floor (see the GATE note)."""
-    return r["bal"] - (VETO_COST if vetoed(r["recalls"], floor) else 0.0)
+    """Pool-fold balanced accuracy, less VETO_COST when a class falls through the floor, else less BEHIND_COST
+    when the subset is behind the deployed curation on validation (see the GATE note)."""
+    if vetoed(r["recalls"], floor):
+        return r["cv"] - VETO_COST
+    return r["cv"] - (BEHIND_COST if behind(r["bal"]) else 0.0)
 
 
 def subset_id(sel: np.ndarray) -> str:
@@ -124,8 +142,8 @@ def subset_id(sel: np.ndarray) -> str:
 
 
 def _score(sel: np.ndarray, want_test: bool = False) -> Dict:
-    """Fit the production model on the pool rows `sel` and score it on validation; returns
-    {"acc","bal","recalls","min_recall"[, "test","test_bal"]}."""
+    """Judge the pool rows `sel`: the production model fitted on them and scored on validation, plus their
+    balanced accuracy over the pool folds; returns {"acc","bal","recalls","min_recall","cv"[, "test","test_bal"]}."""
     key = sel.tobytes()
     if not want_test and key in _score_cache:
         return _score_cache[key]
@@ -133,7 +151,8 @@ def _score(sel: np.ndarray, want_test: bool = False) -> Dict:
     pv = model.predict(ds._val_desc)
     recalls = recall_score(y_va, pv, labels=np.arange(NC), average=None, zero_division=0)
     r = {"acc": float(accuracy_score(y_va, pv)), "bal": float(recalls.mean()),
-         "recalls": recalls, "min_recall": float(recalls.min())}
+         "recalls": recalls, "min_recall": float(recalls.min()),
+         "cv": _score_cache[key]["cv"] if key in _score_cache else fitness.cv_balanced_accuracy(sel)}
     if want_test:
         pt = model.predict(ds._test_desc)
         r["test"] = float(accuracy_score(y_te, pt))
@@ -176,6 +195,8 @@ def _resume_config(source_masks: List[np.ndarray]) -> Dict[str, Any]:
     return {"sources": [subset_id(np.where(m == 1)[0]) for m in source_masks], "rich_features": ds.RICH_FEATURES,
             "model": [TextClassifier.num_words, TextClassifier.REGULARISATION_C, TextClassifier.MAX_ITERATIONS],
             "surrogate": [TribesConfig.floor_tolerance, TribesConfig.penalty_weight],
+            "judge": "pool folds, not behind on val",
+            "genome": ["units", units.SUSPECT_MAX_PROBABILITY], "surrogate_folds": "redrawn every generation",
             "pop": POP, "topk": TOPK, "folds": FOLDS, "seed": SEED,
             "warmstart_from": WARMSTART_FROM, "seed_only_from": SEED_ONLY_FROM,
             "mut_max_fraction": MUT_MAX_FRACTION, "veto": VETO, "adopt_hold": ADOPT_HOLD}
@@ -218,8 +239,13 @@ def main():
     fitness.set_folds(cfg.n_folds)
     seed = warmstart.seed_mask()                 # full pool (all ones) — the tribes' gen-0 base
     seed_sel = np.where(seed == 1)[0]
-    class_idx = warmstart.all_class_indices()
     full_sel = np.arange(POOL_N)
+    # The genome: per class, rows always kept plus the units of rows a gene switches (tribes_ga.units).
+    layouts = units.class_layouts()
+    kinds = Counter(k for layout in layouts for k in layout.kinds)
+    print(f"[saga] genome: {sum(len(l.units) for l in layouts)} units ({dict(kinds)}) over "
+          f"{sum(len(np.concatenate(l.units)) if l.units else 0 for l in layouts)} rows; "
+          f"{sum(len(l.fixed) for l in layouts)} rows always kept", flush=True)
 
     _seen: set = set()
     prevs = build_prev_masks(seen=_seen)
@@ -240,7 +266,14 @@ def main():
         raise SystemExit(f"[saga] the deployed curation ({WARMSTART_SOURCES[0]}.json) is missing or maps no pool "
                          f"rows, so there is nothing to set the floors from. Fix it or set SAGA_WARMSTART_FROM.")
     floor_sets = [np.where(prevs[0][1] == 1)[0]] if prevs else [seed_sel]
-    fitness.set_baseline_multi(floor_sets)
+
+    def use_generation_folds(gen: int) -> None:
+        """Redraw the surrogate's folds for generation `gen` (-1: the initial populations) and re-measure the
+        floor on them, so no fixed partition is scored thousands of times."""
+        fitness.set_fold_seed(SEED * 10007 + gen + 1)
+        fitness.set_baseline_multi(floor_sets)
+
+    use_generation_folds(-1)
     print(f"[saga] surrogate floor = {prevs[0][0] if prevs else 'full_pool (no prior curation)'}; "
           f"min class recall floor={fitness.baseline_min_recall():.3f} tol={cfg.floor_tolerance}", flush=True)
     if WORKERS > 1:
@@ -248,7 +281,7 @@ def main():
 
     def make_eval(c):
         def _e(cand):
-            full = stitch.stitch_with(cand, c, bests, class_idx, POOL_N)
+            full = stitch.stitch_with(cand, c, bests, layouts, POOL_N)
             return fitness.cv_fitness(np.where(full == 1)[0], cfg.floor_tolerance,
                                       cfg.reward_weight, cfg.penalty_weight)
         return _e
@@ -256,17 +289,17 @@ def main():
     def make_batch_eval(c):
         def _e(cands):
             return fitness.cv_fitness_many(
-                [np.where(stitch.stitch_with(cand, c, bests, class_idx, POOL_N) == 1)[0] for cand in cands],
+                [np.where(stitch.stitch_with(cand, c, bests, layouts, POOL_N) == 1)[0] for cand in cands],
                 cfg.floor_tolerance, cfg.reward_weight, cfg.penalty_weight)
         return _e
 
     def _rec(tag, gen, r, sel, msk):
-        return {"tag": tag, "gen": gen, "val": r["acc"], "bal": r["bal"], "min_recall": r["min_recall"],
+        return {"tag": tag, "gen": gen, "val": r["acc"], "bal": r["bal"], "cv": r["cv"], "min_recall": r["min_recall"],
                 "recalls": r["recalls"], "score": gated(r, _floor),
                 "vetoed": vetoed(r["recalls"], _floor), "size": int(sel.shape[0]),
                 "mask": msk.copy()}
 
-    global _floor
+    global _floor, _floor_bal
     archive: List[Dict] = []
     source_masks = [pm for _, pm, _ in prevs + seed_only]
     if RESUME:
@@ -275,14 +308,16 @@ def main():
         rng.bit_generator.state = state["rng"]
         _score_cache.update(state["score_cache"])
         _floor = state["floor"]
+        _floor_bal = state["floor_bal"]
         start_gen = state["gen"] + 1
         print(f"[saga] RESUMED from {STATE_OUT}: generation {state['gen']} was the last finished; "
               f"archive={len(archive)} cache={len(_score_cache)}", flush=True)
     else:
-        bests = [genome.from_mask(seed[class_idx[c]], True) for c in range(NC)]
+        everything = [np.ones(len(layouts[c].units), np.int8) for c in range(NC)]
+        bests = [genome.from_mask(everything[c], True) for c in range(NC)]
         for c in range(NC):
             bests[c].fitness = make_eval(c)(bests[c])
-        tribe_pops = [engine.make_population(len(class_idx[c]), POP, seed[class_idx[c]], cfg, rng, make_eval(c),
+        tribe_pops = [engine.make_population(len(layouts[c].units), POP, everything[c], cfg, rng, make_eval(c),
                                              make_batch_eval(c))
                       for c in range(NC)]
 
@@ -292,7 +327,7 @@ def main():
         # Seed-only sources are injected here too — this is the ONLY place they are used.
         for j, (name, pm, _) in enumerate(prevs + seed_only):
             for c in range(NC):
-                ind = genome.from_mask(pm[class_idx[c]], cfg.diploid)
+                ind = genome.from_mask(layouts[c].bits_from_rows(pm), cfg.diploid)
                 ind.fitness = make_eval(c)(ind)
                 tribe_pops[c][-(1 + j)] = ind
 
@@ -304,10 +339,11 @@ def main():
         for nm, sel, msk in anchors:
             r = _score(sel)
             archive.append(_rec(nm, -1, r, sel, msk))
-            print(f"[saga] anchor {nm:22} val={r['acc']:.4f} bal={r['bal']:.4f} min_recall={r['min_recall']:.3f} "
+            print(f"[saga] anchor {nm:22} cv={r['cv']:.4f} val={r['acc']:.4f} min_recall={r['min_recall']:.3f} "
                   f"size={sel.shape[0]}", flush=True)
         # FLOOR = per-class val recall of the first anchor: the deployed curation, or the full pool without one.
         _floor = archive[0]["recalls"].copy()
+        _floor_bal = float(archive[0]["bal"])
         for a in archive:   # re-score the anchors against the floor so they rank comparably
             a["score"] = gated(a, _floor)
             a["vetoed"] = vetoed(a["recalls"], _floor)
@@ -316,25 +352,35 @@ def main():
         hold = [0] * NC
         start_gen = 0
     floor_tag = archive[0]["tag"]   # the anchors come first, the deployed curation first among them
-    print(f"[saga] floor from {floor_tag}: min={_floor.min():.3f} mean={_floor.mean():.3f} "
+    print(f"[saga] floor from {floor_tag}: balanced val={_floor_bal:.4f} min={_floor.min():.3f} "
           f"veto={VETO} adopt_hold={ADOPT_HOLD}", flush=True)
 
     for gen in range(start_gen, GEN):
+        use_generation_folds(gen)
+        # Scores from earlier folds are not comparable with this generation's: re-score the standing bests (all
+        # of them express the same stitched mask, so one evaluation serves every tribe) and, after breeding,
+        # the elites each tribe carried over.
+        stitched_best = make_eval(0)(bests[0])
+        for c in range(NC):
+            bests[c].fitness = stitched_best
         for c in range(NC):
             tribe_pops[c] = engine.evolve(tribe_pops[c], make_eval(c), cfg, rng, make_batch_eval(c))
+            carried = tribe_pops[c][:cfg.elitism]
+            for ind, fit in zip(carried, make_batch_eval(c)(carried)):
+                ind.fitness = fit
             champ = max(tribe_pops[c], key=lambda x: x.fitness)
             if hold[c] > 0:
-                hold[c] -= 1   # a model-adopted slice stands; the tribe keeps evolving around it
+                hold[c] -= 1   # an adopted slice stands; the tribe keeps evolving around it
             elif champ.fitness >= bests[c].fitness:
                 bests[c] = champ.copy()
 
-        champ_mask = stitch.stitch(bests, class_idx, POOL_N)
+        champ_mask = stitch.stitch(bests, layouts, POOL_N)
         cands = [("champ", champ_mask, None)]
         for c in rng.choice(NC, size=min(TOPK - 1, NC), replace=False):
             ranked = sorted(tribe_pops[c], key=lambda x: x.fitness, reverse=True)
             if len(ranked) > 1:
                 alt = ranked[1]
-                cands.append((f"alt_c{c}", stitch.stitch_with(alt, c, bests, class_idx, POOL_N), (c, alt)))
+                cands.append((f"alt_c{c}", stitch.stitch_with(alt, c, bests, layouts, POOL_N), (c, alt)))
 
         champ_rec, best = None, None
         for desc, mask, adopt in cands:
@@ -350,17 +396,17 @@ def main():
             bests[c] = alt.copy()
             bests[c].fitness = make_eval(c)(bests[c])
             hold[c] = ADOPT_HOLD
-            print(f"[saga] adopted tribe {c}'s runner-up on the model; held for {ADOPT_HOLD} generations", flush=True)
+            print(f"[saga] adopted tribe {c}'s runner-up on the pool folds; held for {ADOPT_HOLD} generations", flush=True)
 
         ba = max(archive, key=lambda a: a["score"])
-        print(f"[saga] gen {gen:2d}/{GEN} champ: val={champ_rec['val']:.4f} bal={champ_rec['bal']:.4f} "
-              f"min={champ_rec['min_recall']:.3f} score={champ_rec['score']:.4f}{' VETOED' if champ_rec['vetoed'] else ''}"
+        print(f"[saga] gen {gen:2d}/{GEN} champ: cv={champ_rec['cv']:.4f} val={champ_rec['val']:.4f} "
+              f"min={champ_rec['min_recall']:.3f} score={champ_rec['score']:.4f}{' VETOED' if champ_rec['vetoed'] else ' BEHIND' if behind(champ_rec['bal']) else ''}"
               f" | archive_best score={ba['score']:.4f} val={ba['val']:.4f} (size {ba['size']}, {ba['tag']}) "
               f"cache={len(_score_cache)} t={(time.time()-t0)/60:.0f}m", flush=True)
         classes = [str(c) for c in ds._label_encoder.classes_]
         top10 = sorted(archive, key=lambda a: -a["score"])[:10]
-        _KEYS = ('tag', 'gen', 'val', 'bal', 'min_recall', 'score', 'vetoed', 'size')
-        json.dump({"note": "SAGA (diploid-coev, warm-start, model-gated) in progress", "gen": gen,
+        _KEYS = ('tag', 'gen', 'cv', 'val', 'bal', 'min_recall', 'score', 'vetoed', 'size')
+        json.dump({"note": "SAGA (diploid-coev, warm-start, judged on pool folds, vetoed on validation) in progress", "gen": gen,
                    "warmstart_from": WARMSTART_FROM, "seed_only_from": SEED_ONLY_FROM, "prev_hit": prev_hit,
                    "floor": {"from": floor_tag, "veto": VETO, "per_class": dict(zip(classes, map(float, _floor)))},
                    # Per-class recalls, so a low score can be read as one deep hole or thin noise without
@@ -370,7 +416,7 @@ def main():
                                    for a in top10],
                    # Every subset scored so far, readable without unpickling the state.
                    "scored": [{"subset_id": subset_id(np.frombuffer(k, dtype=np.int64)),
-                               "val": v["acc"], "bal": v["bal"],
+                               "cv": v["cv"], "val": v["acc"], "bal": v["bal"],
                                "per_class_recall": dict(zip(classes, map(float, v["recalls"])))}
                               for k, v in _score_cache.items()]},
                   open(OUT, "w"), indent=2)
@@ -382,7 +428,7 @@ def main():
                             _recalls=np.array([a["recalls"] for a in top10]))
         _save_state({"split": ds.SPLIT_FINGERPRINT, "config": _resume_config(source_masks), "gen": gen, "bests": bests,
                      "tribe_pops": tribe_pops, "archive": archive, "hold": hold, "rng": rng.bit_generator.state,
-                     "score_cache": _score_cache, "floor": _floor})
+                     "score_cache": _score_cache, "floor": _floor, "floor_bal": _floor_bal})
     fitness.stop_workers()
 
     # ---- final: the champion is the best-scoring subset in the archive; TEST once on it ----
@@ -398,12 +444,13 @@ def main():
             break
         uniq.setdefault(a["mask"].tobytes(), a)
     finalists = list(uniq.values())
-    print(f"[saga] {len(finalists)} finalists (ranked by balanced val; vetoed if a class is > {VETO} below "
+    print(f"[saga] {len(finalists)} finalists (ranked by pool-fold balanced accuracy among those not behind {floor_tag} on balanced val; "
+          f"vetoed if a val class is > {VETO} below "
           f"{floor_tag})", flush=True)
     for a in finalists:
-        print(f"  finalist {a['tag']:22} size={a['size']:5d} val={a['val']:.4f} bal={a['bal']:.4f} "
+        print(f"  finalist {a['tag']:22} size={a['size']:5d} cv={a['cv']:.4f} val={a['val']:.4f} "
               f"min={a['min_recall']:.3f} worst_vs_floor={float((a['recalls'] - _floor).min()):+.3f} "
-              f"SCORE={a['score']:.4f}{' VETOED' if a['vetoed'] else ''}", flush=True)
+              f"SCORE={a['score']:.4f}{' VETOED' if a['vetoed'] else ' BEHIND' if behind(a['bal']) else ''}", flush=True)
     champ = max(finalists, key=lambda a: a["score"])
     champ_mask_final = champ["mask"]
     csel = np.where(champ_mask_final == 1)[0]
@@ -417,9 +464,11 @@ def main():
     prev_anchor = next((a for a in archive if a["tag"] == DEPLOYED_TAG), None)
     classes = [str(c) for c in ds._label_encoder.classes_]
     payload = {
-        "note": "SAGA diploid-coev + model-scored archive + warm-start (deployed + backup curations). Floors = the "
-                "deployed curation's per-class recall (surrogate and model). Scores = the production model's "
-                "balanced val acc, vetoed when a class falls more than the veto below that floor. Prior curations "
+        "note": "SAGA diploid-coev + judged archive + warm-start (deployed + backup curations). Floors = the "
+                "deployed curation's per-class recall (surrogate and model). Scores = balanced accuracy over the "
+                "pool folds, marked down when the production model's balanced val acc is below the deployed "
+                "curation's, vetoed when its val recall of a class falls more than the veto below that floor. "
+                "Prior curations "
                 "and the full pool are forced finalists; the champion is the highest score; test once. champion "
                 "mask/rows persisted.",
         "config": {"engine": "diploid_coevolution", "pop": POP, "gen": GEN, "topk": TOPK, "folds": FOLDS,
@@ -429,16 +478,17 @@ def main():
                    "warmstart_from": WARMSTART_FROM, "seed_only_from": SEED_ONLY_FROM, "prev_hit": prev_hit,
                    "veto": VETO, "adopt_hold": ADOPT_HOLD, "floor_from": floor_tag,
                    "floor_per_class": dict(zip(classes, map(float, _floor)))},
-        "champion": {"tag": champ["tag"], "size": champ["size"], "val": champ["val"], "bal": champ["bal"],
+        "champion": {"tag": champ["tag"], "size": champ["size"], "cv": champ["cv"], "val": champ["val"],
+                     "bal": champ["bal"],
                      "min_recall": champ["min_recall"], "score": champ["score"],
                      "test": ft, "test_bal": ft_bal, "mask_file": CHAMP_MASK_OUT, "rows_file": CHAMP_ROWS_OUT},
-        "finalists": [{**{k: a[k] for k in ('tag', 'size', 'val', 'bal', 'min_recall', 'score', 'vetoed')},
+        "finalists": [{**{k: a[k] for k in ('tag', 'size', 'cv', 'val', 'bal', 'min_recall', 'score', 'vetoed')},
                        "per_class_recall": {c: round(float(v), 4) for c, v in zip(classes, a["recalls"])}}
                       for a in finalists],
         "prev_curation_ref": ({"val": prev_anchor["val"], "size": prev_anchor["size"],
                                "score": prev_anchor["score"]} if prev_anchor else None),
         "pool_size": int(POOL_N),
-        "archive_top": sorted(({k: a[k] for k in ('tag', 'gen', 'val', 'bal', 'min_recall', 'score', 'vetoed',
+        "archive_top": sorted(({k: a[k] for k in ('tag', 'gen', 'cv', 'val', 'bal', 'min_recall', 'score', 'vetoed',
                                                    'size')} for a in archive),
                               key=lambda a: -a["score"])[:12],
         "subsets_scored": len(_score_cache),
@@ -459,7 +509,7 @@ def main():
         # call, not the GA's), so say so loudly instead of reporting a plain "KEPT".
         verdict = (f"ROLLBACK CANDIDATE: {champ['tag']} beat the deployed curation — nothing deployed, "
                    f"decide manually whether to promote it")
-    print(f"\n[saga] CHAMPION tag={champ['tag']} size={champ['size']} val={champ['val']:.4f} bal={champ['bal']:.4f} "
+    print(f"\n[saga] CHAMPION tag={champ['tag']} size={champ['size']} cv={champ['cv']:.4f} val={champ['val']:.4f} "
           f"min={champ['min_recall']:.3f} score={champ['score']:.4f} | TEST={ft:.4f} (bal {ft_bal:.4f}) | {verdict}",
           flush=True)
     print(f"[saga] champion persisted -> {CHAMP_MASK_OUT} + {CHAMP_ROWS_OUT}", flush=True)

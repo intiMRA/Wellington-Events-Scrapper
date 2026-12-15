@@ -281,18 +281,27 @@ PyGAD `DataCreator.py` and the standalone `tribes_ga` runner were removed in Sep
 2. **Warm start**: the deployed subset (`ga_output.json`) *and* the one before it
    (`ga_output_backup.json`) are mapped onto the pool and injected into every tribe's starting
    population, and both are always finalists, so each run can only improve on the last.
-3. **Tribes** (`tribes_ga/`): one diploid population per class (cooperative coevolution). A fast
-   class-weighted linear surrogate scores candidates with a shaped fitness: balanced accuracy, vetoed when
-   any class's recall is more than 0.08 below the **floor**, the deployed curation's per-class
-   recall. The full pool is the tribes' starting genome, and the fallback floor on a first run with
-   nothing deployed.
-4. **Production model in the loop**: each generation the stitched champion plus a few alternates are
-   fitted with the production model (`TextClassifier.fit_model`, ~5 s each) and scored on balanced
-   validation accuracy. A candidate is **vetoed** when any class's recall is more than `SAGA_VETO`
-   (0.11, i.e. five or more of a class's ~38 validation rows) below the deployed curation's. A slice the model
-   prefers is adopted into the search and held for `SAGA_ADOPT_HOLD` generations. The archive keeps
-   the best scores.
-5. **Final pick**: the model has no seed, so nothing is re-measured: the champion is the
+3. **Tribes** (`tribes_ga/`): one diploid population per class (cooperative coevolution). A gene is a
+   **unit** of rows, not a single row (`tribes_ga/units.py`): the extra copies of a near-duplicate
+   group, one label's side of a group whose rows disagree on the label, or a one-off row whose label the
+   out-of-fold surrogate finds very unlikely. Every other row, a one-off event with a plausible label,
+   is always kept; archive (enrichment) rows follow the same rules. That leaves ~1,900 genes where one per row gave
+   ~13,600, few enough that the search cannot tune itself to the rows it is scored on.
+   A fast class-weighted linear surrogate scores candidates with a shaped fitness: balanced accuracy,
+   vetoed when any class's recall is more than 0.08 below the **floor**, the deployed curation's
+   per-class recall. Its folds are **redrawn every generation**, so no fixed partition is scored
+   thousands of times. Keeping every unit is the tribes' starting genome, and the full pool the
+   fallback floor on a first run with nothing deployed.
+4. **Judging in the loop**: each generation the stitched champion plus a few alternates are judged.
+   Their score is balanced accuracy over all five pool folds (~13,600 rows). The production model
+   (`TextClassifier.fit_model`) is also fitted on each, and a candidate is **vetoed** when any class's
+   validation recall is more than `SAGA_VETO` (0.11, i.e. five or more of a class's ~38 validation
+   rows) below the deployed curation's, and ranked below every other candidate when its balanced
+   validation accuracy is lower than the deployed curation's. So a subset outranks the deployed one only
+   when it is ahead on the pool folds and not behind on validation: two measurements with no rows in
+   common, neither of which ranks subsets reliably alone. A slice the judge prefers is adopted into the search and held for `SAGA_ADOPT_HOLD`
+   generations. The archive keeps the best scores.
+5. **Final pick**: nothing has a seed, so nothing is re-measured: the champion is the
    highest-scoring subset among the archive, the prior curations and the full pool. It is tested once
    and persisted as `saga_champion_rows.json` + `saga_champion_mask.npy`. If nothing beats the deployed
    curation, the champion *is* the deployed curation and deploy is a no-op.
@@ -319,8 +328,8 @@ a run dies, `SAGA_RESUME=1 ./run_saga.sh` continues it from its last finished ge
 exists a fresh run refuses to start; move it aside to start over. It is deleted when a run finishes.
 Stopping `run_saga.sh` (time limit, Ctrl-C, `launchctl bootout`) stops the scoring workers with it.
 
-The champion is chosen on the validation split, so its validation score is optimistic; its end-of-run
-`TEST=` is the honest number. `eval_subset.py <subset.json> ...` scores any subsets on the holdout in
+The champion has to be ahead on the pool folds and not behind on the validation split, so most runs
+keep the deployed curation. Its end-of-run `TEST=` is the number no part of the run has seen. `eval_subset.py <subset.json> ...` scores any subsets on the holdout in
 seconds each.
 
 ### SAGA Parameters (env vars)
@@ -330,12 +339,12 @@ seconds each.
 | `SAGA_POP` | 40 | Population per class tribe |
 | `SAGA_GEN` | 30 | Generations |
 | `SAGA_FOLDS` | 3 | Surrogate CV folds |
-| `SAGA_TOPK` | 3 | Subsets scored with the production model per generation |
+| `SAGA_TOPK` | 3 | Subsets judged per generation |
 | `SAGA_FINAL_TOPN` | 7 | Search-found finalists listed besides the forced ones |
 | `SAGA_WARMSTART_FROM` | `ga_output,ga_output_backup` | Prior subsets to inject, comma list (`none` to disable) |
 | `SAGA_DEPLOY` | 1 | Run `deploy_champion.py` at the end (`0` to only persist the champion files) |
 | `SAGA_VETO` | 0.11 | Gate: veto a subset with a class this far below the deployed curation |
-| `SAGA_ADOPT_HOLD` | 3 | Generations a model-adopted slice is protected |
+| `SAGA_ADOPT_HOLD` | 3 | Generations an adopted slice is protected |
 | `SAGA_WORKERS` | 8 | Processes scoring the surrogate |
 | `SAGA_RESUME` | 0 | `1` continues the run in `saga_state.pkl` |
 | `SAGA_PREFIX` | `saga` | Artifact filename prefix (use another value for test runs) |

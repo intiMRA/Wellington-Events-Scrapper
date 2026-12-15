@@ -93,9 +93,10 @@ flowchart TD
 | `genome.py` | The `Individual` — a variable-size binary in/out mask, haploid or diploid. |
 | `operators.py` | GA operators over masks: uniform crossover, fitness-scaled mutation, tournament selection, elitism, ring migration. |
 | `warmstart.py` | Turns the seed into masks and near-seed perturbations; exposes pool geometry. |
-| `fitness.py` | The shaped, cross-validated objective (see below). Owns its own baseline so it is tunable in isolation. |
+| `fitness.py` | The shaped, cross-validated objective (see below). Owns its folds (redrawable per generation) and baseline. |
 | `engine.py` | The **generic GA engine**: initialise one population, advance it one generation. Strategy-agnostic. |
-| `stitch.py` | The **coevolution bridge**: assemble per-class tribe masks into one global-pool mask. |
+| `units.py` | The genome layout: per class, the rows always kept and the units of rows each gene switches. |
+| `stitch.py` | The **coevolution bridge**: expand per-class tribe genomes through their layouts into one global-pool mask. |
 | `strategies/` | The four tribe strategies — one file each. |
 | `runner.py` | `run(cfg)`: prepare pool geometry + fitness baseline, dispatch to the chosen strategy. |
 | `output.py` | Write the selected subset to a model-ready form. |
@@ -106,8 +107,9 @@ flowchart TD
 
 ## The genome
 
-A genome is a **binary mask** — one bit per pool sample, `1` = keep, `0` = drop — of
-variable selected size. Two representations are supported per individual.
+A genome is a **binary mask** — one bit per unit of pool rows (`units.py`: a near-duplicate
+group's extra copies, one side of a label conflict, or one suspected mislabel), `1` = keep, `0` = drop — of variable selected size. Rows outside every unit are always
+kept. Two representations are supported per individual.
 
 **Haploid** (default): a single mask; the phenotype (what fitness sees) *is* the mask.
 

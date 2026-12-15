@@ -30,13 +30,18 @@ def clean_data(key: str, events):
         e[key] = description
 
 
+def strip_boilerplate(description: str) -> str:
+    """The description without the ticketing text a site appends to every listing."""
+    for pattern in _BOILERPLATE_PATTERNS:
+        description = pattern.sub(" ", description)
+    return description
+
+
 def should_skip(description: str) -> bool:
     """True when a row is junk or has too little text of its own to learn a category from."""
     if any(marker in description for marker in JUNK_MARKERS):
         return True
-    for pattern in _BOILERPLATE_PATTERNS:
-        description = pattern.sub("", description)
-    return len(description) < MIN_DESCRIPTION_CHARS
+    return len(strip_boilerplate(description).strip()) < MIN_DESCRIPTION_CHARS
 
 
 def generate_kid_friendly():
