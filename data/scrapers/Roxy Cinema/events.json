@@ -1,22 +1,22 @@
 [
 {
-  "id": "Star Trek: Insurrection-The Roxy Cinema, 5 Park Road, Miramar, Wellington-Roxy Cinema",
-  "name": "Star Trek: Insurrection",
-  "imageUrl": "https://img.vwassets.com/roxycinema.co.nz/vertical_c0bffc58-b9c9-432b-b057-eed6fe5bb334.jpg",
+  "id": "Home Alone 2: Lost in New York-The Roxy Cinema, 5 Park Road, Miramar, Wellington-Roxy Cinema",
+  "name": "Home Alone 2: Lost in New York",
+  "imageUrl": "https://img.vwassets.com/roxycinema.co.nz/vertical_ea62eb82-f86f-4cb4-a3ed-3238bf23054b.jpg",
   "venue": "The Roxy Cinema, 5 Park Road, Miramar, Wellington",
   "coordinates": {
-    "lat": -41.3158511,
-    "long": 174.816259
+    "lat": -41.3158392,
+    "long": 174.8162766
   },
   "dates": [
-    "2026-12-11-18:30"
+    "2026-12-24-14:30"
   ],
-  "displayDate": "Fri 11 Dec",
-  "url": "https://www.roxycinema.co.nz/movie/star-trek-insurrection",
+  "displayDate": "Thu 24 Dec",
+  "url": "https://www.roxycinema.co.nz/movie/home-alone-2-lost-in-new-york",
   "source": "Roxy Cinema",
   "eventType": "Film & Media",
-  "long_description": "Details\n\nDirected by Jonathan Frakes\n\nStarring Patrick Stewart, F. Murray Abraham, Jonathan Frakes, Brent Spiner, LeVar Burton, Michael Dorn, Gates McFadden, Marina Sirtis\n\nPatrick Stewart Tribute Screening\n\nThe battle for paradise has begun.\n\nWhen an alien race and factions within Starfleet attempt to take over a planet that has \u201cregenerative\u201d properties, it falls upon Captain Picard and the crew of the Enterprise to defend the planet\u2019s people as well as the very ideals upon which the Federation itself was founded.\n\nUpgrade you ticket to include the \"Earl Grey, Hot\" cocktail designed and replicated by nolo+",
-  "description": "Details Directed by Jonathan Frakes Starring Patrick Stewart, F. Murray Abraham, Jonathan Frakes, Brent Spiner, LeVar Burton, Michael Dorn, Gates McFadden, Marina Sirtis Patrick Stewart Tribute Screening The battle for paradise has begun.\nWhen an alien race and factions within Starfleet attempt to take over a planet that has \u201cregenerative\u201d properties, it falls upon Captain Picard and the crew of the Enterprise to defend the planet\u2019s people as well as the very ideals upon which the Federation itself was founded.\nUpgrade you ticket to include the \"Earl Grey, Hot\" cocktail designed and replicated by nolo+",
+  "long_description": "Details\n\nDirected by Chris Columbus\n\nStarring Macaulay Culkin, Joe Pesci, Daniel Stern, John Heard, Catherine O'Hara\n\nHe\u2019s up past his bedtime in the city that never\u00a0sleeps.\n\n--- Instead of flying to Florida with his folks, Kevin ends up alone in New York, where he gets a hotel room with his dad\u2019s credit card\u2014despite problems from a clerk and meddling bellboy. But when Kevin runs into his old nemeses, the Wet Bandits, he\u2019s determined to foil their plans to rob a toy store on Christmas\u00a0Eve. ---\n\nPresented in 4K",
+  "description": "Details Directed by Chris Columbus Starring Macaulay Culkin, Joe Pesci, Daniel Stern, John Heard, Catherine O'Hara He\u2019s up past his bedtime in the city that never\u00a0sleeps.\n--- Instead of flying to Florida with his folks, Kevin ends up alone in New York, where he gets a hotel room with his dad\u2019s credit card\u2014despite problems from a clerk and meddling bellboy.\nBut when Kevin runs into his old nemeses, the Wet Bandits, he\u2019s determined to foil their plans to rob a toy store on Christmas\u00a0Eve.\n--- Presented in 4K",
   "labels": []
 },
 ]

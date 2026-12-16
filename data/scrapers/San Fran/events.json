@@ -1,45 +1,5 @@
 [
 {
-  "id": "Uncle Acid and the Deadbeats-San Fran, Wellington-San Fran",
-  "name": "Uncle Acid and the Deadbeats",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/f/f/k/b072d553-7cac-43b9-b936-354ad6cc17b8.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-11-00:00"
-  ],
-  "displayDate": "Fri 11 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/uncle-acid-and-the-deadbeats-tickets-ae430631",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "UK psychedelic heavyweights Uncle Acid & The Deadbeats return to  New Zealand this December, bringing their dark, hypnotic live show to stages across the country, with support from The Death Spell.\nThe brainchild of Kevin Starrs, Uncle Acid & The Deadbeats have spent over a decade carving out a singular space within the global heavy music landscape. Since emerging in 2009 from the depths of the British underground, the band have built a reputation for their unmistakable fusion of warped psychedelic pop, downer blues and doom-metal intensity.\nToo bold and idiosyncratic to be easily defined, Uncle Acid\u2019s sound is steeped in haunting melodies, layered vocal harmonies and eerie, cinematic arrangements, offset by crushing riffs and a persistent sense of unease. It\u2019s a sonic world that feels both deeply nostalgic and completely otherworldly, cementing Uncle Acid & The Deadbeats as one of the most compelling live acts in contemporary rock.\nWith their last visit to our shores in 2020, Australian audiences can expect a set that traverses the band\u2019s cult catalogue, delivered with the immersive intensity that has made them a must-see worldwide.\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
-  "description": "The brainchild of Kevin Starrs, Uncle Acid & The Deadbeats have spent over a decade carving out a singular space within the global heavy music landscape.\nSince emerging in 2009 from the depths of the British underground, the band have built a reputation for their unmistakable fusion of warped psychedelic pop, downer blues and doom-metal intensity.\nWith their last visit to our shores in 2020, Australian audiences can expect a set that traverses the band\u2019s cult catalogue, delivered with the immersive intensity that has made them a must-see worldwide.\nBags will be subject to a quick inspection before you enter.\nA range of food and drinks will be available in the venue.",
-  "labels": []
-},
-{
-  "id": "Yurt Party-San Fran, Wellington-San Fran",
-  "name": "Yurt Party",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/b/d/u/6cb06bb7-1d67-4cef-88de-2bfe4462e703.jpg",
-  "venue": "San Fran, Wellington",
-  "coordinates": {
-    "lat": -41.2941512,
-    "long": 174.7755614
-  },
-  "dates": [
-    "2026-12-12-00:00"
-  ],
-  "displayDate": "Sat 12 Dec",
-  "url": "https://www.sanfran.co.nz/all-events/yurt-party-tickets-ae1694479",
-  "source": "San Fran",
-  "eventType": "Music & Concerts",
-  "long_description": "Street party music\nBorn in \u014ctautahi, Yurt Party have spent the past few years riling up dancefloors around Aotearoa, playing backyards, clubs and festivals including Electric Avenue, CubaDupa, Twisted Frequency, Shipwrecked and Woodford Folk Festival (Aus).\nTheir high-energy instrumental music takes inspiration from Balkan, Latin and Dub. The tunes are made for dancing, leaving you with a smile on your face and sore legs in the morning!\n2026 kicked off with their Australian debut at Woodford Folk Festival, where they were tagged as one of the festival's surprise favourites. They also won\u00a0Best Band with a Fiddler\u00a0at the Golden Fiddle Awards in Tamworth.\nNow they're back home with new music recorded at The Surgery in Wellington, and taking the new tunes around the motu.\nCome have a dance!\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
-  "description": "Street party music Born in \u014ctautahi, Yurt Party have spent the past few years riling up dancefloors around Aotearoa, playing backyards, clubs and festivals including Electric Avenue, CubaDupa, Twisted Frequency, Shipwrecked and Woodford Folk Festival (Aus).\nTheir high-energy instrumental music takes inspiration from Balkan, Latin and Dub.\nThe tunes are made for dancing, leaving you with a smile on your face and sore legs in the morning!\nNow they're back home with new music recorded at The Surgery in Wellington, and taking the new tunes around the motu.\nBags will be subject to a quick inspection before you enter.",
-  "labels": []
-},
-{
   "id": "La Latina XL-San Fran, Wellington-San Fran",
   "name": "La Latina XL",
   "imageUrl": "https://dynamicmedia.livenationinternational.com/v/y/u/17626697-14dd-4e3b-8217-bea27931b2fc.png",
@@ -49,7 +9,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2026-12-18-00:00"
+    "2026-12-18-13:00"
   ],
   "displayDate": "Fri 18 Dec",
   "url": "https://www.sanfran.co.nz/all-events/la-latina-xl-tickets-ae1502083",
@@ -69,7 +29,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2026-12-19-00:00"
+    "2026-12-19-13:00"
   ],
   "displayDate": "Sat 19 Dec",
   "url": "https://www.sanfran.co.nz/all-events/recloose-tickets-ae1710833",
@@ -82,14 +42,14 @@
 {
   "id": "Hang The DJ Atomic vs 24 Hour Party People-San Fran, Wellington-San Fran",
   "name": "Hang The DJ Atomic vs 24 Hour Party People",
-  "imageUrl": "https://dynamicmedia.livenationinternational.com/k/u/s/237aca0a-e588-4a18-87a5-27eb09c2e7df.jpg",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/k/h/r/7045893e-28ad-4f12-abed-64fa650cf101.jpg",
   "venue": "San Fran, Wellington",
   "coordinates": {
     "lat": -41.2941512,
     "long": 174.7755614
   },
   "dates": [
-    "2026-12-31-00:00"
+    "2026-12-31-13:00"
   ],
   "displayDate": "Thu 31 Dec",
   "url": "https://www.sanfran.co.nz/all-events/atomic-tickets-ae1417603",
@@ -109,7 +69,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-07-00:00"
+    "2027-01-07-13:00"
   ],
   "displayDate": "Thu 07 Jan",
   "url": "https://www.sanfran.co.nz/all-events/todd-rundgren-tickets-ae27896",
@@ -129,7 +89,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-09-00:00"
+    "2027-01-09-13:00"
   ],
   "displayDate": "Sat 09 Jan",
   "url": "https://www.sanfran.co.nz/all-events/club-glee-appreciation-party-wellington-tickets-ae1717170",
@@ -137,6 +97,26 @@
   "eventType": "Music & Concerts",
   "long_description": "\ud83e\udd64 ATTENTION GLEE CLUB \ud83e\udd64\n\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\nGLEE APPRECIATION PARTY\nSATURDAY 9TH JAN 2027\nSAN FRAN\nWELLINGTON\nDOORS @ 9PM\n18+\n\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\nIt\u2019s that time again to put on your best Headband and sign up for New Directions because we are throwing a Glee Party!\nDon\u2019t Stop Believin\u2019 because we need you to get Regionals ready to party to all our favourite covers by the Glee cast. They\u2019ve sung it all \u2013 from Tik and also Tok to Push It \u2013 so get ready to use all your Vocal Adrenaline on the night!\nCalling all Trouble Tones & Warblers, don\u2019t be a Trouty Mouth and say Hell To The No because tickets are gonna go faster than you can say Fondue For Two!\n\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\nSOUNDS LIKE:\nGlee, all night long!!\n\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\u2b50\ufe0e\nBest of Both Worlds would like to acknowledge the traditional custodians of the land our events take place on and honour their Elders past, present and emerging.\nPlease note this is an appreciation night to celebrate the music of Glee on a dancefloor! Best of Both Worlds is not affiliated with Glee and they will not be performing at this event.\nPlease read the Plus One Co. company T&Cs carefully prior to purchasing your ticket -\u00a0https://bit.ly/PurchaseTCs\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
   "description": "Don\u2019t Stop Believin\u2019 because we need you to get Regionals ready to party to all our favourite covers by the Glee cast.\nThey\u2019ve sung it all \u2013 from Tik and also Tok to Push It \u2013 so get ready to use all your Vocal Adrenaline on the night!\nBest of Both Worlds is not affiliated with Glee and they will not be performing at this event.\nPlease read the Plus One Co. company T&Cs carefully prior to purchasing your ticket -\u00a0https://bit.ly/PurchaseTCs\nA range of food and drinks will be available in the venue.",
+  "labels": []
+},
+{
+  "id": "3rd Space vol 6 Katia Curie-San Fran, Wellington-San Fran",
+  "name": "3rd Space vol 6 Katia Curie",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/g/h/w/ae64d76e-6359-40ae-9a17-c841dca3ae92.png",
+  "venue": "San Fran, Wellington",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-01-15-13:00"
+  ],
+  "displayDate": "Fri 15 Jan",
+  "url": "https://www.sanfran.co.nz/all-events/3rd-space-tickets-ae1731364",
+  "source": "San Fran",
+  "eventType": "Music & Concerts",
+  "long_description": "Originally from Kyiv and now based in Vienna, Katia is one of the most exciting up-and-coming DJs and producers of the moment, with a rich musical background rooted in classical training and shaped by years in Ukraine\u2019s underground scene.\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
+  "description": "We'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small.\nBags will be subject to a quick inspection before you enter.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nA range of food and drinks will be available in the venue.",
   "labels": []
 },
 {
@@ -149,14 +129,34 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-16-00:00"
+    "2027-01-16-13:00"
   ],
   "displayDate": "Sat 16 Jan",
   "url": "https://www.sanfran.co.nz/all-events/the-male-gayz-tickets-ae1711137",
   "source": "San Fran",
   "eventType": "Music & Concerts",
-  "long_description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork. This very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz. This show is expected to sell out, so get in quick to avoid disappointment.\nAge Restrictions: R16 Rated.\nSan Fran holds a\nSupervised License\n. Minors are welcome to attend events at San Fran so long as they are accompanied by a\nlegal guardian\nat all times whilst at the venue\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
-  "description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork.\nThis very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz.\nThis show is expected to sell out, so get in quick to avoid disappointment.\nMinors are welcome to attend events at San Fran so long as they are accompanied by a legal guardian at all times whilst at the venue\nBags will be subject to a quick inspection before you enter.",
+  "long_description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork. This very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz. This show is expected to sell out, so get in quick to avoid disappointment.\nAge Restrictions: R16 Rated.\nSan Fran holds a\nSupervised License\n. Minors are welcome to attend events at San Fran so long as they are accompanied by a\nlegal guardian\nat all times whilst at the venue\n1st Show\nDoors Open 6:30pm\nShow Start 7:00pm\nLate Show\nDoors Open 9:00pm\nShow Start 9:30pm\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
+  "description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork.\nThis very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz.\nAge Restrictions: R16 Rated.\nMinors are welcome to attend events at San Fran so long as they are accompanied by a legal guardian at all times whilst at the venue 1st Show Doors Open 6:30pm Show Start 7:00pm Late Show Doors Open 9:00pm Show Start 9:30pm\nBags will be subject to a quick inspection before you enter.",
+  "labels": []
+},
+{
+  "id": "The Male Gayz LATE SHOW-San Fran, Wellington-San Fran",
+  "name": "The Male Gayz LATE SHOW",
+  "imageUrl": "https://dynamicmedia.livenationinternational.com/n/v/m/2f5a7d8f-b889-41ac-8ebf-8e1defb5092d.jpg",
+  "venue": "San Fran, Wellington",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-01-16-13:00"
+  ],
+  "displayDate": "Sat 16 Jan",
+  "url": "https://www.sanfran.co.nz/all-events/the-male-gayz-tickets-ae1711137",
+  "source": "San Fran",
+  "eventType": "Music & Concerts",
+  "long_description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork. This very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz. This show is expected to sell out, so get in quick to avoid disappointment.\nAge Restrictions: R16 Rated.\nSan Fran holds a\nSupervised License\n. Minors are welcome to attend events at San Fran so long as they are accompanied by a\nlegal guardian\nat all times whilst at the venue\n1st Show\nDoors Open 6:30pm\nShow Start 7:00pm\nLate Show\nDoors Open 9:00pm\nShow Start 9:30pm\nENTRY INFO\nWe'd prefer it if you leave your bags at home, but if you do need to bring one, please keep it small. Bags will be subject to a quick inspection before you enter.\nWe are a cashless venue, so EFTPOS facilities and PayWave are available.\nRemember to bring your photo ID (a valid NZ driver's license, passport or Kiwi Access Card).\nMinors can attend only with a legal guardian.\nFOOD & DRINKS\nA range of food and drinks will be available in the venue.",
+  "description": "NZ queer comedy royalty Chris Parker and Eli Matthewson are celebrating 10 years of podcasting with a nation-wide tour, bringing their award-winning stand-up comedy AND award-winning podcasting to\u00a0The Tuning Fork.\nThis very rare live show features stand-up comedy from both Eli and Chris, followed by a live recording of The Male Gayz.\nAge Restrictions: R16 Rated.\nMinors are welcome to attend events at San Fran so long as they are accompanied by a legal guardian at all times whilst at the venue 1st Show Doors Open 6:30pm Show Start 7:00pm Late Show Doors Open 9:00pm Show Start 9:30pm\nBags will be subject to a quick inspection before you enter.",
   "labels": []
 },
 {
@@ -169,7 +169,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-23-00:00"
+    "2027-01-23-13:00"
   ],
   "displayDate": "Sat 23 Jan",
   "url": "https://www.sanfran.co.nz/all-events/tulua-tickets-ae1715189",
@@ -189,7 +189,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-24-00:00"
+    "2027-01-24-13:00"
   ],
   "displayDate": "Sun 24 Jan",
   "url": "https://www.sanfran.co.nz/all-events/pachyman-the-lahaar-tickets-ae1703385",
@@ -209,7 +209,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-27-00:00"
+    "2027-01-27-13:00"
   ],
   "displayDate": "Wed 27 Jan",
   "url": "https://www.sanfran.co.nz/all-events/casey-rocket-tickets-ae1570087",
@@ -229,7 +229,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-01-30-00:00"
+    "2027-01-30-13:00"
   ],
   "displayDate": "Sat 30 Jan",
   "url": "https://www.sanfran.co.nz/all-events/alex-cameron-tickets-ae842362",
@@ -249,7 +249,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-05-00:00"
+    "2027-02-05-13:00"
   ],
   "displayDate": "Fri 05 Feb",
   "url": "https://www.sanfran.co.nz/all-events/molly-payton-tickets-ae1282418",
@@ -269,7 +269,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-07-00:00"
+    "2027-02-07-13:00"
   ],
   "displayDate": "Sun 07 Feb",
   "url": "https://www.sanfran.co.nz/all-events/steve-hofstetter-tickets-ae1434150",
@@ -289,7 +289,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-12-00:00"
+    "2027-02-12-13:00"
   ],
   "displayDate": "Fri 12 Feb",
   "url": "https://www.sanfran.co.nz/all-events/baggy-trousers-tickets-ae1476731",
@@ -309,7 +309,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-12-00:00"
+    "2027-02-12-13:00"
   ],
   "displayDate": "Fri 12 Feb",
   "url": "https://www.sanfran.co.nz/all-events/funk-n-soul-family-tickets-ae1720202",
@@ -329,7 +329,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-13-00:00"
+    "2027-02-13-13:00"
   ],
   "displayDate": "Sat 13 Feb",
   "url": "https://www.sanfran.co.nz/all-events/the-smyths-tickets-ae68979",
@@ -349,7 +349,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-20-00:00"
+    "2027-02-20-13:00"
   ],
   "displayDate": "Sat 20 Feb",
   "url": "https://www.sanfran.co.nz/all-events/quicksand-tickets-ae510314",
@@ -369,7 +369,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-02-21-00:00"
+    "2027-02-21-13:00"
   ],
   "displayDate": "Sun 21 Feb",
   "url": "https://www.sanfran.co.nz/all-events/mick-thomas-tickets-ae446",
@@ -389,7 +389,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-03-19-00:00"
+    "2027-03-19-13:00"
   ],
   "displayDate": "Fri 19 Mar",
   "url": "https://www.sanfran.co.nz/all-events/grace-petrie-tickets-ae1221656",
@@ -409,7 +409,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-03-21-00:00"
+    "2027-03-21-13:00"
   ],
   "displayDate": "Sun 21 Mar",
   "url": "https://www.sanfran.co.nz/all-events/the-early-november-hellogoodbye-tickets-ae1696222",
@@ -429,7 +429,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-03-24-00:00"
+    "2027-03-24-13:00"
   ],
   "displayDate": "Wed 24 Mar",
   "url": "https://www.sanfran.co.nz/all-events/slow-pilot-belgium--tickets-ae1704325",
@@ -449,7 +449,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-04-09-00:00"
+    "2027-04-09-12:00"
   ],
   "displayDate": "Fri 09 Apr",
   "url": "https://www.sanfran.co.nz/all-events/bexblu-and-paul-stephan-world-tour-tickets-ae1712271",
@@ -469,7 +469,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-04-10-00:00"
+    "2027-04-10-12:00"
   ],
   "displayDate": "Sat 10 Apr",
   "url": "https://www.sanfran.co.nz/all-events/the-relatives-tickets-ae1704329",
@@ -489,7 +489,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-04-15-00:00"
+    "2027-04-15-12:00"
   ],
   "displayDate": "Thu 15 Apr",
   "url": "https://www.sanfran.co.nz/all-events/john-craigie-tickets-ae1369072",
@@ -509,7 +509,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-05-12-00:00"
+    "2027-05-12-12:00"
   ],
   "displayDate": "Wed 12 May",
   "url": "https://www.sanfran.co.nz/all-events/inspiral-carpets-tickets-ae268668",
@@ -529,7 +529,7 @@
     "long": 174.7755614
   },
   "dates": [
-    "2027-06-16-00:00"
+    "2027-06-16-12:00"
   ],
   "displayDate": "Wed 16 Jun",
   "url": "https://www.sanfran.co.nz/all-events/big-country-tickets-ae3732",

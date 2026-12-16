@@ -1,65 +1,250 @@
 [
 {
-  "id": "Troy Kingi: The Tenth Chamber with the NZSO-Michael Fowler Centre, Wellington, NZ-Ticket Master",
-  "name": "Troy Kingi: The Tenth Chamber with the NZSO",
-  "imageUrl": "https://s1.ticketm.net/dam/a/189/9766e595-fdd4-4fde-a554-2a15d1b59189_EVENT_DETAIL_PAGE_16_9.jpg",
+  "id": "Cornelia Parker Exhibition-City Gallery Wellington, Wellington, NZ-Ticket Master",
+  "name": "Cornelia Parker Exhibition",
+  "imageUrl": "https://s1.ticketm.net/dam/a/28c/efb39d62-35e0-4e5f-827d-823c1343028c_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "City Gallery Wellington, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2884394,
+    "long": 174.7772493
+  },
+  "dates": [
+    "2026-12-16-16:00"
+  ],
+  "displayDate": "Wed 16 Dec",
+  "url": "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-wellington-16-12-2026/event/24006459C44C2F82",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "General Admission OnlyAll Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: Children 4 years and under will be admitted free. General admission for ages 5-13 years will need a Child Ticket ($2)\r\n\r\nCornelia Parker is one of contemporary art's great alchemists-a master of metamorphosis and transformation; a maker of objects and encounters full of awe and wonder.\r\n\r\nThe exhibition brings Parker's recent projects into dialogue with her iconic works. It offers a rare opportunity to encounter the full scope of her practice: poetic, political, and relentlessly inventive. For more info click here(Opens in new tab)",
+  "description": "Mobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nGeneral admission for ages 5-13 years will need a Child Ticket ($2) Cornelia Parker is one of contemporary art's great alchemists-a master of metamorphosis and transformation; a maker of objects and encounters full of awe and wonder.\nThe exhibition brings Parker's recent projects into dialogue with her iconic works.\nFor more info click here(Opens in new tab)",
+  "labels": []
+},
+{
+  "id": "Cornelia Parker Exhibition Late Night-City Gallery Wellington, Wellington, NZ-Ticket Master",
+  "name": "Cornelia Parker Exhibition Late Night",
+  "imageUrl": "https://s1.ticketm.net/dam/a/28c/efb39d62-35e0-4e5f-827d-823c1343028c_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "City Gallery Wellington, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2884394,
+    "long": 174.7772493
+  },
+  "dates": [
+    "2026-12-17-19:30"
+  ],
+  "displayDate": "Thu 17 Dec",
+  "url": "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-late-night-wellington-17-12-2026/event/24006459C9D231F8",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "General Admission OnlyAll Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: Children 4 years and under will be admitted free. General admission for ages 5-13 years will need a Child Ticket ($2)\r\n\r\nCornelia Parker is one of contemporary art's great alchemists-a master of metamorphosis and transformation; a maker of objects and encounters full of awe and wonder.\r\n\r\nThe exhibition brings Parker's recent projects into dialogue with her iconic works. It offers a rare opportunity to encounter the full scope of her practice: poetic, political, and relentlessly inventive. For more info click here(Opens in new tab)",
+  "description": "Mobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nGeneral admission for ages 5-13 years will need a Child Ticket ($2) Cornelia Parker is one of contemporary art's great alchemists-a master of metamorphosis and transformation; a maker of objects and encounters full of awe and wonder.\nThe exhibition brings Parker's recent projects into dialogue with her iconic works.\nFor more info click here(Opens in new tab)",
+  "labels": []
+},
+{
+  "id": "3rd Space vol.6 Katia Curie-San Fran, Wellington -Ticket Master",
+  "name": "3rd Space vol.6 Katia Curie",
+  "imageUrl": "https://www.moshtix.co.nz/uploads/0070d2e6-7a25-4c72-94d4-8eefe4c9d069x600x600",
+  "venue": "San Fran, Wellington ",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-01-15-23:00"
+  ],
+  "displayDate": "Fri 15 Jan",
+  "url": "https://www.moshtix.co.nz/v2/event/3rd-space-vol-6-katia-curie/203596",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "\n\n\nOriginally from Kyiv and now based in Vienna, Katia is one of the most exciting up-and-coming DJs and producers of the moment, with a rich musical background rooted in classical training and shaped by years in Ukraine\u2019s underground scene.\n\n\n",
+  "description": "Originally from Kyiv and now based in Vienna, Katia is one of the most exciting up-and-coming DJs and producers of the moment, with a rich musical background rooted in classical training and shaped by years in Ukraine\u2019s underground scene.",
+  "labels": []
+},
+{
+  "id": "Mick Thomas\u2019 RC3-San Fran, Wellington -Ticket Master",
+  "name": "Mick Thomas\u2019 RC3",
+  "imageUrl": "https://www.moshtix.co.nz/uploads/b76a4a1b-ebf2-4888-a433-bcca0f09de0dx600x600",
+  "venue": "San Fran, Wellington ",
+  "coordinates": {
+    "lat": -41.2941512,
+    "long": 174.7755614
+  },
+  "dates": [
+    "2027-02-21-19:00"
+  ],
+  "displayDate": "Sun 21 Feb",
+  "url": "https://www.moshtix.co.nz/v2/event/mick-thomas-rc3/203500",
+  "source": "Ticket Master",
+  "eventType": "Music & Concerts",
+  "long_description": "\n\n\nMick Thomas\u2019 RC3 \u2013 New Zealand Tour \u2013 2027 (Aust.)\n\nAustralian raconteur, troubadour, balladeer and poet, Mick Thomas brings his stripped back version of The Roving Commission (RC3) to New Zealand for the first time.\n\nBest known as chief songwriter of Australian pub-rock icons Weddings, Parties, Anything, Mick Thomas\u2019 current band The Roving Commission features old \u201cWeds\u201d bandmate Squeezebox Wally on Piano Accordion and a rotating schedule of talented performers to keep the party alive with Mick's unique mix of folk, roots and country.\n\nIt\u2019s a lineup that can be adapted to any situation or stage and the three piece iteration (RC3) features Wally on the accordion as well as alt-country firebrand Brooke Taylor on co-lead vocals and guitar. It\u2019s flexible, durable, portable - and a hell of a lot of fun.\n\n\n\n\n\u201cMick Thomas is Australia\u2019s greatest songwriter and I\u2019ll stand on Paul Kelly\u2019s and Don Walkers coffee table in my work boots and say that!\u201d (To paraphrase Steve Earle!)\n\nAdam McGrath - The Eastern\n\n\u201cMick Thomas Has Some Secret Magic To His Writing\u2026He Surely Can Write Great\n\nSongs That Make You Say \u201cWhy Didn\u2019t I Think Of That?\u201d But Of Course We Never Do. He Can Roll Up To Any Crappy Stage And Make It The Centre Of The Universe To Any Audience. Mick Is The Real Deal, No Doubt About That!\u201d\n\nJamie McKew OAM - Former director Port Fairy Folk Festival\n\n\n\n\nSan Fran holds a Supervised License. Minors are welcome to attend events at San Fran so long as they are accompanied by a legal guardian at all times whilst at the venue.\u00a0",
+  "description": "Australian raconteur, troubadour, balladeer and poet, Mick Thomas brings his stripped back version of The Roving Commission (RC3) to New Zealand for the first time.\nBest known as chief songwriter of Australian pub-rock icons Weddings, Parties, Anything, Mick Thomas\u2019 current band The Roving Commission features old \u201cWeds\u201d bandmate Squeezebox Wally on Piano Accordion and a rotating schedule of talented performers to keep the party alive with Mick's unique mix of folk, roots and country.\nIt\u2019s a lineup that can be adapted to any situation or stage and the three piece iteration (RC3) features Wally on the accordion as well as alt-country firebrand Brooke Taylor on co-lead vocals and guitar.\nIt\u2019s flexible, durable, portable - and a hell of a lot of fun.\n\u201cMick Thomas is Australia\u2019s greatest songwriter and I\u2019ll stand on Paul Kelly\u2019s and Don Walkers coffee table in my work boots and say that!\u201d (To paraphrase Steve Earle!)",
+  "labels": []
+},
+{
+  "id": "ALOK - EAT PRAY LEAVE-The Opera House Wellington, Wellington, NZ-Ticket Master",
+  "name": "ALOK - EAT PRAY LEAVE",
+  "imageUrl": "https://s1.ticketm.net/dam/e/edb/5cd97155-a1fe-435d-bdf3-eaca25bacedb_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "The Opera House Wellington, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2913572,
+    "long": 174.7779946
+  },
+  "dates": [
+    "2027-02-27-19:00",
+    "2027-02-27-19:00"
+  ],
+  "displayDate": "Sat 27 Feb + more",
+  "url": "https://www.ticketmaster.co.nz/alok-eat-pray-leave-wellington-27-02-2027/event/24006587C75A3511",
+  "source": "Ticket Master",
+  "eventType": "Music & Concerts",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended for ages 16+. All patrons must hold a ticket for entry\r\n\r\nPlease note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs. The Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo. For further information, please contact us on 04 916 1205. ",
+  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended for ages 16+.\nAll patrons must hold a ticket for entry Please note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs.",
+  "labels": []
+},
+{
+  "id": "Live in WLG Sessions with Ma, Casual Healing & Emily Alice-Te Whare Whakarauika Wellington Town Hall, Wellington Central, NZ-Ticket Master",
+  "name": "Live in WLG Sessions with Ma, Casual Healing & Emily Alice",
+  "imageUrl": "https://s1.ticketm.net/dam/e/367/e535294e-46a9-4ecc-a4ca-7ac68eced367_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "Te Whare Whakarauika Wellington Town Hall, Wellington Central, NZ",
+  "coordinates": {
+    "lat": -41.2821003,
+    "long": 174.7759494
+  },
+  "dates": [
+    "2027-03-03-19:30",
+    "2027-03-03-19:30"
+  ],
+  "displayDate": "Wed 03 Mar + more",
+  "url": "https://www.ticketmaster.co.nz/live-in-wlg-sessions-with-ma-wellington-central-03-03-2027/event/240065849C1D2758",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "General Admission OnlyAll Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended 16+. All patrons require a vaild ticket for entry. ",
+  "description": "General Admission OnlyAll Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended 16+.\nAll patrons require a vaild ticket for entry.",
+  "labels": []
+},
+{
+  "id": "Come Together - Fleetwood Mac, Tango in the Night-Michael Fowler Centre, Wellington, NZ-Ticket Master",
+  "name": "Come Together - Fleetwood Mac, Tango in the Night",
+  "imageUrl": "https://s1.ticketm.net/dam/a/b5c/90be2886-8f39-4aa2-933b-ae6f96dfdb5c_EVENT_DETAIL_PAGE_16_9.jpg",
   "venue": "Michael Fowler Centre, Wellington, NZ",
   "coordinates": {
     "lat": -41.2895258,
     "long": 174.7780167
   },
   "dates": [
-    "2027-03-25-19:30",
-    "2027-03-25-19:30"
+    "2027-05-21-19:30",
+    "2027-05-21-19:30"
   ],
-  "displayDate": "Thu 25 Mar + more",
-  "url": "https://www.ticketmaster.co.nz/troy-kingi-the-tenth-chamber-with-wellington-25-03-2027/event/24006581AC1B3764",
-  "source": "Ticket Master",
-  "eventType": "Other",
-  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: All patrons must hold a ticket for entry. ",
-  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: All patrons must hold a ticket for entry.",
-  "labels": []
-},
-{
-  "id": "Wed, 28 Apr 2027, 7:00 pmWed, 28 Apr 2027, 7:00 pm-The Opera House Wellington, Wellington, NZ-Ticket Master",
-  "name": "Wed, 28 Apr 2027, 7:00 pmWed, 28 Apr 2027, 7:00 pm",
-  "imageUrl": "https://s1.ticketm.net/tm/en-nz/dam/a/a4b/667e28b7-a3a6-4179-80ad-9d35b9408a4b_EVENT_DETAIL_PAGE_16_9.jpg",
-  "venue": "The Opera House Wellington, Wellington, NZ",
-  "coordinates": {
-    "lat": -41.2913572,
-    "long": 174.7779946
-  },
-  "dates": [
-    "2027-04-28-19:00",
-    "2027-04-28-19:00"
-  ],
-  "displayDate": "Wed 28 Apr + more",
-  "url": "https://www.ticketmaster.co.nz/nish-kumar-angry-humournice-guy-wellington-28-04-2027/event/24006581DFAE5183",
+  "displayDate": "Fri 21 May + more",
+  "url": "https://www.ticketmaster.co.nz/come-together-fleetwood-mac-tango-in-wellington-21-05-2027/event/240065897E05159E",
   "source": "Ticket Master",
   "eventType": "Music & Concerts",
-  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended for ages 15+. All patrons must hold a ticket for entry.\r\n\r\nPlease note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs. The Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo. For further information, please contact us on 04 916 1205. ",
-  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended for ages 15+.\nThe Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo.",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended 12+. All patrons require a vaild ticket for entry. ",
+  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended 12+.\nAll patrons require a vaild ticket for entry.",
   "labels": []
 },
 {
-  "id": "A Country Night In Nashville-The Opera House Wellington, Wellington, NZ-Ticket Master",
-  "name": "A Country Night In Nashville",
-  "imageUrl": "https://s1.ticketm.net/dam/a/12e/c13a0270-dac1-4e0c-a2ed-105366f1512e_EVENT_DETAIL_PAGE_16_9.jpg",
+  "id": "Hayley Sproull - Brainwash-The Opera House Wellington, Wellington, NZ-Ticket Master",
+  "name": "Hayley Sproull - Brainwash",
+  "imageUrl": "https://s1.ticketm.net/dam/a/340/178b4971-8079-4f98-a5bd-360b2a648340_EVENT_DETAIL_PAGE_16_9.jpg",
   "venue": "The Opera House Wellington, Wellington, NZ",
   "coordinates": {
     "lat": -41.2913572,
     "long": 174.7779946
   },
   "dates": [
-    "2027-08-15-19:30",
-    "2027-08-15-19:30"
+    "2027-05-22-19:30",
+    "2027-05-22-19:30"
   ],
-  "displayDate": "Sun 15 Aug + more",
-  "url": "https://www.ticketmaster.co.nz/a-country-night-in-nashville-wellington-15-08-2027/event/24006583A11F2868",
+  "displayDate": "Sat 22 May + more",
+  "url": "https://www.ticketmaster.co.nz/hayley-sproull-brainwash-wellington-22-05-2027/event/24006585D8D565F7",
   "source": "Ticket Master",
   "eventType": "Arts & Theatre",
-  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: Children under 2 will be permitted free provided they do not occupy a seat.\r\n\r\nPlease note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs. The Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo. For further information, please contact us on 04 916 1205. ",
-  "description": "Mobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: Children under 2 will be permitted free provided they do not occupy a seat.\nThe Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo.\nFor further information, please contact us on 04 916 1205.",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nEvent Restrictions: This event is restricted to ages 16+ and may contain colourful language. All patrons require a valid ticket for entry.\r\n\r\nPlease note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs. The Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo. For further information, please contact us on 04 916 1205. ",
+  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Event Restrictions: This event is restricted to ages 16+ and may contain colourful language.\nThe Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo.",
+  "labels": []
+},
+{
+  "id": "Eireborne \u0096 The Irish Dance & Rock Spectacular-The Opera House Wellington, Wellington, NZ-Ticket Master",
+  "name": "Eireborne \u0096 The Irish Dance & Rock Spectacular",
+  "imageUrl": "https://s1.ticketm.net/dam/a/862/e3c9a4e5-9682-45cd-abf3-f6657bab9862_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "The Opera House Wellington, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2913572,
+    "long": 174.7779946
+  },
+  "dates": [
+    "2027-05-27-19:30",
+    "2027-05-27-19:30"
+  ],
+  "displayDate": "Thu 27 May + more",
+  "url": "https://www.ticketmaster.co.nz/eireborne-the-irish-dance-rock-spectacular-wellington-27-05-2027/event/2400658899BF3622",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nPlease note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs. The Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo. For further information, please contact us on 04 916 1205.\r\n\r\nChild Policy: Children under 2 years will be permitted free of charge providing they sit on their caregivers lap.\r\n\r\nEIREBORNE - The Irish Dance and Rock Spectacular\r\nFor the first time ever, New Zealand gets to experience Eireborne - the international smash hit that has been electrifying audiences across Europe.\r\n\r\nSome shows you watch. Eireborne is one you feel in your chest. ",
+  "description": "Mobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Please note: There is no elevator in the Opera House and access to the Dress Circle and Gallery are via stairs.\nThe Gallery may be unsuitable for patrons with accessibility requirements or experience vertigo.\nChild Policy: Children under 2 years will be permitted free of charge providing they sit on their caregivers lap.",
+  "labels": []
+},
+{
+  "id": "Come Together - Queen, A Night at the Opera-Michael Fowler Centre, Wellington, NZ-Ticket Master",
+  "name": "Come Together - Queen, A Night at the Opera",
+  "imageUrl": "https://s1.ticketm.net/dam/a/b5c/90be2886-8f39-4aa2-933b-ae6f96dfdb5c_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "Michael Fowler Centre, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2895258,
+    "long": 174.7780167
+  },
+  "dates": [
+    "2027-07-02-19:30",
+    "2027-07-02-19:30"
+  ],
+  "displayDate": "Fri 02 Jul + more",
+  "url": "https://www.ticketmaster.co.nz/come-together-queen-a-night-at-wellington-02-07-2027/event/24006589D6D53D40",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended 12+. All patrons require a vaild ticket for entry. ",
+  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended 12+.\nAll patrons require a vaild ticket for entry.",
+  "labels": []
+},
+{
+  "id": "Urzila Carlson - Fatty On A Yacht-Michael Fowler Centre, Wellington, NZ-Ticket Master",
+  "name": "Urzila Carlson - Fatty On A Yacht",
+  "imageUrl": "https://s1.ticketm.net/dam/a/4a9/632e719e-95f1-4d9a-8f22-cb79dd5a74a9_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "Michael Fowler Centre, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2895258,
+    "long": 174.7780167
+  },
+  "dates": [
+    "2027-08-28-18:30",
+    "2027-08-28-18:30"
+  ],
+  "displayDate": "Sat 28 Aug + more",
+  "url": "https://www.ticketmaster.co.nz/urzila-carlson-fatty-on-a-yacht-wellington-28-08-2027/event/24006465C8423227",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "This event has been Rescheduled from Saturday 30 January 2027  to Saturday 28 August 2027. Tickets will still be valid for new dates.\r\n\r\nAll Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: Recommended for ages 15+. All patrons must hold a ticket for entry. ",
+  "description": "This event has been Rescheduled from Saturday 30 January 2027  to Saturday 28 August 2027.\nTickets will still be valid for new dates.\nAll Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: Recommended for ages 15+.",
+  "labels": []
+},
+{
+  "id": "Come Together - Pink Floyd, The Wall-Michael Fowler Centre, Wellington, NZ-Ticket Master",
+  "name": "Come Together - Pink Floyd, The Wall",
+  "imageUrl": "https://s1.ticketm.net/dam/a/b5c/90be2886-8f39-4aa2-933b-ae6f96dfdb5c_EVENT_DETAIL_PAGE_16_9.jpg",
+  "venue": "Michael Fowler Centre, Wellington, NZ",
+  "coordinates": {
+    "lat": -41.2895258,
+    "long": 174.7780167
+  },
+  "dates": [
+    "2027-09-03-19:30",
+    "2027-09-03-19:30"
+  ],
+  "displayDate": "Fri 03 Sep + more",
+  "url": "https://www.ticketmaster.co.nz/come-together-pink-floyd-the-wall-wellington-03-09-2027/event/24006589DCE23FAA",
+  "source": "Ticket Master",
+  "eventType": "Arts & Theatre",
+  "long_description": "All Tickets are Mobile Ticket Only. \r\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone. It is the easiest way to access tickets to your events. For more information visit Ticketmaster.co.nz/mobileticket\r\n\r\nChild Policy: This event is recommended 12+. All patrons require a vaild ticket for entry. ",
+  "description": "All Tickets are Mobile Ticket Only.\nMobile Tickets are like Print-at-Home tickets but instead of having to print off the tickets yourself, you can just show the barcode on your mobile phone.\nIt is the easiest way to access tickets to your events.\nFor more information visit Ticketmaster.co.nz/mobileticket Child Policy: This event is recommended 12+.\nAll patrons require a vaild ticket for entry.",
   "labels": []
 },
 ]

@@ -60,7 +60,10 @@ class EventFinderScrapper:
         if not title_locator.count():
             return None
         title: str = title_locator.first.inner_text()
-        venue_name = page.locator("[class*='venue-name']")
+        if page.locator("[class*='venue-name']").count():
+            venue_name = page.locator("[class*='venue-name']")
+        else:
+            venue_name = page.locator("[class*='fn org']")
         venue_address = page.locator(".adr")
         venue: str = venue_name.first.inner_text() + ", " + venue_address.first.inner_text()
         if page.locator("[class*='list-sessions-upcoming']").count():
