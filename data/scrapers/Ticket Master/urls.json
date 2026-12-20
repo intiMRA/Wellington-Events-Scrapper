@@ -1,50 +1,22 @@
 [
 [
-  "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-wellington-16-12-2026/event/24006459C44C2F82",
+  "https://www.moshtix.co.nz/v2/event/recloose-with-special-guests-benny-salvador/202307",
   "TheaterEvent"
 ],
 [
-  "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-late-night-wellington-17-12-2026/event/24006459C9D231F8",
+  "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-wellington-20-12-2026/event/24006459D78F3714",
   "TheaterEvent"
 ],
 [
-  "https://www.moshtix.co.nz/v2/event/3rd-space-vol-6-katia-curie/203596",
+  "https://www.ticketmaster.co.nz/cornelia-parker-exhibition-late-night-wellington-07-01-2027/event/24006459C9D23204",
   "TheaterEvent"
 ],
 [
-  "https://www.moshtix.co.nz/v2/event/mick-thomas-rc3/203500",
-  "MusicEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/alok-eat-pray-leave-wellington-27-02-2027/event/24006587C75A3511",
-  "MusicEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/live-in-wlg-sessions-with-ma-wellington-central-03-03-2027/event/240065849C1D2758",
+  "https://www.moshtix.co.nz/v2/event/double-parked-w-half-angel/203737",
   "TheaterEvent"
 ],
 [
-  "https://www.ticketmaster.co.nz/come-together-fleetwood-mac-tango-in-wellington-21-05-2027/event/240065897E05159E",
-  "MusicEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/hayley-sproull-brainwash-wellington-22-05-2027/event/24006585D8D565F7",
-  "TheaterEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/eireborne-the-irish-dance-rock-spectacular-wellington-27-05-2027/event/2400658899BF3622",
-  "TheaterEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/come-together-queen-a-night-at-wellington-02-07-2027/event/24006589D6D53D40",
-  "TheaterEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/urzila-carlson-fatty-on-a-yacht-wellington-28-08-2027/event/24006465C8423227",
-  "TheaterEvent"
-],
-[
-  "https://www.ticketmaster.co.nz/come-together-pink-floyd-the-wall-wellington-03-09-2027/event/24006589DCE23FAA",
+  "https://www.ticketmaster.co.nz/new-zealand-string-quartet-a-new-wellington-03-03-2027/event/2400658E8B851D37",
   "TheaterEvent"
 ],
 [
@@ -61,18 +33,18 @@
 ],
 [
   "https://www.ticketmaster.com.au/perth-glory-v-wellington-phoenix-fc-perth-30-04-2027/event/13006512DA8B65DD",
-  "TheaterEvent"
+  "SportsEvent"
 ],
 [
   "https://www.ticketmaster.com.au/202627-aleague-sydney-fc-v-wellington-sydney-07-05-2027/event/250064FFCB019769",
-  "TheaterEvent"
+  "SportsEvent"
 ],
 [
   "https://on.fgtix.com/trk/9ZW4b",
-  "TheaterEvent"
+  "SportsEvent"
 ],
 [
   "https://www.ticketmaster.com.au/powderfinger-live-2027-east-perth-24-09-2027/event/13006548B0D86FAC",
-  "TheaterEvent"
+  "SportsEvent"
 ],
 ]

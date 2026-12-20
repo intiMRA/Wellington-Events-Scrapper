@@ -1,6 +1,23 @@
 {
   "events": [
     {
+      "id": "$15 Mystery Ticket-Location to be revealed-Fringe",
+      "name": "$15 Mystery Ticket",
+      "imageUrl": "https://nzf.assets.red61.com.au/nzf/68d92087-3b8d-451a-9793-f40c1bd1c251.jpeg",
+      "venue": "Location to be revealed",
+      "coordinates": null,
+      "dates": [
+        "2026-12-21-01:01"
+      ],
+      "displayDate": "Mon 21 Dec",
+      "url": "https://tickets.fringe.co.nz/event/446:8409",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "\nOne of the great joys of the Fringe is the sense of unknown, of discovering something special. This year we would love to elevate that feeling even further by giving you the chance to go into a show completely blind. Purchase up to two tickets on the date of your choice and we will send you to any one of the many performances on that evening.\n\nNote: only performances that fall beween 5.30-10.30pm Monday-Friday and 12.00-10.30pm Saturday-Sunday will be eligible. You will receive your final tickets in the days leading up to the festival.\n\n",
+      "description": "One of the great joys of the Fringe is the sense of unknown, of discovering something special.\nThis year we would love to elevate that feeling even further by giving you the chance to go into a show completely blind.\nPurchase up to two tickets on the date of your choice and we will send you to any one of the many performances on that evening.\nNote: only performances that fall beween 5.30-10.30pm Monday-Friday and 12.00-10.30pm Saturday-Sunday will be eligible.\nYou will receive your final tickets in the days leading up to the festival.",
+      "labels": []
+    },
+    {
       "id": "7 Songs for 7 Stories-Hannah Playhouse, 12 Cambridge Terrace-Fringe",
       "name": "7 Songs for 7 Stories",
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/cf10a7dd-0c4a-4d30-958d-d7396db20e1b-minimal-square-photo-collage-photography-instagram-post-cropped.jpg",
@@ -16,7 +33,7 @@
       "url": "https://tickets.fringe.co.nz/event/446:10574",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
-      "long_description": "\u201cIt certainly happened either in ours or in a parallel universe.\u201d \u2014 Petr Dor\u016f\u017eka, Czech National Radio\n\u201c\u2018Beehive\u2019 is another cosmic vision; the new album by Jono Heyes, a humanitarian New Zealand multi-instrumentalist, projects the image of a hive of acoustic bees that pollinate the environment in all its extent and intensity.\u201d \u2014 Kiko Helguera, RTVE Radio 3 Spain\nAfter ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time. For a unique evening at the Hannah Playhouse, Jono takes you deep into the heart of the Hive, telling seven tales behind seven songs from the book that accompanies the Beehive album. Meanwhile the master bee musicians poetically interpret each narrative. Then, after each tale, the full Beehive Orchestra buzzes to life and plays the song itself. From a stone blessed in Parihaka to a garden in France where the oldest human once lived, the tales hand you a telescope to gaze into the life behind the songs. Meanwhile, original musical pieces carry you from the steppes of Mongolia to the shores of Cuba and everywhere in between.\n\nInterpreting the stories and playing the songs in the Beehive Orchestra:\nCzech double-bassist Petr Tich\u00fd (Best Jazz Album winner, Czech Radio), master percussionist Pavel Nowak, three-time Emmy-nominated composer Trevor Coleman, and an international cast of musicians. Together they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe (peaking at #5). Jump on the Flying Camel and hold on tight! Beatnik prose, Ennio Morricone meets Picasso-type poetic accompaniment, and a symphonic ride across the Earth towards the sunrise awaits.\n",
+      "long_description": "\n\u201cIt certainly happened either in ours or in a parallel universe.\u201d \u2014 Petr Dor\u016f\u017eka, Czech National Radio\n\u00a0\n\u201c\u2018Beehive\u2019 is another cosmic vision; the new album by Jono Heyes, a humanitarian New Zealand multi-instrumentalist, projects the image of a hive of acoustic bees that pollinate the environment in all its extent and intensity.\u201d \u2014 Kiko Helguera, RTVE Radio 3 Spain\n\u00a0\nAfter ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time.\n\u00a0\nFor a unique evening at the Hannah Playhouse, Jono takes you deep into the heart of the Hive, telling seven tales behind seven songs from the book that accompanies the Beehive album. Meanwhile the master bee musicians poetically interpret each narrative. Then, after each tale, the full Beehive Orchestra buzzes to life and plays the song itself.\n\u00a0\nFrom a stone blessed in Parihaka to a garden in France where the oldest human once lived, the tales hand you a telescope to gaze into the life behind the songs. Meanwhile, original musical pieces carry you from the steppes of Mongolia to the shores of Cuba and everywhere in between.\n\u00a0\nInterpreting the stories and playing the songs in the Beehive Orchestra: Czech double-bassist Petr Tich\u00fd (Best Jazz Album winner, Czech Radio), master percussionist Pavel Nowak, three-time Emmy-nominated composer Trevor Coleman, and an international cast of musicians. Together they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe (peaking at #5).\n\u00a0\nJump on the Flying Camel and hold on tight! Beatnik prose, Ennio Morricone meets Picasso-type poetic accompaniment, and a symphonic ride across the Earth towards the sunrise awaits.\n\n",
       "description": "\u201cIt certainly happened either in ours or in a parallel universe.\u201d \u2014 Petr Dor\u016f\u017eka, Czech National Radio \u201c\u2018Beehive\u2019 is another cosmic vision; the new album by Jono Heyes, a humanitarian New Zealand multi-instrumentalist, projects the image of a hive of acoustic bees that pollinate the environment in all its extent and intensity.\u201d \u2014 Kiko Helguera, RTVE Radio 3 Spain After ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time.\nMeanwhile the master bee musicians poetically interpret each narrative.\nThen, after each tale, the full Beehive Orchestra buzzes to life and plays the song itself.\nMeanwhile, original musical pieces carry you from the steppes of Mongolia to the shores of Cuba and everywhere in between.\nTogether they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe (peaking at #5).",
       "labels": []
     },
@@ -66,8 +83,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/11/b6151919-1d3e-4be1-8a6b-e33f174d761e-image-square-2-cropped.jpg",
       "venue": "Circa Theatre, 1 Taranaki Street",
       "coordinates": {
-        "lat": -41.290287,
-        "long": 174.7805599
+        "lat": -41.2902081,
+        "long": 174.780383
       },
       "dates": [
         "2027-02-20-14:00"
@@ -136,7 +153,7 @@
       "url": "https://tickets.fringe.co.nz/event/446:10655",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
-      "long_description": "\nPerformance Art Week Aotearoa and Footnote New Zealand Dance are excited to host a one-off workshop with Matthieu Ehrlacher, a Portugal-based choreographer, dancer and musician touring Aotearoa with his work 'Banana Being'. The workshop is open to performers, movers and artists of all kinds.\nMatthieu's work explores the excessive, even obsessive, relationship between the body and materials, examining the body as living sculpture.\nThe workshop 'Body, Object and Liberation' will explore the evolving relationship between the body and an object, opening pathways to movement, imagination and transformation.\nThrough physical interaction, touch, manipulation, weight, resistance and play, participants will develop a dialogue with an object, allowing it to influence and transform their bodily states.\nThe object becomes an extension of the body, a partner in movement and a source of discovery.\nThrough improvisation and guided explorations, participants will navigate different states of attachment, tension, resistance and release, gradually discovering new physical possibilities, qualities of presence and inner states.\nAs the relationship with the object evolves, the process moves towards letting go, opening space for new forms of movement, freedom and expression. Individual discoveries will unfold into shared experiences and collective composition, allowing each participant to explore the echoes of this journey within and beyond the workshop.\nParticipants may discover new perspectives on their bodies, their creative processes and their relationship with themselves.\nNote: Please bring one or more objects that you feel curious to explore through physical interaction. Choose something that can be held, carried, moved, manipulated or played with through the body. It can be soft, rigid, flexible, heavy or light. The object does not need to have a particular personal meaning. What matters most is your willingness to engage with it physically.\nPhoto credit: Ana Soares\n\n",
+      "long_description": "\nPerformance Art Week Aotearoa and Footnote New Zealand Dance are excited to host a one-off workshop with Matthieu Ehrlacher, a Portugal-based choreographer, dancer and musician touring Aotearoa with his work 'Banana Being'. The workshop is open to performers, movers and artists of all kinds.\n\u00a0\nMatthieu's work explores the excessive, even obsessive, relationship between the body and materials, examining the body as living sculpture.\n\u00a0\nThe workshop 'Body, Object and Liberation' will explore the evolving relationship between the body and an object, opening pathways to movement, imagination and transformation.\n\u00a0\nThrough physical interaction, touch, manipulation, weight, resistance and play, participants will develop a dialogue with an object, allowing it to influence and transform their bodily states.\n\u00a0\nThe object becomes an extension of the body, a partner in movement and a source of discovery.\n\u00a0\nThrough improvisation and guided explorations, participants will navigate different states of attachment, tension, resistance and release, gradually discovering new physical possibilities, qualities of presence and inner states.\n\u00a0\nAs the relationship with the object evolves, the process moves towards letting go, opening space for new forms of movement, freedom and expression. Individual discoveries will unfold into shared experiences and collective composition, allowing each participant to explore the echoes of this journey within and beyond the workshop.\n\u00a0\nParticipants may discover new perspectives on their bodies, their creative processes and their relationship with themselves.\n\u00a0\nNote: Please bring one or more objects that you feel curious to explore through physical interaction. Choose something that can be held, carried, moved, manipulated or played with through the body. It can be soft, rigid, flexible, heavy or light. The object does not need to have a particular personal meaning. What matters most is your willingness to engage with it physically.\n\u00a0\nThis project is made possible generous support from the Wellington City Council\n\u00a0\nPhoto credit: Ana Soares\n\n",
       "description": "Performance Art Week Aotearoa and Footnote New Zealand Dance are excited to host a one-off workshop with Matthieu Ehrlacher, a Portugal-based choreographer, dancer and musician touring Aotearoa with his work 'Banana Being'.\nThe workshop 'Body, Object and Liberation' will explore the evolving relationship between the body and an object, opening pathways to movement, imagination and transformation.\nThrough physical interaction, touch, manipulation, weight, resistance and play, participants will develop a dialogue with an object, allowing it to influence and transform their bodily states.\nThe object becomes an extension of the body, a partner in movement and a source of discovery.\nChoose something that can be held, carried, moved, manipulated or played with through the body.",
       "labels": []
     },
@@ -166,8 +183,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/49b6a529-8a63-4790-8002-0f6f2c3665e6-1080x1080_caffeine_03-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-13-15:00"
@@ -206,8 +223,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/09/a69731d8-a94d-4abe-9bb6-f779f0eba4ec-fringe-nz-image-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-13-21:00"
@@ -226,8 +243,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/7ec9ce41-6d92-4ef4-96e6-bec9530645ea-creative-taro-friends-hero-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-03-03-21:00"
@@ -246,8 +263,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/602059e8-b55f-428e-9eb4-d29c4cdddaf0-img_0212-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-19-21:00"
@@ -402,8 +419,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/4a4c439e-30e9-4036-ab27-c4ec53ac5609-24-june-2026-5-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-17-01:01",
@@ -478,13 +495,33 @@
       "labels": []
     },
     {
+      "id": "Grain Rain - Free--Fringe",
+      "name": "Grain Rain - Free",
+      "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/11/9ffcb578-c546-4da8-9bdc-df458891184f-2ee2d168a1788c267af1fc89b16eaca58693f66020e6432990270ece276170c0-cropped.png",
+      "venue": "",
+      "coordinates": {
+        "lat": -41.2887953,
+        "long": 174.7772114
+      },
+      "dates": [
+        "2026-12-21-01:01"
+      ],
+      "displayDate": "Mon 21 Dec",
+      "url": "https://tickets.fringe.co.nz/event/446:10626",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "In the gentle warmth of spring, the tea fields come alive. Fresh green leaves unfold, and the tea-picking season begins. Grain Rain takes its name from Guyu, one of the 24 traditional Chinese solar terms, marking the arrival of late spring and a time when rain nourishes the earth. In Chinese tea culture, this is a particularly special season, when tender tea leaves are gathered and the year\u2019s new harvest begins. Inspired by the daily lives of tea pickers, this dance work captures the lively rhythms and delicate gestures of harvesting tea. From the careful movement of fingers selecting young leaves to the shared energy of working together in the fields, the choreography transforms familiar moments of rural life into a celebration of movement. The dancers bring the changing moods of spring to the stage, moving between gentle, flowing sequences and playful, energetic rhythms. Through movement invite into a world of green hills, fresh rain and the simple pleasures of the harvest season.\n",
+      "description": "In the gentle warmth of spring, the tea fields come alive.\nFresh green leaves unfold, and the tea-picking season begins.\nGrain Rain takes its name from Guyu, one of the 24 traditional Chinese solar terms, marking the arrival of late spring and a time when rain nourishes the earth.\nIn Chinese tea culture, this is a particularly special season, when tender tea leaves are gathered and the year\u2019s new harvest begins.\nThrough movement invite into a world of green hills, fresh rain and the simple pleasures of the harvest season.",
+      "labels": []
+    },
+    {
       "id": "Hans Weston - The Reckoning (& friends)-The Fringe Bar, 26-32 Allen Street-Fringe",
       "name": "Hans Weston - The Reckoning (& friends)",
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/6322c1e2-1fd1-4044-82d0-be921dcfa450-hans-weston3434-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-20-21:00"
@@ -523,8 +560,8 @@
       "imageUrl": "https://nzf.assets.red61.com.au/nzf/b3207a12-542a-4697-8bec-9a3f85e62f2f.jpeg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-03-02-19:30"
@@ -608,7 +645,7 @@
     {
       "id": "Matin\u00e9e-Hannah Playhouse, 12 Cambridge Terrace-Fringe",
       "name": "Matin\u00e9e",
-      "imageUrl": "https://nzf.assets.red61.com.au/nzf/5d636291-13ea-43e0-a71e-2df0f136648a.jpeg",
+      "imageUrl": "https://nzf.assets.red61.com.au/nzf/f6011ef9-7ea4-4113-b7bd-0a97be071a41.jpeg",
       "venue": "Hannah Playhouse, 12 Cambridge Terrace",
       "coordinates": {
         "lat": -41.2937331,
@@ -621,8 +658,28 @@
       "url": "https://tickets.fringe.co.nz/event/446:10579",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
-      "long_description": "\nAotearoa sound explorers Hail, Meteor!, Rosy Parlane, Box of Hammers, La Gloria, and Moths join London-based Sculpture to create an afternoon of dramatic music and mood. Bands perform both individually and together, supported by moody lighting and sublime visuals from designers, illustrators, animators, and more. An afternoon to get lost in.\nHAIL, METEOR!\n\nAcross two albums Hail, Meteor! weaves alternative rock and dream pop into powerful, bilingual songs that explore grief, belonging, and aroha\u2014delivering a nostalgic, yet fresh, sound that bridges generations and connects live audiences. They have shared the stage with international acts Mogwai & Throwing Muses.\n\nhttps://linktr.ee/hailmeteor\nROSY PARLANE\n\nRosy Parlane\u02bbs work combines piano, guitar, electronics, and field recordings to create music that sits somewhere between composition and environment - less about performance, more about presence. His 2025 release, Array, offers a quiet through-line of Parlane\u2019s work - small pieces connected by a shared attention to detail and the art of listening.\n\nhttps://rosyparlane.bandcamp.com/\nSCULPTURE\n\nSculpture combine unstable electronic music, animation and video art in transitory audio-visual forms\n\nhttps://plasticinfinite.com/\nBOX OF HAMMERS\n\nJohn Kingston\u2019s love for the possibilities of guitar, effects and processes is celebrated in his solo project - Box of Hammers. Box of Hammers creates an otherworldly musical landscape that juxtaposes darkness and hope, pushing the limits of electric guitar into wonderfully surreal places.\n\nhttps://strangebehaviour.bandcamp.com/album/ancient-folklore\nLA GLORIA\n\nLa Gloria is the solo project of David Coventry, and has released three albums that traverse songs, experiments, noise, space and drone.\n\nhttps://lagloria1.bandcamp.com/\nMOTHS\n\nMoths is the collaboration between James Woods (BEASTWARS) and Gina Goad (The Polly Johnson Set), creating haunting soundscapes with vocal harmony and towering guitars, rich with feedback and quiet despair.\nVJ CUBEMAN - Visuals/Lighting\n\n",
-      "description": "Aotearoa sound explorers Hail, Meteor!, Rosy Parlane, Box of Hammers, La Gloria, and Moths join London-based Sculpture to create an afternoon of dramatic music and mood.\nhttps://linktr.ee/hailmeteor\nhttps://rosyparlane.bandcamp.com/\nSculpture combine unstable electronic music, animation and video art in transitory audio-visual forms https://plasticinfinite.com/\nJohn Kingston\u2019s love for the possibilities of guitar, effects and processes is celebrated in his solo project - Box of Hammers.",
+      "long_description": "\nAotearoa sound explorers Hail, Meteor!, Rosy Parlane, Box of Hammers, La Gloria, and Moths come together to create an afternoon of dramatic music and mood - with bands performing both individually and together. VJ Cubeman will be weaving moody lighting with sublime visuals from designers, illustrators, animators, and more. An afternoon to get lost in.\nLIMITED EARLY BIRD TICKETS AVAILABLE UNTIL JAN 31ST\nHAIL, METEOR!\n\nAcross two albums Hail, Meteor! weaves alternative rock and dream pop into powerful, bilingual songs that explore grief, belonging, and aroha\u2014delivering a nostalgic, yet fresh, sound that bridges generations and connects live audiences. They have shared the stage with international acts Mogwai & Throwing Muses.\n\nhttps://linktr.ee/hailmeteor\nROSY PARLANE\n\nRosy Parlane\u02bbs work combines piano, guitar, electronics, and field recordings to create music that sits somewhere between composition and environment - less about performance, more about presence. His 2025 release, Array, offers a quiet through-line of Parlane\u2019s work - small pieces connected by a shared attention to detail and the art of listening.\n\nhttps://rosyparlane.bandcamp.com/\nBOX OF HAMMERS\n\nJohn Kingston\u2019s love for the possibilities of guitar, effects and processes is celebrated in his solo project - Box of Hammers. Box of Hammers creates an otherworldly musical landscape that juxtaposes darkness and hope, pushing the limits of electric guitar into wonderfully surreal places.\n\nhttps://strangebehaviour.bandcamp.com/album/ancient-folklore\nLA GLORIA\n\nLa Gloria is the solo project of David Coventry, and has released three albums that traverse songs, experiments, noise, space and drone.\n\nhttps://lagloria1.bandcamp.com/\nMOTHS\n\nMoths is the collaboration between James Woods (BEASTWARS) and Gina Goad (The Polly Johnson Set), creating haunting soundscapes with vocal harmony and towering guitars, rich with feedback and quiet despair.\nVJ CUBEMAN - Visuals/Lighting\n\n",
+      "description": "Aotearoa sound explorers Hail, Meteor!, Rosy Parlane, Box of Hammers, La Gloria, and Moths come together to create an afternoon of dramatic music and mood - with bands performing both individually and together.\nVJ Cubeman will be weaving moody lighting with sublime visuals from designers, illustrators, animators, and more.\nweaves alternative rock and dream pop into powerful, bilingual songs that explore grief, belonging, and aroha\u2014delivering a nostalgic, yet fresh, sound that bridges generations and connects live audiences.\nThey have shared the stage with international acts Mogwai & Throwing Muses.\nJohn Kingston\u2019s love for the possibilities of guitar, effects and processes is celebrated in his solo project - Box of Hammers.",
+      "labels": []
+    },
+    {
+      "id": "Measure for Measure - GWSS-5581-Fringe",
+      "name": "Measure for Measure - GWSS",
+      "imageUrl": "https://nzf.assets.red61.com.au/nzf/13182ad2-ab0f-4bd1-b6a7-3518eb28ae0a.jpeg",
+      "venue": "5581",
+      "coordinates": {
+        "lat": -34.7597791,
+        "long": 137.8343616
+      },
+      "dates": [
+        "2027-02-15-17:45"
+      ],
+      "displayDate": "Mon 15 Feb",
+      "url": "https://tickets.fringe.co.nz/event/446:10645",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "Vienna University is a \u2018thriving\u2019 melting pot of students representing all walks of life- delinquents and all- to the disdain of peers and faculty alike. Head Prefect Vincentio decides to take a stand\u2026 By stepping aside. Collaboratively produced by Eli Hancock, Katy Comar, and Christian Heart, this production seeks to redefine the Wellington Summer Shakespeare tradition; Bound by no one venue or singular directorial vision, this is a story that relies on play in the telling. Bringing their fourth production to Wellington now, SNP\u2019s award-winning reputation continues to grow, with four sold-out seasons and a track record of bold, original interpretations of Shakespeare\u2019s works. Measure for Measure is no exception\u2014offering a fearless, urgent take on power, abuse, and morality. Their ensemble\u2014comprising a cast of eight actors between the ages of 18 and 30- tackles an interpretation that feels increasingly close to home: how do these questions of power and abuse play out when mapped onto the social hierarchy and structure of University institutions? Increasingly in today\u2019s media, we see the dangers of the mythos of the westernised university: an institution that, by its very name, holds an identity that defines it as above the rest. Reimagining the media we know and love from cultural phenomena like Grease, Footloose, and High School Musical, SNP brings a high-octane exploration of this highly manufactured society that balances the manic energy and comedy with the serious themes of this distinctly contemporary play. Measure for Measure is one of the most discussed plays of Shakespeare\u2019s infamous canon- a story driven by incredible dramatic energy, fuelled by an insight into life and leadership that had never been captured on the stage before, and often fails to be captured since. It is a tale that frightens us because it is achingly familiar and terrifyingly relevant\u2026\n",
+      "description": "Vienna University is a \u2018thriving\u2019 melting pot of students representing all walks of life- delinquents and all- to the disdain of peers and faculty alike.\nHead Prefect Vincentio decides to take a stand\u2026 By stepping aside.\nCollaboratively produced by Eli Hancock, Katy Comar, and Christian Heart, this production seeks to redefine the Wellington Summer Shakespeare tradition; Bound by no one venue or singular directorial vision, this is a story that relies on play in the telling.\nBringing their fourth production to Wellington now, SNP\u2019s award-winning reputation continues to grow, with four sold-out seasons and a track record of bold, original interpretations of Shakespeare\u2019s works.\nMeasure for Measure is no exception\u2014offering a fearless, urgent take on power, abuse, and morality.",
       "labels": []
     },
     {
@@ -659,26 +716,6 @@
       ],
       "displayDate": "Sat 27 Feb",
       "url": "https://tickets.fringe.co.nz/event/446:10642",
-      "source": "Fringe",
-      "eventType": "Arts & Theatre",
-      "long_description": "Vienna University is a \u2018thriving\u2019 melting pot of students representing all walks of life- delinquents and all- to the disdain of peers and faculty alike. Head Prefect Vincentio decides to take a stand\u2026 By stepping aside. Collaboratively produced by Eli Hancock, Katy Comar, and Christian Heart, this production seeks to redefine the Wellington Summer Shakespeare tradition; Bound by no one venue or singular directorial vision, this is a story that relies on play in the telling. Bringing their fourth production to Wellington now, SNP\u2019s award-winning reputation continues to grow, with four sold-out seasons and a track record of bold, original interpretations of Shakespeare\u2019s works. Measure for Measure is no exception\u2014offering a fearless, urgent take on power, abuse, and morality. Their ensemble\u2014comprising a cast of eight actors between the ages of 18 and 30- tackles an interpretation that feels increasingly close to home: how do these questions of power and abuse play out when mapped onto the social hierarchy and structure of University institutions? Increasingly in today\u2019s media, we see the dangers of the mythos of the westernised university: an institution that, by its very name, holds an identity that defines it as above the rest. Reimagining the media we know and love from cultural phenomena like Grease, Footloose, and High School Musical, SNP brings a high-octane exploration of this highly manufactured society that balances the manic energy and comedy with the serious themes of this distinctly contemporary play. Measure for Measure is one of the most discussed plays of Shakespeare\u2019s infamous canon- a story driven by incredible dramatic energy, fuelled by an insight into life and leadership that had never been captured on the stage before, and often fails to be captured since. It is a tale that frightens us because it is achingly familiar and terrifyingly relevant\u2026\n",
-      "description": "Vienna University is a \u2018thriving\u2019 melting pot of students representing all walks of life- delinquents and all- to the disdain of peers and faculty alike.\nHead Prefect Vincentio decides to take a stand\u2026 By stepping aside.\nCollaboratively produced by Eli Hancock, Katy Comar, and Christian Heart, this production seeks to redefine the Wellington Summer Shakespeare tradition; Bound by no one venue or singular directorial vision, this is a story that relies on play in the telling.\nBringing their fourth production to Wellington now, SNP\u2019s award-winning reputation continues to grow, with four sold-out seasons and a track record of bold, original interpretations of Shakespeare\u2019s works.\nMeasure for Measure is no exception\u2014offering a fearless, urgent take on power, abuse, and morality.",
-      "labels": []
-    },
-    {
-      "id": "Measure for Measure - GWSS-5581-Fringe",
-      "name": "Measure for Measure - GWSS",
-      "imageUrl": "https://nzf.assets.red61.com.au/nzf/13182ad2-ab0f-4bd1-b6a7-3518eb28ae0a.jpeg",
-      "venue": "5581",
-      "coordinates": {
-        "lat": -34.7597791,
-        "long": 137.8343616
-      },
-      "dates": [
-        "2027-02-15-17:45"
-      ],
-      "displayDate": "Mon 15 Feb",
-      "url": "https://tickets.fringe.co.nz/event/446:10645",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
       "long_description": "Vienna University is a \u2018thriving\u2019 melting pot of students representing all walks of life- delinquents and all- to the disdain of peers and faculty alike. Head Prefect Vincentio decides to take a stand\u2026 By stepping aside. Collaboratively produced by Eli Hancock, Katy Comar, and Christian Heart, this production seeks to redefine the Wellington Summer Shakespeare tradition; Bound by no one venue or singular directorial vision, this is a story that relies on play in the telling. Bringing their fourth production to Wellington now, SNP\u2019s award-winning reputation continues to grow, with four sold-out seasons and a track record of bold, original interpretations of Shakespeare\u2019s works. Measure for Measure is no exception\u2014offering a fearless, urgent take on power, abuse, and morality. Their ensemble\u2014comprising a cast of eight actors between the ages of 18 and 30- tackles an interpretation that feels increasingly close to home: how do these questions of power and abuse play out when mapped onto the social hierarchy and structure of University institutions? Increasingly in today\u2019s media, we see the dangers of the mythos of the westernised university: an institution that, by its very name, holds an identity that defines it as above the rest. Reimagining the media we know and love from cultural phenomena like Grease, Footloose, and High School Musical, SNP brings a high-octane exploration of this highly manufactured society that balances the manic energy and comedy with the serious themes of this distinctly contemporary play. Measure for Measure is one of the most discussed plays of Shakespeare\u2019s infamous canon- a story driven by incredible dramatic energy, fuelled by an insight into life and leadership that had never been captured on the stage before, and often fails to be captured since. It is a tale that frightens us because it is achingly familiar and terrifyingly relevant\u2026\n",
@@ -852,8 +889,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/54379b45-a23c-4246-809e-b8bc5bdb98bd-fringe-poster-photo-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-16-19:30"
@@ -932,8 +969,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/3af1a3fb-30fb-43c6-91d4-9de540f5489d-high-res-print-3184-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-24-21:00"
@@ -1054,8 +1091,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/2d0281f7-aa95-4517-8f1b-50de29ccac07-hero-image-1000x1000px-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-28-18:00"
@@ -1084,7 +1121,7 @@
       "url": "https://tickets.fringe.co.nz/event/446:10657",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
-      "long_description": "\u201cSounds totally mad, but it comes together in a brilliance that you don\u2019t find very often.\u201d \u2014 Sarah Ward, Jazz FM UK \u201cAt times they also make you think of some Africa lost in a dream and push you as if in a trance to stand up, turn to the speakers, hug them and say \u2018I love you\u2019.\u201d \u2014 Stefano I. Bianchi, Blowup Magazine Italy After ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time, joined by the acclaimed Aroha String Quartet for their premiere in the majestic Old St Paul\u2019s. Like an existential journey across planet Earth, Heyes\u2019 collection of genre-busting songs leads you from the steppes of Mongolia to the shores of Cuba, from Flamenco to Eastern Europe and everywhere in between. Poetic, transcendent, wild and ever reaching beyond for the Nectar of the Gods. In the Beehive Orchestra, Heyes is joined by acclaimed Czech double-bassist Petr Tich\u00fd, master percussionist Pavel Nowak, three-time Emmy-nominee Trevor Coleman, and an international cast of musicians. Together they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe, peaking at #5. Adding symphonic nectar to the soaring melodies and their own cross-pollinations, they are joined by the Aroha String Quartet, led by Haihong Liu (NZSO), one of New Zealand\u2019s finest chamber ensembles, known for its passionate musicality, impressive technique and multicultural innovation. \u201cAccomplished brilliance, soulfulness and sublime intensity in perfect balance and tonal unity.\u201d \u2014 The Dominion Post Expect your heart to beat as you cross the world in under 90 minutes.\n",
+      "long_description": "\n\u201cSounds totally mad, but it comes together in a brilliance that you don\u2019t find very often.\u201d\n\u2014 Sarah Ward, Jazz FM UK\n\u00a0\n\u201cAt times they also make you think of some Africa lost in a dream and push you as if in a trance to stand up, turn to the speakers, hug them and say \u2018I love you\u2019.\u201d\n\u2014 Stefano I. Bianchi, Blowup Magazine Italy\n\u00a0\nAfter ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time, joined by the acclaimed Aroha String Quartet for their premiere in the majestic Old St Paul\u2019s.\n\u00a0\nLike an existential journey across planet Earth, Heyes\u2019 collection of genre-busting songs leads you from the steppes of Mongolia to the shores of Cuba, from Flamenco to Eastern Europe and everywhere in between. Poetic, transcendent, wild and ever reaching beyond for the Nectar of the Gods.\n\u00a0\nIn the Beehive Orchestra, Heyes is joined by acclaimed Czech double-bassist Petr Tich\u00fd, master percussionist Pavel Nowak, three-time Emmy-nominee Trevor Coleman, and an international cast of musicians. Together they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe, peaking at #5.\n\u00a0\nAdding symphonic nectar to the soaring melodies and their own cross-pollinations, they are joined by the Aroha String Quartet, led by Haihong Liu (NZSO), one of New Zealand\u2019s finest chamber ensembles, known for its passionate musicality, impressive technique and multicultural innovation.\n\u00a0\n\u201cAccomplished brilliance, soulfulness and sublime intensity in perfect balance and tonal unity.\u201d\n\u2014 The Dominion Post\n\u00a0\nExpect your heart to beat as you cross the world in under 90 minutes.\n\n",
       "description": "\u201cSounds totally mad, but it comes together in a brilliance that you don\u2019t find very often.\u201d \u2014 Sarah Ward, Jazz FM UK \u201cAt times they also make you think of some Africa lost in a dream and push you as if in a trance to stand up, turn to the speakers, hug them and say \u2018I love you\u2019.\u201d \u2014 Stefano I. Bianchi, Blowup Magazine Italy After ten years living in Czech Bohemia, Jono Heyes and his Beehive Orchestra return to Aotearoa for the first time, joined by the acclaimed Aroha String Quartet for their premiere in the majestic Old St Paul\u2019s.\nLike an existential journey across planet Earth, Heyes\u2019 collection of genre-busting songs leads you from the steppes of Mongolia to the shores of Cuba, from Flamenco to Eastern Europe and everywhere in between.\nPoetic, transcendent, wild and ever reaching beyond for the Nectar of the Gods.\nIn the Beehive Orchestra, Heyes is joined by acclaimed Czech double-bassist Petr Tich\u00fd, master percussionist Pavel Nowak, three-time Emmy-nominee Trevor Coleman, and an international cast of musicians.\nTogether they made Beehive the first New Zealand-led project to reach the Top 10 of the prestigious World Music Charts Europe, peaking at #5.",
       "labels": []
     },
@@ -1106,6 +1143,26 @@
       "eventType": "Arts & Theatre",
       "long_description": "Where on earth did Scotland come from?\nScottish comedian, and online creator Bruce Fummey steps out of his weekly informative YouTube videos to add more jokes, laughs and a bit of smut to create the most engaging history lesson you\u2019re ever likely to see.\nWho forged Scotland\u2026 or should I say battered it into existence?\nViking invasion, dysfunctional regicidal royal families, the mysteriously disappearing Picts and the building of a nation: how did it all become Scotland?\nExpect invasion, murder, marriage, religion, political skulduggery, remarkably bad decisions and a surprising amount of comedy.\nCome for the jokes. Leave knowing how Scotland actually became Scotland.\nScottish history has sometimes been this bloody... but never this funny.\n",
       "description": "Where on earth did Scotland come from?\nScottish comedian, and online creator Bruce Fummey steps out of his weekly informative YouTube videos to add more jokes, laughs and a bit of smut to create the most engaging history lesson you\u2019re ever likely to see.\nWho forged Scotland\u2026 or should I say battered it into existence?\nViking invasion, dysfunctional regicidal royal families, the mysteriously disappearing Picts and the building of a nation: how did it all become Scotland?\nExpect invasion, murder, marriage, religion, political skulduggery, remarkably bad decisions and a surprising amount of comedy.",
+      "labels": []
+    },
+    {
+      "id": "The Finntet: Music From Under the Earth-6011-Fringe",
+      "name": "The Finntet: Music From Under the Earth",
+      "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/b9dfc82a-c2f5-42b2-9679-2af3c9741e0e-1000051105-cropped.png",
+      "venue": "6011",
+      "coordinates": {
+        "lat": 42.4298469,
+        "long": 25.6849227
+      },
+      "dates": [
+        "2027-03-06-19:30"
+      ],
+      "displayDate": "Sat 06 Mar",
+      "url": "https://tickets.fringe.co.nz/event/446:10665",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "The Finntet is an ensemble from Wellington that focuses on the intersection between visual art, jazz improvisation, performance art and cinema. It will feature Finn Grieve, Tai Van Der Bar, Sylvester Green, Jacob Meikle in a performance directed by Jess Roulston. The Finntet seeks to push the boundaries of storytelling and music, featuring fully improvised sets curated by Finn Grieve. In our performances we provide a reprieve from the familiar conventions of improvised music with fluid staging, new and exciting sounds and an unexpected visual element. In this performance the interaction between the players will take on a more narrative role and the audience will be able to discover a story underneath the music.\n",
+      "description": "The Finntet is an ensemble from Wellington that focuses on the intersection between visual art, jazz improvisation, performance art and cinema.\nIt will feature Finn Grieve, Tai Van Der Bar, Sylvester Green, Jacob Meikle in a performance directed by Jess Roulston.\nThe Finntet seeks to push the boundaries of storytelling and music, featuring fully improvised sets curated by Finn Grieve.\nIn our performances we provide a reprieve from the familiar conventions of improvised music with fluid staging, new and exciting sounds and an unexpected visual element.\nIn this performance the interaction between the players will take on a more narrative role and the audience will be able to discover a story underneath the music.",
       "labels": []
     },
     {
@@ -1174,8 +1231,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/4958853c-c92c-4ae6-be80-4f242143f883-grunge-pic-02-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.7156751,
-        "long": -73.9920515
+        "lat": 40.714913,
+        "long": -73.9927453
       },
       "dates": [
         "2027-02-25-19:30"
