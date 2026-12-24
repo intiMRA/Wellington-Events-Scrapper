@@ -7,9 +7,9 @@
       "venue": "Location to be revealed",
       "coordinates": null,
       "dates": [
-        "2026-12-21-01:01"
+        "2026-12-24-01:01"
       ],
-      "displayDate": "Mon 21 Dec",
+      "displayDate": "Thu 24 Dec",
       "url": "https://tickets.fringe.co.nz/event/446:8409",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
@@ -118,6 +118,26 @@
       "labels": []
     },
     {
+      "id": "Bitter Twisted & On Tap-The Fringe Bar, 26-32 Allen Street-Fringe",
+      "name": "Bitter Twisted & On Tap",
+      "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/9089313c-28b1-4950-9b30-657b6e32da3d-received_1102291752383714_edit_32007614128969-cropped.jpg",
+      "venue": "The Fringe Bar, 26-32 Allen Street",
+      "coordinates": {
+        "lat": 35.1345416,
+        "long": -90.0529407
+      },
+      "dates": [
+        "2027-02-23-19:30"
+      ],
+      "displayDate": "Tue 23 Feb",
+      "url": "https://tickets.fringe.co.nz/event/446:10420",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "Relatable comedy from real people with real world perspective. Politically Incorrect - definitely. Mildly offensive - potentially. Hilarious - definitely.\n",
+      "description": "Relatable comedy from real people with real world perspective.\nPolitically Incorrect - definitely.\nMildly offensive - potentially.\nHilarious - definitely.",
+      "labels": []
+    },
+    {
       "id": "Blip Beat Poetry: Open Mic Rave-6011-Fringe",
       "name": "Blip Beat Poetry: Open Mic Rave",
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/aaa85877-56d1-4e09-b8f6-0f37422ee071-squarebige-cropped.png",
@@ -183,8 +203,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/49b6a529-8a63-4790-8002-0f6f2c3665e6-1080x1080_caffeine_03-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-13-15:00"
@@ -223,8 +243,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/09/a69731d8-a94d-4abe-9bb6-f779f0eba4ec-fringe-nz-image-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-13-21:00"
@@ -243,8 +263,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/7ec9ce41-6d92-4ef4-96e6-bec9530645ea-creative-taro-friends-hero-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-03-03-21:00"
@@ -263,8 +283,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/602059e8-b55f-428e-9eb4-d29c4cdddaf0-img_0212-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-19-21:00"
@@ -419,8 +439,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/4a4c439e-30e9-4036-ab27-c4ec53ac5609-24-june-2026-5-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-17-01:01",
@@ -504,9 +524,9 @@
         "long": 174.7772114
       },
       "dates": [
-        "2026-12-21-01:01"
+        "2026-12-24-01:01"
       ],
-      "displayDate": "Mon 21 Dec",
+      "displayDate": "Thu 24 Dec",
       "url": "https://tickets.fringe.co.nz/event/446:10626",
       "source": "Fringe",
       "eventType": "Arts & Theatre",
@@ -520,8 +540,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/6322c1e2-1fd1-4044-82d0-be921dcfa450-hans-weston3434-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-20-21:00"
@@ -560,8 +580,8 @@
       "imageUrl": "https://nzf.assets.red61.com.au/nzf/b3207a12-542a-4697-8bec-9a3f85e62f2f.jpeg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-03-02-19:30"
@@ -864,6 +884,26 @@
       "labels": []
     },
     {
+      "id": "SAFA-two/fifty-seven, 2/57 Willis Street\n\n6011-Fringe",
+      "name": "SAFA",
+      "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/584db514-3fa0-43de-9e4f-51dddb74d92a-screenshot-2026-10-03-at-06-37-50-cropped.png",
+      "venue": "two/fifty-seven, 2/57 Willis Street\n\n6011",
+      "coordinates": {
+        "lat": -41.2886969,
+        "long": 174.7749956
+      },
+      "dates": [
+        "2027-03-06-11:00"
+      ],
+      "displayDate": "Sat 06 Mar",
+      "url": "https://tickets.fringe.co.nz/event/446:10667",
+      "source": "Fringe",
+      "eventType": "Arts & Theatre",
+      "long_description": "SAFA is a global musical storyteller whose multilingual music draws on her Moroccan roots. Each song is built live, one layer at a time, on traditional Moroccan instruments and a looper pedal. Guembri, thamja and layer upon layer of voice come together until one performer sounds like a whole ensemble. You watch every song being made from scratch, so no two shows are the same. She sings in Tarifith, French, Spanish and English, but the music speaks across cultures. It's warm, rhythmic and chant-like, the kind of music that invites you to sway, clap or sing along. A show for all ages, and for anyone curious about where music comes from and how far it travels.\n",
+      "description": "Each song is built live, one layer at a time, on traditional Moroccan instruments and a looper pedal.\nYou watch every song being made from scratch, so no two shows are the same.\nShe sings in Tarifith, French, Spanish and English, but the music speaks across cultures.\nIt's warm, rhythmic and chant-like, the kind of music that invites you to sway, clap or sing along.\nA show for all ages, and for anyone curious about where music comes from and how far it travels.",
+      "labels": []
+    },
+    {
       "id": "Second Per Second Per Second--Fringe",
       "name": "Second Per Second Per Second",
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/a2eb0f6d-aedf-4c64-906d-f7f849158f90-second-per-second-per-second-second-per-second-per-second-second-per-second-per-second-second-per-se.png",
@@ -889,8 +929,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/54379b45-a23c-4246-809e-b8bc5bdb98bd-fringe-poster-photo-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-16-19:30"
@@ -969,8 +1009,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/3af1a3fb-30fb-43c6-91d4-9de540f5489d-high-res-print-3184-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-24-21:00"
@@ -1091,8 +1131,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/2d0281f7-aa95-4517-8f1b-50de29ccac07-hero-image-1000x1000px-cropped.jpg",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-28-18:00"
@@ -1231,8 +1271,8 @@
       "imageUrl": "https://eventotron-media.s3.eu-west-1.amazonaws.com/uploads/dbf90fb4-90ff-41cc-8cdf-1416440aa711/2026/10/4958853c-c92c-4ae6-be80-4f242143f883-grunge-pic-02-cropped.png",
       "venue": "The Fringe Bar, 26-32 Allen Street",
       "coordinates": {
-        "lat": 40.714913,
-        "long": -73.9927453
+        "lat": 35.1345416,
+        "long": -90.0529407
       },
       "dates": [
         "2027-02-25-19:30"
