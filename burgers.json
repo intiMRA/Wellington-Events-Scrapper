@@ -3,7 +3,7 @@
   "filters": {
     "dietaryRequirements": [],
     "priceRange": {
-      "min": Infinity,
+      "min": 0,
       "max": 0
     },
     "beerMatch": [],

@@ -1,4 +1,3 @@
-import math
 import random
 from typing import Optional, Set, List, Any, Dict, Tuple
 
@@ -290,7 +289,6 @@ class WoapScrapper:
         dietary_requirements_filters = set()
         beer_match = set()
         proteins = set()
-        price_range = {"min": math.inf, "max": 0}
         burger_dicts = []
         burgers = sorted(burgers, key=lambda b: b.name)
         for burger in burgers:
@@ -298,11 +296,12 @@ class WoapScrapper:
                 dietary_requirements_filters.add(requirement)
             if burger.beer_match:
                 beer_match.add(burger.beer_match)
-            price_range["min"] = min(price_range["min"], burger.price)
-            price_range["max"] = max(price_range["max"], burger.price)
             for protein in burger.main_protein.split(","):
                 proteins.add(protein.strip())
             burger_dicts.append(burger.to_dict())
+        # With no burgers there is no price; 0 keeps priceRange a finite number the clients can decode.
+        prices = [burger.price for burger in burgers]
+        price_range = {"min": min(prices, default=0), "max": max(prices, default=0)}
         sleep(random.uniform(1, 3))
         burgers_json = {
             "burgers": burger_dicts,
@@ -324,8 +323,10 @@ class WoapScrapper:
             with open(FileNames.BURGERS, mode="r") as f:
                 cpy.write(f.read())
 
+        # Serialised before the file is opened, so a value JSON can't hold fails without truncating the feed.
+        payload = json.dumps(burgers_json, indent=2, allow_nan=False)
         with open(FileNames.BURGERS, mode="w") as f:
-            json.dump(burgers_json, f, indent=2)
+            f.write(payload)
 
     @staticmethod
     def fetch_events(previous_urls: Set[str], previous_titles: Optional[Set[str]]) -> List[EventInfo]:
