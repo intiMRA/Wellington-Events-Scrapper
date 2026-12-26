@@ -40,6 +40,26 @@
   "labels": []
 },
 {
+  "id": "ALOK: Eat Pray Leave Tour-The Opera House, Wellington, New Zealand-Wellington NZ",
+  "name": "ALOK: Eat Pray Leave Tour",
+  "imageUrl": "https://wellingtonnz.bynder.com/transform/32a5babf-ffc7-4d24-a209-d1b00046f2f1/ALOK-3?quality=80&io=transform:fill,width:576,height:450",
+  "venue": "The Opera House, Wellington, New Zealand",
+  "coordinates": {
+    "lat": -41.2913572,
+    "long": 174.7779946
+  },
+  "dates": [
+    "2027-02-27-01:01"
+  ],
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.wellingtonnz.com/visit/events/alok-eat-pray-leave-tour",
+  "source": "Wellington NZ",
+  "eventType": "Arts & Theatre",
+  "long_description": "American comedian, writer, performance artist, and media personality Alok Vaid-Menon is bringing a new show to Wellington. The Eat Pray Leave Tour is described as their most intimate yet. The stand-up hour will cover love, heartbreak, desire, denial, and the stories people tell themselves to keep going.\n\nAlok, who writes about gender, identity, and self-expression, is gender non-conforming and transfeminine. Their work addresses violence against gender non-conforming people and they advocate for body diversity and gender neutrality.\n\nThis is Alok\u2019s third global tour. Previous tours have taken them to all 50 states in America and more than 50 countries. They have played sold-out shows at the Edinburgh Fringe, appeared on television, film, and written several books including two poetry collections.",
+  "description": "American comedian, writer, performance artist, and media personality Alok Vaid-Menon is bringing a new show to Wellington.\nThe Eat Pray Leave Tour is described as their most intimate yet.\nThe stand-up hour will cover love, heartbreak, desire, denial, and the stories people tell themselves to keep going.\nAlok, who writes about gender, identity, and self-expression, is gender non-conforming and transfeminine.\nTheir work addresses violence against gender non-conforming people and they advocate for body diversity and gender neutrality.",
+  "labels": []
+},
+{
   "id": "ENZSO-Te Whare Whakarauika Wellington Town Hall-Wellington NZ",
   "name": "ENZSO",
   "imageUrl": "https://wellingtonnz.bynder.com/transform/1700cdb2-d89f-4770-b6c8-b64fa7e24f2d/ENZSO?quality=80&io=transform:fill,width:576,height:450",
@@ -77,23 +97,23 @@
   "labels": []
 },
 {
-  "id": "Eireborne \u2014 The Irish Dance and Rock Spectacular-The Opera House, Wellington, New Zealand-Wellington NZ",
-  "name": "Eireborne \u2014 The Irish Dance and Rock Spectacular",
-  "imageUrl": "https://wellingtonnz.bynder.com/transform/c4d2af8f-3cf1-4ac2-8839-2d30e0656091/Eireborne-2027?quality=80&io=transform:fill,width:576,height:450",
-  "venue": "The Opera House, Wellington, New Zealand",
+  "id": "Fee Fi Fo Fum-Shed 6, Wellington, New Zealand-Wellington NZ",
+  "name": "Fee Fi Fo Fum",
+  "imageUrl": "https://wellingtonnz.bynder.com/transform/fd007de5-ec34-429f-9deb-75bfb66046d2/NZ-Opera-Fee-Fi-Fo-Fum?quality=80&io=transform:fill,width:576,height:450",
+  "venue": "Shed 6, Wellington, New Zealand",
   "coordinates": {
-    "lat": -41.2913572,
-    "long": 174.7779946
+    "lat": -41.2855945,
+    "long": 174.7792957
   },
   "dates": [
-    "2027-05-27-01:01"
+    "2027-03-21-01:01"
   ],
-  "displayDate": "Thu 27 May",
-  "url": "https://www.wellingtonnz.com/visit/events/eireborne-the-irish-dance-and-rock-spectacular",
+  "displayDate": "Sun 21 Mar",
+  "url": "https://www.wellingtonnz.com/visit/events/fee-fi-fo-fum",
   "source": "Wellington NZ",
   "eventType": "Music & Concerts",
-  "long_description": "Some shows you simply watch. Get ready for one you feel in your chest. After triumphant seasons across Europe, the international smash dance hit Eireborne comes to Wellington.\n\nWith breathtaking choreography, incredible live vocals, and electrifying staging, Eireborne drags Irish dance kicking and roaring into a bold new era. What makes this show so unique is it\u2019s amalgamation of Irish dance with the raw power of live rock music. Expect to hear huge hits from some of Ireland\u2019s biggest artists, including U2, The Cranberries, Hozier, Snow Patrol, Van Morrison, and more.\n\nForget everything you think you know about Irish dance. This isn\u2019t a traditional show with a band in the corner. It\u2019s a full-throttle theatrical experience packed with explosive energy and unforgettable music from 16 world-class performers. Prepare for the rebirth of Irish dance.\u00a0",
-  "description": "Some shows you simply watch.\nAfter triumphant seasons across Europe, the international smash dance hit Eireborne comes to Wellington.\nWith breathtaking choreography, incredible live vocals, and electrifying staging, Eireborne drags Irish dance kicking and roaring into a bold new era.\nWhat makes this show so unique is it\u2019s amalgamation of Irish dance with the raw power of live rock music.\nPrepare for the rebirth of Irish dance.",
+  "long_description": "Where else are you going to find a giant, towering r\u0101t\u0101 vine, and a singing cow? New Zealand Opera\u2019s celebrated Opera in Schools programme comes to Shed 6 with Fee Fi Fo Fum. Inspired by the much-loved tale of Jack and the Beanstalk, New Zealand composer Lucy Mulgan has created a short opera with a distinctly Aotearoa flavour.\n\nFee Fi Fo Fum is aimed at amusing families with children aged between five and ten. It combines memorable melodies, larger-than-life characters, storytelling and audience participation. Proudly commissioned and developed by New Zealand Opera this enchanting new production offers a joyful first encounter for young people with the operatic art form.\n\nJoin Jac the Cow, and the Giant on a lively theatrical experience full of magic, beautiful singing, humour, and imagination.",
+  "description": "Where else are you going to find a giant, towering r\u0101t\u0101 vine, and a singing cow?\nNew Zealand Opera\u2019s celebrated Opera in Schools programme comes to Shed 6 with Fee Fi Fo Fum.\nInspired by the much-loved tale of Jack and the Beanstalk, New Zealand composer Lucy Mulgan has created a short opera with a distinctly Aotearoa flavour.\nFee Fi Fo Fum is aimed at amusing families with children aged between five and ten.\nIt combines memorable melodies, larger-than-life characters, storytelling and audience participation.",
   "labels": []
 },
 {
@@ -114,43 +134,23 @@
   "labels": []
 },
 {
-  "id": "ALOK: Eat Pray Leave Tour-The Opera House, Wellington, New Zealand-Wellington NZ",
-  "name": "ALOK: Eat Pray Leave Tour",
-  "imageUrl": "https://wellingtonnz.bynder.com/transform/32a5babf-ffc7-4d24-a209-d1b00046f2f1/ALOK-3?quality=80&io=transform:fill,width:576,height:450",
+  "id": "Eireborne \u2014 The Irish Dance and Rock Spectacular-The Opera House, Wellington, New Zealand-Wellington NZ",
+  "name": "Eireborne \u2014 The Irish Dance and Rock Spectacular",
+  "imageUrl": "https://wellingtonnz.bynder.com/transform/c4d2af8f-3cf1-4ac2-8839-2d30e0656091/Eireborne-2027?quality=80&io=transform:fill,width:576,height:450",
   "venue": "The Opera House, Wellington, New Zealand",
   "coordinates": {
     "lat": -41.2913572,
     "long": 174.7779946
   },
   "dates": [
-    "2027-02-27-01:01"
+    "2027-05-27-01:01"
   ],
-  "displayDate": "Sat 27 Feb",
-  "url": "https://www.wellingtonnz.com/visit/events/alok-eat-pray-leave-tour",
-  "source": "Wellington NZ",
-  "eventType": "Arts & Theatre",
-  "long_description": "American comedian, writer, performance artist, and media personality Alok Vaid-Menon is bringing a new show to Wellington. The Eat Pray Leave Tour is described as their most intimate yet. The stand-up hour will cover love, heartbreak, desire, denial, and the stories people tell themselves to keep going.\n\nAlok, who writes about gender, identity, and self-expression, is gender non-conforming and transfeminine. Their work addresses violence against gender non-conforming people and they advocate for body diversity and gender neutrality.\n\nThis is Alok\u2019s third global tour. Previous tours have taken them to all 50 states in America and more than 50 countries. They have played sold-out shows at the Edinburgh Fringe, appeared on television, film, and written several books including two poetry collections.",
-  "description": "American comedian, writer, performance artist, and media personality Alok Vaid-Menon is bringing a new show to Wellington.\nThe Eat Pray Leave Tour is described as their most intimate yet.\nThe stand-up hour will cover love, heartbreak, desire, denial, and the stories people tell themselves to keep going.\nAlok, who writes about gender, identity, and self-expression, is gender non-conforming and transfeminine.\nTheir work addresses violence against gender non-conforming people and they advocate for body diversity and gender neutrality.",
-  "labels": []
-},
-{
-  "id": "Fee Fi Fo Fum-Shed 6, Wellington, New Zealand-Wellington NZ",
-  "name": "Fee Fi Fo Fum",
-  "imageUrl": "https://wellingtonnz.bynder.com/transform/fd007de5-ec34-429f-9deb-75bfb66046d2/NZ-Opera-Fee-Fi-Fo-Fum?quality=80&io=transform:fill,width:576,height:450",
-  "venue": "Shed 6, Wellington, New Zealand",
-  "coordinates": {
-    "lat": -41.2855945,
-    "long": 174.7792957
-  },
-  "dates": [
-    "2027-03-21-01:01"
-  ],
-  "displayDate": "Sun 21 Mar",
-  "url": "https://www.wellingtonnz.com/visit/events/fee-fi-fo-fum",
+  "displayDate": "Thu 27 May",
+  "url": "https://www.wellingtonnz.com/visit/events/eireborne-the-irish-dance-and-rock-spectacular",
   "source": "Wellington NZ",
   "eventType": "Music & Concerts",
-  "long_description": "Where else are you going to find a giant, towering r\u0101t\u0101 vine, and a singing cow? New Zealand Opera\u2019s celebrated Opera in Schools programme comes to Shed 6 with Fee Fi Fo Fum. Inspired by the much-loved tale of Jack and the Beanstalk, New Zealand composer Lucy Mulgan has created a short opera with a distinctly Aotearoa flavour.\n\nFee Fi Fo Fum is aimed at amusing families with children aged between five and ten. It combines memorable melodies, larger-than-life characters, storytelling and audience participation. Proudly commissioned and developed by New Zealand Opera this enchanting new production offers a joyful first encounter for young people with the operatic art form.\n\nJoin Jac the Cow, and the Giant on a lively theatrical experience full of magic, beautiful singing, humour, and imagination.",
-  "description": "Where else are you going to find a giant, towering r\u0101t\u0101 vine, and a singing cow?\nNew Zealand Opera\u2019s celebrated Opera in Schools programme comes to Shed 6 with Fee Fi Fo Fum.\nInspired by the much-loved tale of Jack and the Beanstalk, New Zealand composer Lucy Mulgan has created a short opera with a distinctly Aotearoa flavour.\nFee Fi Fo Fum is aimed at amusing families with children aged between five and ten.\nIt combines memorable melodies, larger-than-life characters, storytelling and audience participation.",
+  "long_description": "Some shows you simply watch. Get ready for one you feel in your chest. After triumphant seasons across Europe, the international smash dance hit Eireborne comes to Wellington.\n\nWith breathtaking choreography, incredible live vocals, and electrifying staging, Eireborne drags Irish dance kicking and roaring into a bold new era. What makes this show so unique is it\u2019s amalgamation of Irish dance with the raw power of live rock music. Expect to hear huge hits from some of Ireland\u2019s biggest artists, including U2, The Cranberries, Hozier, Snow Patrol, Van Morrison, and more.\n\nForget everything you think you know about Irish dance. This isn\u2019t a traditional show with a band in the corner. It\u2019s a full-throttle theatrical experience packed with explosive energy and unforgettable music from 16 world-class performers. Prepare for the rebirth of Irish dance.\u00a0",
+  "description": "Some shows you simply watch.\nAfter triumphant seasons across Europe, the international smash dance hit Eireborne comes to Wellington.\nWith breathtaking choreography, incredible live vocals, and electrifying staging, Eireborne drags Irish dance kicking and roaring into a bold new era.\nWhat makes this show so unique is it\u2019s amalgamation of Irish dance with the raw power of live rock music.\nPrepare for the rebirth of Irish dance.",
   "labels": []
 },
 ]
