@@ -1,199 +1,44 @@
 [
 {
-  "id": "Ng\u0101 Mokopuna Tour-Te Herenga Waka Marae, 46 Kelburn Parade, Wellington-Event Finder",
-  "name": "Ng\u0101 Mokopuna Tour",
+  "id": "Diva Fever!-Wairarapa Events Centre - Te Huinga T\u0101ngata, 50 Holloway St, Carterton-Event Finder",
+  "name": "Diva Fever!",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2224621-948783-35.jpg?v=2",
+  "venue": "Wairarapa Events Centre - Te Huinga T\u0101ngata, 50 Holloway St, Carterton",
+  "coordinates": {
+    "lat": -41.025776,
+    "long": 175.5285261
+  },
+  "dates": [
+    "2027-02-26-11:00"
+  ],
+  "displayDate": "Fri 26 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/diva-fever/carterton",
+  "source": "Event Finder",
+  "eventType": "Arts & Theatre",
+  "long_description": "Prepare to be swept away by the glamour, passion and extraordinary voices as we pay tribute to some of the world\u2019s greatest divas. Diva Fever is a dazzling celebration of iconic women who have given us unforgettable songs and musical moments that have stood the test of time.\n\nFeaturing music associated with legendary artists including Barbra Streisand, Ella Fitzgerald, Whitney Houston and more, our sensational female trio bring their personality, artistry and vocal fireworks to songs such as People, Summertime, One Moment in Time and the unforgettable I Will Always Love You.\n\nThis show is not just about these iconic women as the show will be hosted by our award-winning Karl Perigo, ably assisted by Ravil Atlas as well as our sensational live band. Expect sophisticated classics, gorgeous ballads (and frocks) and powerhouse performances, with plenty of glamour and musical drama along the way.\n\nSo sit back, enjoy the sparkle, great costumes, and incredible vocals as we prepare a concert of fabulous singers, a sensational band and songs that have become legendary. It\u2019s time for a little Diva Fever!",
+  "description": "Prepare to be swept away by the glamour, passion and extraordinary voices as we pay tribute to some of the world\u2019s greatest divas.\nDiva Fever is a dazzling celebration of iconic women who have given us unforgettable songs and musical moments that have stood the test of time.\nFeaturing music associated with legendary artists including Barbra Streisand, Ella Fitzgerald, Whitney Houston and more, our sensational female trio bring their personality, artistry and vocal fireworks to songs such as People, Summertime, One Moment in Time and the unforgettable I Will Always Love You.\nThis show is not just about these iconic women as the show will be hosted by our award-winning Karl Perigo, ably assisted by Ravil Atlas as well as our sensational live band.\nExpect sophisticated classics, gorgeous ballads (and frocks) and powerhouse performances, with plenty of glamour and musical drama along the way.",
+  "labels": []
+},
+{
+  "id": "Roach and Corey Kill a Guy-Toi Aro Arts Centre, 3-6 Market Lane, Wellington-Event Finder",
+  "name": "Roach and Corey Kill a Guy",
   "imageUrl": "",
-  "venue": "Te Herenga Waka Marae, 46 Kelburn Parade, Wellington",
+  "venue": "Toi Aro Arts Centre, 3-6 Market Lane, Wellington",
   "coordinates": {
-    "lat": -41.2888436,
-    "long": 174.7676155
+    "lat": -41.2905733,
+    "long": 174.779325
   },
   "dates": [
-    "2027-01-19-11:00",
-    "2027-01-26-11:00",
-    "2027-02-02-11:00",
-    "2027-02-09-11:00",
-    "2027-02-16-11:00"
+    "2027-02-25-19:15",
+    "2027-02-26-19:15",
+    "2027-02-27-19:15"
   ],
-  "displayDate": "Tue 19 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/nga-mokopuna-tour2/wellington",
-  "source": "Event Finder",
-  "eventType": "Classes & Workshops",
-  "long_description": "Ng\u0101 Mokopuna: A Living Building Story Tour\n\nJoin us for an introductory guided tour of Ng\u0101 Mokopuna, Te Herenga Waka Victoria University of Wellington's pioneering regenerative building project.\n\nThis experience explores the vision, values, and aspirations behind a building designed to tread lightly on the environment while creating lasting benefits for people and place. Grounded in principles of kaitiakitanga and inspired by m\u0101tauranga M\u0101ori, Ng\u0101 Mokopuna reflects a commitment to caring for our natural world and future generations.\n\nDuring the tour, you'll learn about the Living Building Challenge, one of the world's most ambitious sustainability frameworks, and discover how Ng\u0101 Mokopuna has been designed to meet its rigorous standards. The project represents a significant step towards becoming one of Aotearoa New Zealand's next recognised Living Buildings.\n\nFrom outside the building and surrounding precinct, you'll hear the stories behind its design, sustainability features, and cultural foundations. You'll also meet staff and student ambassadors who work and study within Ng\u0101 Mokopuna and learn firsthand how the building supports teaching, learning, wellbeing, and community.\n\nThe tour also provides an opportunity to view Te Tumu Herenga Waka Marae and hear how the marae and Ng\u0101 Mokopuna together express values of sustainability, kaitiakitanga, belonging, and connection.\n\nWhether you're interested in sustainable design, M\u0101ori worldviews, education, architecture, or the future of the built environment, this tour offers a unique insight into a project that seeks to demonstrate what regenerative design can achieve.\n\nCome and discover how sustainability and kaitiakitanga are being brought to life at Ng\u0101 Mokopuna.",
-  "description": "Ng\u0101 Mokopuna: A Living Building Story Tour Join us for an introductory guided tour of Ng\u0101 Mokopuna, Te Herenga Waka Victoria University of Wellington's pioneering regenerative building project.\nThis experience explores the vision, values, and aspirations behind a building designed to tread lightly on the environment while creating lasting benefits for people and place.\nGrounded in principles of kaitiakitanga and inspired by m\u0101tauranga M\u0101ori, Ng\u0101 Mokopuna reflects a commitment to caring for our natural world and future generations.\nDuring the tour, you'll learn about the Living Building Challenge, one of the world's most ambitious sustainability frameworks, and discover how Ng\u0101 Mokopuna has been designed to meet its rigorous standards.\nThe project represents a significant step towards becoming one of Aotearoa New Zealand's next recognised Living Buildings.",
-  "labels": []
-},
-{
-  "id": "Mark Lockett Trio at the Cable Top-Cable Top Eatery, 1 Upland Road, Wellington-Event Finder",
-  "name": "Mark Lockett Trio at the Cable Top",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256957-962806-34.jpg",
-  "venue": "Cable Top Eatery, 1 Upland Road, Wellington",
-  "coordinates": {
-    "lat": -41.2856313,
-    "long": 174.767663
-  },
-  "dates": [
-    "2027-01-13-17:30"
-  ],
-  "displayDate": "Wed 13 Jan",
-  "url": "https://www.eventfinda.co.nz/2027/mark-lockett-trio-at-the-cable-top/wellington",
-  "source": "Event Finder",
-  "eventType": "Music & Concerts",
-  "long_description": "Mark Lockett is an experienced performer, composer and educator who has played with some of the finest jazz musicians on the jazz scene today. He has performed, recorded and toured internationally with his own ensembles, The Mark Lockett Trio, Mark Lockett Quartet, Mark Lockett Quintet and Mark Lockett and Friends.\n\nMark started playing drums at the age of 10 and by the age of 17 was playing the drums professionally. He graduated from Massey University in 2001 with a Bachelor degree in Jazz performance and has studied with world-renowned drummers such as Joe Morello, Ari Hoenig, John Riley, Henry Cole, Jim Black, Graham Morgan, Andrew Gander, Felix Bloxsom, Ben Vanderwal and Roger Sellers. Mark is also the author of the \u201cDrum Recipe\u201d.\n\nOrginally from New Zealand, Mark moved to Melbourne in 2002, regular members of his band included Julien Wilson, Dave Rex, Paul Van Ross, Mark Fitzgibbon, Philip Rex, Alex Boneham, Mark Elton, and Tom Lee. Special guest artists have included Michelle Nicole (Australian Jazz Vocalist of the Year 2001, 2003 and 2004), Alison Wedding, Tim Hopkins (winner of Australian Jazz Award 1993), Roger Manins (Australian Jazz award winner 2002), Joe Chindamo and Jamie Oehlers (winner of the 2003 Montreux Jazz festival saxophone competition).\n\nSince 2001 he has been visiting New York for inspiration and in 2004 Mark released his debut CD \u201cAbout Time\u201d on Move Records. This CD features special arrangements by Jordan Murray and Eugene Ball. Musicians include Jamie Oehlers (Tenor Saxophone), Jordan Murray (Trombone), Paul Van Ross (Soprano and Tenor Saxophone), Mark Fitzgibbon (Piano), Nick Haywood (Bass), Mark Lockett (Drums) and special guest Alison Wedding (Vocals, NY).\n\nEarly 2005 Mark released a joint project with saxophonist and long-term musical collaborator Paul Van Ross. Released under the New Market label the CD \u201cMark Lockett, Paul Van Ross live at Spleen\u201d included highlights from a series of regular gigs from their five year residency at Spleen Bar in Melbourne. The album featured guest performances from Luke Howard (Piano) and Daniel Gassin (Fender Rhodes).\n\n\u2018Now and Then\u2019 was released on Move Records in 2009 with musicians Paul Van Ross (Saxophone), Mark Fitzgibbon (Piano), Shannon Barnett (Trombone), Desmond White (Bass), and Mark Lockett (Drums). The CD included special arrangements of tunes by Ornette Coleman and Thelonious Monk and two original tunes by Mark.\n\n\u2018Sneaking Out After Midnight\u2019 was released on Rattle Records in 2012. The CD includes original compositions by Mark and features NY heavy weights Joel Frahm (Saxophone) and Orlando Le Fleming (Bass). The CD was recorded at Acoustic Recording which, is known for recording famous jazz artist such as Dave Holland, Kenny Werner, Ron Carter, Paul Motion, Jack De Johnette, Sam Yahel and Uri Caine to name a few.\n\nIn 2015 Mark released the album \u2018Redaction\u2019 on Rattle Records which is a collaboration with photographic artist Veronica Hodgkinson, taonga puoro expert Dr. Richard Nunns and free music improviser Jeff Henderson.\n\n2018 saw the release of \u2018Any Last Requests\u2019 recorded in New York with Joey Johnson (saxophone), Jakob Dreyer (double bass), Mark Lockett (drums). This album features a selection of jazz standards often requested at the trio\u2019s long standing residency in Central Park NYC at the caf\u00e9 Knish Nosh.\n\nIn November 2016 Mark moved back to his home town Wellington in NZ where Veronica Hodgkinson and him established The Wellington Jazz Co-operative (WJC) which is a not for profit initiative which presents fortnightly concerts of mostly new original new music performed outstanding trio\u2019s, quartets and quintets. For the past four years WJC has also hosted a weekly jazz jam session.\n\nMark still tours regularly with the finest NZ, Australian and American artists.",
-  "description": "He has performed, recorded and toured internationally with his own ensembles, The Mark Lockett Trio, Mark Lockett Quartet, Mark Lockett Quintet and Mark Lockett and Friends.\nThis CD features special arrangements by Jordan Murray and Eugene Ball.\nMusicians include Jamie Oehlers (Tenor Saxophone), Jordan Murray (Trombone), Paul Van Ross (Soprano and Tenor Saxophone), Mark Fitzgibbon (Piano), Nick Haywood (Bass), Mark Lockett (Drums) and special guest Alison Wedding (Vocals, NY).\nReleased under the New Market label the CD \u201cMark Lockett, Paul Van Ross live at Spleen\u201d included highlights from a series of regular gigs from their five year residency at Spleen Bar in Melbourne.\n\u2018Now and Then\u2019 was released on Move Records in 2009 with musicians Paul Van Ross (Saxophone), Mark Fitzgibbon (Piano), Shannon Barnett (Trombone), Desmond White (Bass), and Mark Lockett (Drums).",
-  "labels": []
-},
-{
-  "id": "Venom Presents: Obscura-Afters, 38 Dixon Street, Te Aro, Wellington 6011, Wellington-Event Finder",
-  "name": "Venom Presents: Obscura",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257673-963094-35.png",
-  "venue": "Afters, 38 Dixon Street, Te Aro, Wellington 6011, Wellington",
-  "coordinates": {
-    "lat": -41.2918202,
-    "long": 174.7773535
-  },
-  "dates": [
-    "2027-01-23-21:00"
-  ],
-  "displayDate": "Sat 23 Jan",
-  "url": "https://www.eventfinda.co.nz/2027/venom-presents-obscura/wellington",
-  "source": "Event Finder",
-  "eventType": "Music & Concerts",
-  "long_description": "New year. Harder intentions.\n\nWe're kicking off 2027 with a night steeped in acid, distortion and relentless energy! Expect hard-hitting selections across the darker edges of electronic music, with a few things lurking beyond the ordinary.\n\nTHE LINEUP\n\u2b26 DANI\n\u2b26 TAKYDON (AKL)\n\u2b26 MALWARE\n\u2b26 U-DAY\n\nTHE SOUND\nAcid Techno / Schranz / Hard Techno / Industrial Techno\n\nTHE VENUE\nAfters. 38 Dixon Street, Wellington",
-  "description": "New year.\nHarder intentions.\nWe're kicking off 2027 with a night steeped in acid, distortion and relentless energy!\nExpect hard-hitting selections across the darker edges of electronic music, with a few things lurking beyond the ordinary.\nAcid Techno / Schranz / Hard Techno / Industrial Techno",
-  "labels": []
-},
-{
-  "id": "Fiery & Free - Dragon's Breath Comedy-The Welsh Dragon Bar, Kent Terrace, Mt Victoria, Wellington-Event Finder",
-  "name": "Fiery & Free - Dragon's Breath Comedy",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257938-963256-35.jpg",
-  "venue": "The Welsh Dragon Bar, Kent Terrace, Mt Victoria, Wellington",
-  "coordinates": {
-    "lat": -41.2947074,
-    "long": 174.7836508
-  },
-  "dates": [
-    "2027-01-13-19:30",
-    "2027-02-10-19:30",
-    "2027-03-10-19:30",
-    "2027-04-14-19:30",
-    "2027-05-12-19:30"
-  ],
-  "displayDate": "Wed 13 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/firey-free-dragons-breath-comedy/wellington",
+  "displayDate": "Thu 25 Feb + more",
+  "url": "https://www.eventfinda.co.nz/2027/roach-and-corey-kill-guy/wellington",
   "source": "Event Finder",
   "eventType": "Arts & Theatre",
-  "long_description": "Fiery and Free Comedy at the Welsh Dragon Bar.\n\nSee some of Wellington\u2019s up and coming comedians and some more established acts trying out new material.\n\nEvery second Wednesday of the month\n\nWhy not enjoy the Welsh Dragon's hospitality and order a meal or bar snack to be served during the break? WARNING: Comedians may steal your chips!\n\nJust turn up on the night or reserve a free ticket to guarantee a seat.\n\nFancy having a go? Just write six minutes of material and put your name into the hat for the open spot at 7pm. We won\u2019t burn you.\nAlternatively email perform (squiggly a) dragonsbreath.lol to book a spot.\n\n*Yes, we know it looks more like an angry pig than a dragon - we're comedians, not artists!",
-  "description": "Fiery and Free Comedy at the Welsh Dragon Bar.\nSee some of Wellington\u2019s up and coming comedians and some more established acts trying out new material.\nEvery second Wednesday of the month Why not enjoy the Welsh Dragon's hospitality and order a meal or bar snack to be served during the break?\nWARNING: Comedians may steal your chips!\nFancy having a go?",
-  "labels": []
-},
-{
-  "id": "Intermediate Yoga Class Level 2 - 3 On Saturdays-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Intermediate Yoga Class Level 2 - 3 On Saturdays",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257773-963143-34.jpg?v=8",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
-  "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
-  },
-  "dates": [
-    "2027-01-09-08:15"
-  ],
-  "displayDate": "Sat 09 Jan",
-  "url": "https://www.eventfinda.co.nz/2027/intermediate-yoga-class-level-2-3-on-saturdays/wellington",
-  "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "These classes are for anyone who has done yoga before and is ready for more advanced yoga postures, done with deeper inner focus and concentration, providing you with more strength, energy and a sense of wellbeing.\n\nSaturdays: 8.15 - 9.30pm\nDrop in:$22 or 10 class concession card\nOngoing drop-in class, for experienced practitioners",
-  "description": "These classes are for anyone who has done yoga before and is ready for more advanced yoga postures, done with deeper inner focus and concentration, providing you with more strength, energy and a sense of wellbeing.\nSaturdays: 8.15 - 9.30pm Drop in:$22 or 10 class concession card Ongoing drop-in class, for experienced practitioners",
-  "labels": []
-},
-{
-  "id": "Lexi's Taco Takeover-Alexia Urban Winery, 197 West Street, Greytown-Event Finder",
-  "name": "Lexi's Taco Takeover",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257199-962909-35.png",
-  "venue": "Alexia Urban Winery, 197 West Street, Greytown",
-  "coordinates": {
-    "lat": -41.0877758,
-    "long": 175.4508953
-  },
-  "dates": [
-    "2027-01-08-16:30",
-    "2027-01-22-16:30"
-  ],
-  "displayDate": "Fri 08 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/lexis-taco-takeover/greytown",
-  "source": "Event Finder",
-  "eventType": "Food & Drink",
-  "long_description": "Who\u2019s Lexi? Meet Alexia\u2019s carefree, sun-soaked little sister...\n\nUsually off chasing an adventure, she\u2019s blown into town uninvited, landed at Alexia Urban Winery, unpacked a suitcase full of flavour, and locked in taco plans she might have forgotten to mention to big sister Alexia\u2026\n\nFor just two nights in January, she\u2019s bringing fresh, bright flavours\u2014and a little heat and chaos\u2014to the Alexia kitchen with delicious tacos, hand-cut house corn chips\u2026and all the Alexia wines to match, of course!\n\nNo rules, just sunshine, tacos and good wine.\n\nCome hungry, grab a glass, and let Lexi look after dinner. Just be quick\u2026 before her big sister changes the locks\u2026",
-  "description": "Who\u2019s Lexi?\nMeet Alexia\u2019s carefree, sun-soaked little sister... Usually off chasing an adventure, she\u2019s blown into town uninvited, landed at Alexia Urban Winery, unpacked a suitcase full of flavour, and locked in taco plans she might have forgotten to mention to big sister Alexia\u2026 For just two nights in January, she\u2019s bringing fresh, bright flavours\u2014and a little heat and chaos\u2014to the Alexia kitchen with delicious tacos, hand-cut house corn chips\u2026and all the Alexia wines to match, of course!\nNo rules, just sunshine, tacos and good wine.\nCome hungry, grab a glass, and let Lexi look after dinner.\nJust be quick\u2026 before her big sister changes the locks\u2026",
-  "labels": []
-},
-{
-  "id": "Bus Stop 2027-BATS Theatre, 1 Kent Tce, Wellington-Event Finder",
-  "name": "Bus Stop 2027",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256270-962503-35.jpg?v=2",
-  "venue": "BATS Theatre, 1 Kent Tce, Wellington",
-  "coordinates": {
-    "lat": -41.2935952,
-    "long": 174.7846181
-  },
-  "dates": [
-    "2027-02-23-19:30",
-    "2027-02-24-19:30",
-    "2027-02-25-19:30",
-    "2027-02-26-19:30",
-    "2027-02-27-19:30"
-  ],
-  "displayDate": "Tue 23 Feb + more",
-  "url": "https://www.eventfinda.co.nz/2027/bus-stop-2027/wellington",
-  "source": "Event Finder",
-  "eventType": "Arts & Theatre",
-  "long_description": "Bus Stop: The show you've been waiting... and waiting... and waiting for!\n\nJoin a group of total strangers who all find themselves waiting for the same bus, with nothing to do but live, laugh, learn, and drive each other crazy.\n\nBus Stop is a comedy with a twist, about a group of strangers waiting for the same bus and forming an ephemeral bond. Written by up-and-coming theatremaker Alexander Semmens, and produced by fresh on the scene company Tipsy Fly Productions.\n\nRun, don't catch the bus, to buy your tickets today!",
-  "description": "Bus Stop: The show you've been waiting... and waiting... and waiting for!\nJoin a group of total strangers who all find themselves waiting for the same bus, with nothing to do but live, laugh, learn, and drive each other crazy.\nBus Stop is a comedy with a twist, about a group of strangers waiting for the same bus and forming an ephemeral bond.\nWritten by up-and-coming theatremaker Alexander Semmens, and produced by fresh on the scene company Tipsy Fly Productions.\nRun, don't catch the bus, to buy your tickets today!",
-  "labels": []
-},
-{
-  "id": "Let's Play at Aotea Lagoon-Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana-Event Finder",
-  "name": "Let's Play at Aotea Lagoon",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2248395-959162-34.jpg?v=9",
-  "venue": "Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana",
-  "coordinates": {
-    "lat": -41.1197034,
-    "long": 174.8581456
-  },
-  "dates": [
-    "2027-01-29-10:00"
-  ],
-  "displayDate": "Fri 29 Jan",
-  "url": "https://www.eventfinda.co.nz/2027/lets-play-at-aotea-lagoon2/porirua-mana",
-  "source": "Event Finder",
-  "eventType": "Festivals",
-  "long_description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer. Our play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\n\nFor all upcoming events, head to our webpage.",
-  "description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer.\nOur play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\nFor all upcoming events, head to our webpage.",
-  "labels": []
-},
-{
-  "id": "Art-making School Holiday Activities-Toi Mahara, 20 Mahara Place, Waikanae-Event Finder",
-  "name": "Art-making School Holiday Activities",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257362-962943-35.png",
-  "venue": "Toi Mahara, 20 Mahara Place, Waikanae",
-  "coordinates": {
-    "lat": -40.8764206,
-    "long": 175.0644087
-  },
-  "dates": [
-    "2027-01-05-10:30",
-    "2027-01-06-10:30",
-    "2027-01-07-10:30",
-    "2027-01-08-10:30",
-    "2027-01-09-10:30"
-  ],
-  "displayDate": "Tue 05 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/free-art-making-school-holiday-activities/waikanae",
-  "source": "Event Finder",
-  "eventType": "Hobbies & Interests",
-  "long_description": "Bring your children and grandchildren down to Toi MAHARA between 10:30am\u20134pm every day in the school holidays and make art together!\n\nFree, all ages. Nau mai, haere mai!\n\nWeek 1: 5\u201310 January, 2027\n\nSketch your relative\nMake a clay pet\nCollage your real or dream bedroom\n\nWeek 2: 12\u201317 January, 2027\n\nCreate a unique playing card\nMake a clay wild animal\nCollage a real or imagined home\n\nWeek 3: 19\u201324 January, 2027\n\nMake a clay hei tiki\nTissue paper flower bouquet\nCollage your favourite landscape\n\nWeek 4: 26\u201331 January, 2027\n\nToi tuitui\nCollage a slogan\nCrayon nature rubbings\n\nN.B. The gallery is closed on Mondays.",
-  "description": "Bring your children and grandchildren down to Toi MAHARA between 10:30am\u20134pm every day in the school holidays and make art together!\nFree, all ages.\nNau mai, haere mai!\nWeek 1: 5\u201310 January, 2027 Sketch your relative Make a clay pet Collage your real or dream bedroom Week 2: 12\u201317 January, 2027 Create a unique playing card Make a clay wild animal Collage a real or imagined home Week 3: 19\u201324 January, 2027 Make a clay hei tiki Tissue paper flower bouquet Collage your favourite landscape Week 4: 26\u201331 January, 2027 Toi tuitui Collage a slogan Crayon nature rubbings N.B.\nThe gallery is closed on Mondays.",
+  "long_description": "Join the best flat in Wellington!\n\nFrantic and in development, Roach and Corey Kill a Guy is thrilling and experimental. Join us as we find out how two university students deal with the sudden intrusion of vehicular manslaughter, and others, into their lives. After the play, you'll have the opportunity to engage with our world and people - helping to shape Roach and Corey's future!\n\nAn expansion of a VUW Theatre assignment, the approximately 20 minute play will be followed by a chance to engage with the creatives behind Roach and Corey, get a close look at how we built our production, as well as a few games and some pretty cool merch. We want to engage with you - our community - to find out how we can expand Roach and Corey into the next Fringe Festival hit!\n\nWe are not selling tickets - but koha is much appreciated!\n\ncheck out our jouney on social media @lostcloverstudios, and give us a follow to join the flat!",
+  "description": "Join the best flat in Wellington!\nFrantic and in development, Roach and Corey Kill a Guy is thrilling and experimental.\nAn expansion of a VUW Theatre assignment, the approximately 20 minute play will be followed by a chance to engage with the creatives behind Roach and Corey, get a close look at how we built our production, as well as a few games and some pretty cool merch.\nWe want to engage with you - our community - to find out how we can expand Roach and Corey into the next Fringe Festival hit!\nWe are not selling tickets - but koha is much appreciated!",
   "labels": []
 },
 {
@@ -217,51 +62,335 @@
   "labels": []
 },
 {
-  "id": "Thursday Quiz Night at St John's Bar-St Johns Bar & Eatery, 5 Cable St, Wellington-Event Finder",
-  "name": "Thursday Quiz Night at St John's Bar",
-  "imageUrl": "",
-  "venue": "St Johns Bar & Eatery, 5 Cable St, Wellington",
+  "id": "A Court of Forgotten Melody Midnight Release Party-Aurelia Books, 109 Willis Street, Wellington-Event Finder",
+  "name": "A Court of Forgotten Melody Midnight Release Party",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257961-963272-35.png",
+  "venue": "Aurelia Books, 109 Willis Street, Wellington",
   "coordinates": {
-    "lat": -41.2897411,
-    "long": 174.7791904
+    "lat": -41.2894639,
+    "long": 174.7747232
   },
   "dates": [
-    "2027-01-21-18:00",
-    "2027-01-28-18:00",
-    "2027-02-04-18:00",
-    "2027-02-11-18:00",
-    "2027-02-18-18:00"
+    "2027-01-11-22:00",
+    "2027-01-12-10:00"
   ],
-  "displayDate": "Thu 21 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2026/thursday-quiz-night-at-st-johns-bar-wellington/wellington-region",
+  "displayDate": "Mon 11 Jan + more",
+  "url": "https://www.eventfinda.co.nz/2027/a-court-of-forgotten-melody-midnight-release-party/wellington",
   "source": "Event Finder",
-  "eventType": "Hobbies & Interests",
-  "long_description": "Think you\u2019ve got what it takes to take out the title?\n\nGet your friends, family, workmates or smartest know-it-alls together for a fun-filled Believe It or Not Quiz Night!\nBook your table today (04) 9742217\n\nExpect a great mix of general knowledge, music, movies, sport, pop culture and plenty of \u201cI knew that!\u201d moments. Whether you\u2019re serious quiz champions or simply looking for a fun night out, everyone is welcome.\n\nRound up your team, choose a brilliant team name and come along for an entertaining night of questions, laughs and friendly competition.\n\nBook your table early, gather your cleverest crew and get ready to put your knowledge to the test with legendary Wellington quiz master Cam Crawford!",
-  "description": "Think you\u2019ve got what it takes to take out the title?\nGet your friends, family, workmates or smartest know-it-alls together for a fun-filled Believe It or Not Quiz Night!\nBook your table today (04) 9742217 Expect a great mix of general knowledge, music, movies, sport, pop culture and plenty of \u201cI knew that!\u201d moments.\nWhether you\u2019re serious quiz champions or simply looking for a fun night out, everyone is welcome.\nRound up your team, choose a brilliant team name and come along for an entertaining night of questions, laughs and friendly competition.",
+  "eventType": "Community & Culture",
+  "long_description": "Come and celebrate the midnight release of A Court of Forgotten Melody at Aurelia Books.\n\nWe will begin with a night of socialising and festivities \u2013 fancy dress encouraged, of course there will be spot prizes for best dressed!\n\nAll of this leading to the opening of the book boxes once the clock hits midnight.\n\nThe second part of our event is the Day Court read-a-thon, meet new friends and connect with those who love the series just as much as you do.\n\nWe will have a potluck brunch so bring some treats and there will be plenty to spare as we indulge in this fabulous new release togther - sshh, no spoilers though!\n\nCome in your PJs and comfies, we certainly won't be in anything else.\n\nKeep an eye out for a full itinerary on our social media pages as we finalise the tantalising details...\n\nYou can pre-order A Court of Forgotten Melody via our website or in-store.",
+  "description": "We will begin with a night of socialising and festivities \u2013 fancy dress encouraged, of course there will be spot prizes for best dressed!\nAll of this leading to the opening of the book boxes once the clock hits midnight.\nWe will have a potluck brunch so bring some treats and there will be plenty to spare as we indulge in this fabulous new release togther - sshh, no spoilers though!\nCome in your PJs and comfies, we certainly won't be in anything else.\nKeep an eye out for a full itinerary on our social media pages as we finalise the tantalising details... You can pre-order A Court of Forgotten Melody via our website or in-store.",
   "labels": []
 },
 {
-  "id": "Yoga class for beginners - Level 1-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Yoga class for beginners - Level 1",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257777-963147-34.jpg?v=2",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
+  "id": "On The Rocks @ Waterfront Bar-The Waterfront Bar and Kitchen, 3 Garden Road, Raumati-Event Finder",
+  "name": "On The Rocks @ Waterfront Bar",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257926-963260-35.jpg",
+  "venue": "The Waterfront Bar and Kitchen, 3 Garden Road, Raumati",
   "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
+    "lat": -40.9184523,
+    "long": 174.9785229
   },
   "dates": [
-    "2027-01-11-18:00",
-    "2027-01-12-18:00",
-    "2027-01-13-18:00",
-    "2027-01-14-18:00",
-    "2027-01-18-18:00"
+    "2027-02-26-20:30"
   ],
-  "displayDate": "Mon 11 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/yoga-class-for-beginners-level-1/wellington",
+  "displayDate": "Fri 26 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/on-the-rocks-waterfront-bar/kapiti-coast",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "On The Rocks are back at Waterfront Bar, Raumati Beach! K\u0101piti's 4-piece covers and party band playing favourites from 70s classics through to rocking songs of the 2000s. Come down, have a boogie, and kick off your weekend with us. Free entry, R18. Music from 8:30pm, finishing before midnight. More about the band at www.ontherocks.nz",
+  "description": "On The Rocks are back at Waterfront Bar, Raumati Beach!\nK\u0101piti's 4-piece covers and party band playing favourites from 70s classics through to rocking songs of the 2000s.\nCome down, have a boogie, and kick off your weekend with us.\nFree entry, R18.\nMusic from 8:30pm, finishing before midnight.",
+  "labels": []
+},
+{
+  "id": "Wellington Harbour Explorer Tour-Wellington East By West Ferry, 1 Queens Wharf, Wellington-Event Finder",
+  "name": "Wellington Harbour Explorer Tour",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257650-963080-34.jpg?v=4",
+  "venue": "Wellington East By West Ferry, 1 Queens Wharf, Wellington",
+  "coordinates": {
+    "lat": -41.2847575,
+    "long": 174.7779804
+  },
+  "dates": [
+    "2026-12-31-10:40",
+    "2026-12-31-11:15"
+  ],
+  "displayDate": "Thu 31 Dec + more",
+  "url": "https://www.eventfinda.co.nz/2026/wellington-harbour-explorer-tour/wellington",
+  "source": "Event Finder",
+  "eventType": "Other",
+  "long_description": "Discover Wellington's stories from the water!\n\nLooking for something different to do in Wellington? Step aboard Ika Rere, the Southern Hemisphere's first fully electric passenger ferry, for a 90-minute sightseeing cruise around Wellington Harbour.\n\nTake in stunning coastal and city views while discovering the stories that shaped our capital. With live commentary covering Wellington's history, maritime heritage, famous landmarks and natural environment, there's plenty to discover, even if you've lived here for years!\n\nMake yourself comfortable indoors or head out onto the viewing decks for some fresh sea air. Fancy a drink? Our licensed onboard bar offers New Zealand wines, local craft beers, refreshments and snacks available for purchase.\n\nPerfect for visitors, families and Wellington locals looking for a new way to experience their city.\n\nTour details:\n\nDuration: 90 minutes\nDeparture: Berth C, Queens Wharf, central Wellington\nSailings: Four or more times a week, subject to the booking calendar\nOnboard: Live commentary, licensed bar, indoor and outdoor seating\nVessel: Ika Rere, our fully electric ferry",
+  "description": "Discover Wellington's stories from the water!\nLooking for something different to do in Wellington?\nTake in stunning coastal and city views while discovering the stories that shaped our capital.\nWith live commentary covering Wellington's history, maritime heritage, famous landmarks and natural environment, there's plenty to discover, even if you've lived here for years!\nTour details: Duration: 90 minutes Departure: Berth C, Queens Wharf, central Wellington Sailings: Four or more times a week, subject to the booking calendar Onboard: Live commentary, licensed bar, indoor and outdoor seating Vessel: Ika Rere, our fully electric ferry",
+  "labels": []
+},
+{
+  "id": "Pick your own lavender at Lavender Abbey-Lavender Abbey, 351 Dalefield Road, Carterton, Carterton-Event Finder",
+  "name": "Pick your own lavender at Lavender Abbey",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2242945-956838-35.jpg?v=2",
+  "venue": "Lavender Abbey, 351 Dalefield Road, Carterton, Carterton",
+  "coordinates": {
+    "lat": -41.0302979,
+    "long": 175.4847877
+  },
+  "dates": [
+    "2027-01-16-10:00",
+    "2027-01-17-10:00"
+  ],
+  "displayDate": "Sat 16 Jan + more",
+  "url": "https://www.eventfinda.co.nz/2027/pick-your-own-lavender-at-lavender-abbey/carterton",
+  "source": "Event Finder",
+  "eventType": "Community & Culture",
+  "long_description": "Pick your own lavender - Summer at Lavender Abbey\n\nJoin us for a fragrant summer escape in the lavender field. Lavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\n\nOpen 19, 20 December and every day from 26th December 2026 - 10 January 2027 10am-3pm\nplus 16,17, 23, 24 & 25 January 2027 10am-3pm\n\nWhat\u2019s on Offer:\n\nEntry only $5 per person\nPick your own lavender $5 bunch\nLots of lavender goodies in the onsite shop - all products made by hand on the farm\nBring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please)\nEasy access - off street parking available - close to the field for wheelchairs etc.\nEFTPOS on site - no need to bring cash\n\nWhether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
+  "description": "Pick your own lavender - Summer at Lavender Abbey Join us for a fragrant summer escape in the lavender field.\nLavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\nOpen 19, 20 December and every day from 26th December 2026 - 10 January 2027 10am-3pm plus 16,17, 23, 24 & 25 January 2027 10am-3pm What\u2019s on Offer: Entry only $5 per person Pick your own lavender $5 bunch Lots of lavender goodies in the onsite shop - all products made by hand on the farm Bring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please) Easy access - off street parking available - close to the field for wheelchairs etc.\nEFTPOS on site - no need to bring cash Whether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
+  "labels": []
+},
+{
+  "id": "Let's Play at Aotea Lagoon-Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana-Event Finder",
+  "name": "Let's Play at Aotea Lagoon",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2248395-959162-34.jpg?v=9",
+  "venue": "Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana",
+  "coordinates": {
+    "lat": -41.1197034,
+    "long": 174.8581456
+  },
+  "dates": [
+    "2027-01-29-10:00"
+  ],
+  "displayDate": "Fri 29 Jan",
+  "url": "https://www.eventfinda.co.nz/2027/lets-play-at-aotea-lagoon2/porirua-mana",
+  "source": "Event Finder",
+  "eventType": "Festivals",
+  "long_description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer. Our play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\n\nFor all upcoming events, head to our webpage.",
+  "description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer.\nOur play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\nFor all upcoming events, head to our webpage.",
+  "labels": []
+},
+{
+  "id": "Let's Play at Aotea Lagoon-Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana-Event Finder",
+  "name": "Let's Play at Aotea Lagoon",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2248399-959165-34.jpg?v=12",
+  "venue": "Aotea Lagoon, Papakowhai Rd, Papakowhai, Porirua - Mana",
+  "coordinates": {
+    "lat": -41.1197034,
+    "long": 174.8581456
+  },
+  "dates": [
+    "2027-02-26-15:00"
+  ],
+  "displayDate": "Fri 26 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/lets-play-at-aotea-lagoon3/porirua-mana",
+  "source": "Event Finder",
+  "eventType": "Festivals",
+  "long_description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer. Our play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\n\nFor all upcoming events, head to our webpage.",
+  "description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer.\nOur play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\nFor all upcoming events, head to our webpage.",
+  "labels": []
+},
+{
+  "id": "Drone Strike!-Backbencher Pub, 34 Molesworth Street, Wellington-Event Finder",
+  "name": "Drone Strike!",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2258027-963292-35.jpg",
+  "venue": "Backbencher Pub, 34 Molesworth Street, Wellington",
+  "coordinates": {
+    "lat": -41.2776408,
+    "long": 174.7779731
+  },
+  "dates": [
+    "2027-02-04-19:30"
+  ],
+  "displayDate": "Thu 04 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/drone-strike/wellington-region",
+  "source": "Event Finder",
+  "eventType": "Arts & Theatre",
+  "long_description": "Precision Guided Political Comedy in the Shadow of Parliament.\n\nThe world is on fire, so we might as well laugh.\n\nPolitical humour of all kinds. Local scandals, global disasters, bad leaders, worse ideas. New comedians. Sharp comics\nLeft, right, local, global - if it's shocking and deserves mocking, it\u2019s fair game.\n\nThis month:\nKajun Brooking, or should we say Te Whetu?\nBrendon Green, the Fred Dagg and Billy T nominee and writer and producer with too many TV credits to mention\nCallum Wagstaff, 5x Comedy Hub Best Comedian, National raw quest runner-up 2022 and 2x Best Out-Of-Towner at the Welly award.\nWith Ben Stokes, Katy Borrows, Beck Ward, Jemaine Ross, Alum Webber and MC Marc Hamilton\n\nJoin us in the pub where politics feels just a little too close to home. Global chaos. Local drinks. One hell of a night.\n\nFirst Thursday of every month.",
+  "description": "Precision Guided Political Comedy in the Shadow of Parliament.\nThe world is on fire, so we might as well laugh.\nPolitical humour of all kinds.\nLocal scandals, global disasters, bad leaders, worse ideas.\nNew comedians.",
+  "labels": []
+},
+{
+  "id": "Spiritual Fair Aroha Vibration-\u014ctaki Memorial Hall, Main St, \u014ctaki-Event Finder",
+  "name": "Spiritual Fair Aroha Vibration",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2254192-961592-35.jpg",
+  "venue": "\u014ctaki Memorial Hall, Main St, \u014ctaki",
+  "coordinates": {
+    "lat": -40.7526589,
+    "long": 175.1394679
+  },
+  "dates": [
+    "2027-02-27-10:00"
+  ],
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/otaki-spiritual-fair-aroha-vibration/otaki",
+  "source": "Event Finder",
+  "eventType": "Markets & Fairs",
+  "long_description": "OTAKI SPIRITUAL FAIR Aroha Vibration\n\nCome along INDULGE, enJOY, nurture and spoil yourself with DIVINE energies, TAONGA, crystals, Spiritual card READINGS, FLOWER readings, BONE Throwing readings, treats, HEALING modalities, $2 Raffle, Rongo\u0101 r\u0101kau, caf\u00e9 and so, so much more \u2026\n\nENTRY - Gold COIN or Non-perishable food item\n(proceeds supporting Otaki Community Foodbank)\n\nStallholders contact: otakifair@gmail.com\n2027 OTAKI Spring Fair - Saturday, 25th September 2027\n\nHOSTED by WINGS of LIGHT Spiritual Sanctuary\n(not for profit Community organisation)",
+  "description": "OTAKI SPIRITUAL FAIR Aroha Vibration Come along INDULGE, enJOY, nurture and spoil yourself with DIVINE energies, TAONGA, crystals, Spiritual card READINGS, FLOWER readings, BONE Throwing readings, treats, HEALING modalities, $2 Raffle, Rongo\u0101 r\u0101kau, caf\u00e9 and so, so much more \u2026 ENTRY - Gold COIN or Non-perishable food item (proceeds supporting Otaki Community Foodbank) Stallholders contact: otakifair@gmail.com 2027 OTAKI Spring Fair - Saturday, 25th September 2027 HOSTED by WINGS of LIGHT Spiritual Sanctuary (not for profit Community organisation)",
+  "labels": []
+},
+{
+  "id": "A Taste of Scotland with Phil Gow. Whisky Tasting Cruise.-Wellington East By West Ferry, 1 Queens Wharf, Wellington-Event Finder",
+  "name": "A Taste of Scotland with Phil Gow. Whisky Tasting Cruise.",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256889-960177-34.jpg?v=2",
+  "venue": "Wellington East By West Ferry, 1 Queens Wharf, Wellington",
+  "coordinates": {
+    "lat": -41.2847575,
+    "long": 174.7779804
+  },
+  "dates": [
+    "2027-02-25-16:30",
+    "2027-02-26-16:30",
+    "2027-02-26-19:30",
+    "2027-02-27-16:30",
+    "2027-02-27-19:30",
+    "2027-02-28-15:00"
+  ],
+  "displayDate": "Thu 25 Feb + more",
+  "url": "https://www.eventfinda.co.nz/2027/a-taste-of-scotland-with-phil-gow-whisky-tasting-cruise/wellington-region",
+  "source": "Event Finder",
+  "eventType": "Food & Drink",
+  "long_description": "Join Phil Gow (First Phil Whisky) and East By West for a guided whisky tasting on Wellington Harbour.\n\nWhen?\n\nThursday, 25th Feb, 4.30pm\nFriday, 26th Feb, 4.30pm & 7.30pm\nSaturday, 27th Feb, 4.30pm & 7.30pm\nSunday, 28th Feb, 3pm\n\nThis time we\u2019re touring Scotland. Five single malts from five regions, from the gentle Lowlands through Speyside and the Highlands to the salty, smoky west coast. Phil will talk you through what makes each one taste the way it does, with no snobbery and no homework. It suits curious beginners and whisky fans alike. You\u2019ll try five very different styles, work out what you actually like, and do it on the water with the city lights coming up. Five drams, light snacks and a relaxed harbour cruise aboard Ika Rere.\n\nAs we cruise around on the Southern Hemisphere's first fully electric passenger ferry, you'll have the chance to enjoy good company, great whisky, and a different perspective of the city.\n\nWhat's included:\n\nFive drams of whisky\nGuided tasting\nLight snacks\nHarbour Cruise\nExperienced host\n\nHighlights:\nThis is a unique collaboration between East by West Ferries and First Phil Whisky, with Phil travelling from Christchurch to host the tasting aboard Ika Rere on Wellington Harbour.\n\nCombining a guided whisky tasting with a harbour cruise aboard the Southern Hemisphere's first fully electric passenger ferry, this is a rare opportunity to experience whisky in a setting unlike any other in Wellington.\n\nWith limited tickets available, guests will enjoy an intimate evening of whisky, conversation, and harbour views alongside one of New Zealand's best-known whisky specialists.",
+  "description": "When?\nThursday, 25th Feb, 4.30pm Friday, 26th Feb, 4.30pm & 7.30pm Saturday, 27th Feb, 4.30pm & 7.30pm Sunday, 28th Feb, 3pm This time we\u2019re touring Scotland.\nYou\u2019ll try five very different styles, work out what you actually like, and do it on the water with the city lights coming up.\nWhat's included: Five drams of whisky Guided tasting Light snacks Harbour Cruise Experienced host Highlights: This is a unique collaboration between East by West Ferries and First Phil Whisky, with Phil travelling from Christchurch to host the tasting aboard Ika Rere on Wellington Harbour.\nCombining a guided whisky tasting with a harbour cruise aboard the Southern Hemisphere's first fully electric passenger ferry, this is a rare opportunity to experience whisky in a setting unlike any other in Wellington.",
+  "labels": []
+},
+{
+  "id": "Mat Time at Zealandia-ZEALANDIA Eco-Sanctuary, Waiapu Road, Karori, Wellington-Event Finder",
+  "name": "Mat Time at Zealandia",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2253684-961355-35.jpg?v=2",
+  "venue": "ZEALANDIA Eco-Sanctuary, Waiapu Road, Karori, Wellington",
+  "coordinates": {
+    "lat": -41.2900756,
+    "long": 174.7535428
+  },
+  "dates": [
+    "2027-01-05-10:00",
+    "2027-01-05-11:00"
+  ],
+  "displayDate": "Tue 05 Jan + more",
+  "url": "https://www.eventfinda.co.nz/2027/mat-time-at-zealandia/wellington",
+  "source": "Event Finder",
+  "eventType": "Kids & Parents",
+  "long_description": "Come learn and play the Zealandia way with our Zealandia educators, Kiri and Cat!\n\nJoin us this summer at a fun mat time session for our littlest conservationists. We'll sing songs, read stories and explore some extra-special treasures to spark curiosity and connect with nature.\n\nThis event will be in the Visitor Centre Foyer on the ground floor of the Visitor Centre, suitable for ages 0-6 and their caregivers. There will be two 30min sessions delivered at 10am and 11am.\n\nWhen entering the sanctuary general admission fees apply. Zealandia members get free entry.\n\nOverflow parking is available at Birdwood carpark during the busy school holiday period.",
+  "description": "Come learn and play the Zealandia way with our Zealandia educators, Kiri and Cat!\nJoin us this summer at a fun mat time session for our littlest conservationists.\nWe'll sing songs, read stories and explore some extra-special treasures to spark curiosity and connect with nature.\nThis event will be in the Visitor Centre Foyer on the ground floor of the Visitor Centre, suitable for ages 0-6 and their caregivers.\nThere will be two 30min sessions delivered at 10am and 11am.",
+  "labels": []
+},
+{
+  "id": "80's Super Band 'Love Shack' NEW YEARS EVE PARTY!!-Johnsonville Club, 1 Norman Lane, Johnsonville, Wellington-Event Finder",
+  "name": "80's Super Band 'Love Shack' NEW YEARS EVE PARTY!!",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257919-963259-34.jpg",
+  "venue": "Johnsonville Club, 1 Norman Lane, Johnsonville, Wellington",
+  "coordinates": {
+    "lat": -41.2229297,
+    "long": 174.8079568
+  },
+  "dates": [
+    "2026-12-31-21:00"
+  ],
+  "displayDate": "Thu 31 Dec",
+  "url": "https://www.eventfinda.co.nz/2026/80s-super-band-love-shack-new-years-eve-party/wellington",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "Let's celebrate 2027 like it's 1987\nGet your dance crew together, This NYE New Zealand's 80's Super group 'Love Shack' are bringing their Ultimate 80's party to the Johnsonville Club.\nemail manager@jclub.co.nz\n\nRound up your dance crew and join us for the best night out in Decades!!\n\n100% live and Playing songs by The B52's, Prince, INXS, Blondie, David Bowie, Billy Idol, Tina Turner, The Eurythmics, Devo, Peter Gabriel, The Pretenders, INXS, Queen, Katrina and The Waves, The Mockers, ICEHOUSE, Stevie Nicks and Tom Petty, Coconut Rough, UB40, U2 and lots more.\n\nLove Shack features some of New Zealand's finest and most experienced musicians. Including Tui nominated and NZ charting artists, session muso's, hired guns and Diva's who have drawn on all their years of experience to create a magic live music show that will help you relive the great days of dancing the night away & rocking out to your favourite 80's bands.\n\nThe band:\nLynley Christoffersen - Vocals\nHamish Graham - Vocals and guitar\nRob Joass - Lead guitar\nCameron Crawford - Keys\nMiklin Halstead - Bass guitar\nVinnie McParland - Drums",
+  "description": "Let's celebrate 2027 like it's 1987 Get your dance crew together, This NYE New Zealand's 80's Super group 'Love Shack' are bringing their Ultimate 80's party to the Johnsonville Club.\nemail manager@jclub.co.nz Round up your dance crew and join us for the best night out in Decades!!\n100% live and Playing songs by The B52's, Prince, INXS, Blondie, David Bowie, Billy Idol, Tina Turner, The Eurythmics, Devo, Peter Gabriel, The Pretenders, INXS, Queen, Katrina and The Waves, The Mockers, ICEHOUSE, Stevie Nicks and Tom Petty, Coconut Rough, UB40, U2 and lots more.\nLove Shack features some of New Zealand's finest and most experienced musicians.\nIncluding Tui nominated and NZ charting artists, session muso's, hired guns and Diva's who have drawn on all their years of experience to create a magic live music show that will help you relive the great days of dancing the night away & rocking out to your favourite 80's bands.",
+  "labels": []
+},
+{
+  "id": "Nadia Reid-St Peters Village Hall, Cnr Beach Rd and Ames St, Paek\u0101k\u0101riki-Event Finder",
+  "name": "Nadia Reid",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256533-962621-35.jpg",
+  "venue": "St Peters Village Hall, Cnr Beach Rd and Ames St, Paek\u0101k\u0101riki",
+  "coordinates": {
+    "lat": -40.9882599,
+    "long": 174.9509209
+  },
+  "dates": [
+    "2027-02-28-18:30"
+  ],
+  "displayDate": "Sun 28 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/nadia-reid/paekakariki",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "Nadia Reid returns to Australia and New Zealand this February and March for a run of intimate duo shows, festival appearances and a handful of trio dates. Now based in Manchester, UK, Nadia will be playing a few new songs, plenty of old ones, and giving audiences a first taste of her forthcoming fifth studio album, due in 2027.\n\nThe new record was made at Dreamland Studios in Hurley, near Woodstock in upstate New York, with producer Josh Kaufman. Nadia flew into New York alone and drove herself up to the studio, deliberately choosing to work outside the familiar. \u201cI wanted to be out of my comfort zone,\u201d she says. The sessions saw Parker Kindred (Jeff Buckley) on drums and Annie Nero on bass, with Kaufman playing almost everything else.\n\nIn Australia, Nadia plays Riverboats Music Festival in Echuca and Blue Mountains Music Festival in Katoomba, alongside headline shows in Brisbane, the Northern Rivers, Bellingen, Avoca Beach and Newcastle. In New Zealand she heads to Paek\u0101k\u0101riki, Nelson, Lyttelton and Oamaru\u2019s historic Opera House.",
+  "description": "Nadia Reid returns to Australia and New Zealand this February and March for a run of intimate duo shows, festival appearances and a handful of trio dates.\nThe new record was made at Dreamland Studios in Hurley, near Woodstock in upstate New York, with producer Josh Kaufman.\nNadia flew into New York alone and drove herself up to the studio, deliberately choosing to work outside the familiar.\n\u201cI wanted to be out of my comfort zone,\u201d she says.\nThe sessions saw Parker Kindred (Jeff Buckley) on drums and Annie Nero on bass, with Kaufman playing almost everything else.",
+  "labels": []
+},
+{
+  "id": "Te Papa Wh\u0101nau Day: Game Worlds-Museum of New Zealand Te Papa Tongarewa, 55 Cable St, Wellington-Event Finder",
+  "name": "Te Papa Wh\u0101nau Day: Game Worlds",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2252756-960237-35.jpg?v=2",
+  "venue": "Museum of New Zealand Te Papa Tongarewa, 55 Cable St, Wellington",
+  "coordinates": {
+    "lat": -41.2903326,
+    "long": 174.7819275
+  },
+  "dates": [
+    "2027-02-28-10:00"
+  ],
+  "displayDate": "Sun 28 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/te-papa-game-worlds-whanau-day/wellington",
+  "source": "Event Finder",
+  "eventType": "Community & Culture",
+  "long_description": "Digital play and physical making come together in this free, interactive day of play across Level 4 at Te Papa.\n\nThis season\u2019s Wh\u0101nau Day is inspired by Game Worlds: Whakaaturanga Pureiapo | Playable Exhibition, an ACMI Touring Exhibition. This is the perfect opportunity to spend time together, working on creative challenges, build towering structures, and getting hands-on with pixel art and crafts.\n\nDesigned for players, makers, and curious minds of all ages.\n\nGame Worlds Wh\u0101nau Day is free with museum entry, admission to the Game Worlds exhibition is not included. Game Worlds is an ACMI touring exhibition.",
+  "description": "Digital play and physical making come together in this free, interactive day of play across Level 4 at Te Papa.\nThis season\u2019s Wh\u0101nau Day is inspired by Game Worlds: Whakaaturanga Pureiapo | Playable Exhibition, an ACMI Touring Exhibition.\nDesigned for players, makers, and curious minds of all ages.\nGame Worlds Wh\u0101nau Day is free with museum entry, admission to the Game Worlds exhibition is not included.\nGame Worlds is an ACMI touring exhibition.",
+  "labels": []
+},
+{
+  "id": "Fringe Bar Comedy Club-The Fringe Bar, 26 Allen Street, Wellington-Event Finder",
+  "name": "Fringe Bar Comedy Club",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2244907-895401-34.jpg?v=6",
+  "venue": "The Fringe Bar, 26 Allen Street, Wellington",
+  "coordinates": {
+    "lat": -41.2933007,
+    "long": 174.7820939
+  },
+  "dates": [
+    "2027-01-13-19:00",
+    "2027-01-20-19:00",
+    "2027-01-27-19:00"
+  ],
+  "displayDate": "Wed 13 Jan + more",
+  "url": "https://www.eventfinda.co.nz/2025/fringe-bar-comedy-club/wellington",
+  "source": "Event Finder",
+  "eventType": "Arts & Theatre",
+  "long_description": "Fringe Bar Comedy Club\nYour weekly hit of live comedy, featuring top pro and rising comics from Wellington and around NZ.\n\nEvery Wednesday.\n\nTickets just $10 \u2013 book now.",
+  "description": "Fringe Bar Comedy Club Your weekly hit of live comedy, featuring top pro and rising comics from Wellington and around NZ.\nEvery Wednesday.\nTickets just $10 \u2013 book now.",
+  "labels": []
+},
+{
+  "id": "The Mystic Muses-The Raumati Social Club, 34 Poplar Ave, Raumati South, Raumati-Event Finder",
+  "name": "The Mystic Muses",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249572-959704-35.png?v=2",
+  "venue": "The Raumati Social Club, 34 Poplar Ave, Raumati South, Raumati",
+  "coordinates": {
+    "lat": -40.9363253,
+    "long": 174.9776465
+  },
+  "dates": [
+    "2027-02-27-19:00"
+  ],
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/the-mystic-muses-at-raumati-social-club-kapiti/raumati",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "The Mystic Muses are coming back to Raumati Social Club in Kapiti, New Zealand with a fresh setlist of brand new songs and even more silly shenanigans!\n\nEntry is free and koha is deeply appreciated - all donations go to the musicians!\n\nFusing the sacred and the silly, The Mystic Muses\u2014Melissa Cox (USA/NZ) and Celia Farran (USA)\u2014deliver an uplifting blend of Celtic, Folk, Electronica, and World Fusion. Armed with an arsenal of instruments including bodhran, tin whistle, guitar, mandolin, keyboard, and ukulele, these award-winning songwriters perform as both a duo and soloists, captivating audiences with haunting voices, live looping sorcery, and sharp lyrical humor.\n\nFrom sea shanties to ballads, Gaelic to Irish lilting (rhythmic mouth music), re-imagined covers to heart-warming originals, these lasses serve it all up with heart and humor in an interactive live show that keeps listeners hooked from start to finish.",
+  "description": "The Mystic Muses are coming back to Raumati Social Club in Kapiti, New Zealand with a fresh setlist of brand new songs and even more silly shenanigans!\nEntry is free and koha is deeply appreciated - all donations go to the musicians!\nFusing the sacred and the silly, The Mystic Muses\u2014Melissa Cox (USA/NZ) and Celia Farran (USA)\u2014deliver an uplifting blend of Celtic, Folk, Electronica, and World Fusion.\nArmed with an arsenal of instruments including bodhran, tin whistle, guitar, mandolin, keyboard, and ukulele, these award-winning songwriters perform as both a duo and soloists, captivating audiences with haunting voices, live looping sorcery, and sharp lyrical humor.\nFrom sea shanties to ballads, Gaelic to Irish lilting (rhythmic mouth music), re-imagined covers to heart-warming originals, these lasses serve it all up with heart and humor in an interactive live show that keeps listeners hooked from start to finish.",
+  "labels": []
+},
+{
+  "id": "Martinborough Sunset Lavender Picking-Ranui Essentials, 284c Dry River Road, Martinborough-Event Finder",
+  "name": "Martinborough Sunset Lavender Picking",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2255278-962067-35.jpg?v=2",
+  "venue": "Ranui Essentials, 284c Dry River Road, Martinborough",
+  "coordinates": {
+    "lat": -41.27869,
+    "long": 175.410613
+  },
+  "dates": [
+    "2026-12-31-19:30",
+    "2027-01-01-19:30"
+  ],
+  "displayDate": "Thu 31 Dec + more",
+  "url": "https://www.eventfinda.co.nz/2026/martinborough-sunset-lavender-picking/wairarapa",
   "source": "Event Finder",
   "eventType": "Health & Wellness",
-  "long_description": "The yoga exercises from System of Yoga in Daily Life: Level 1 and 2 are designed for beginners and those who want to build a firm foundation to their existing practice. Includes: yoga exercises to increase flexibility and strength of muscles and improve the function of internal organs; yogic breathing to reduce stress and anxiety; traditional pranayama, relaxation and meditation techniques.\nIn this class, we learn Khatu Pranam - a sequence of 20 postures. After mastering the sequence on \"technical\" side of the steps, we proceed to dynamical practice of it to build a physical fitness.",
-  "description": "The yoga exercises from System of Yoga in Daily Life: Level 1 and 2 are designed for beginners and those who want to build a firm foundation to their existing practice.\nIncludes: yoga exercises to increase flexibility and strength of muscles and improve the function of internal organs; yogic breathing to reduce stress and anxiety; traditional pranayama, relaxation and meditation techniques.\nIn this class, we learn Khatu Pranam - a sequence of 20 postures.\nAfter mastering the sequence on \"technical\" side of the steps, we proceed to dynamical practice of it to build a physical fitness.",
+  "long_description": "Come and spend sometime amongst the Lavender in Martinborough.\n\nPick your own bunches, take some awesome sunset shots and have a picnic with your family.\n\nShop will be open with assortment of 50 plus products and some unique tastings.\nHave a lavender ice cream or coffee\n\nGate entry $8 per adult, $5 per bunch of lavender.\nKids Free",
+  "description": "Come and spend sometime amongst the Lavender in Martinborough.\nPick your own bunches, take some awesome sunset shots and have a picnic with your family.\nShop will be open with assortment of 50 plus products and some unique tastings.\nHave a lavender ice cream or coffee Gate entry $8 per adult, $5 per bunch of lavender.\nKids Free",
   "labels": []
 },
 {
@@ -288,161 +417,224 @@
   "labels": []
 },
 {
-  "id": "Yoga Class for Back & Neck Care-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Yoga Class for Back & Neck Care",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257766-963140-34.jpg?v=6",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
+  "id": "Secret Garden Summer Fest 2027-Mount Victoria, Lookout Rd, Hataita, Wellington-Event Finder",
+  "name": "Secret Garden Summer Fest 2027",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2252657-960683-35.jpg",
+  "venue": "Mount Victoria, Lookout Rd, Hataita, Wellington",
   "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
+    "lat": -41.2962267,
+    "long": 174.7956672
   },
   "dates": [
-    "2027-01-14-10:00",
-    "2027-01-21-10:00",
-    "2027-01-28-10:00",
-    "2027-02-04-10:00",
-    "2027-02-11-10:00"
+    "2027-02-27-13:00"
   ],
-  "displayDate": "Thu 14 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/yoga-class-for-back-neck-care/wellington",
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/secret-garden-summer-fest-2027/wellington",
   "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "Class focused on Back & Neck Care from the system YOGA IN DAILY LIFE is well-known in Europe for assisting in recovery from back pain, poor posture and neck stiffness.\n\nThis special program for Back & Neck Care was designed in cooperation with physiotherapists and medical doctors.\n\nMondays: 12.15 - 1.15 pm Lunchtime & Thursday at 10 am\nDrop-in: $18 or 10-class concession card",
-  "description": "Class focused on Back & Neck Care from the system YOGA IN DAILY LIFE is well-known in Europe for assisting in recovery from back pain, poor posture and neck stiffness.\nThis special program for Back & Neck Care was designed in cooperation with physiotherapists and medical doctors.\nMondays: 12.15 - 1.15 pm Lunchtime & Thursday at 10 am Drop-in: $18 or 10-class concession card",
+  "eventType": "Music & Concerts",
+  "long_description": "An intimate music festival set in an inner-city garden.\n\nOur 20 Year celebration was such a beautiful event that we're doing it again.\n\n2 stages. 10 acts. Good food. Ice cream.\n\nAll ages welcome. Kids under 12 free.",
+  "description": "An intimate music festival set in an inner-city garden.\nOur 20 Year celebration was such a beautiful event that we're doing it again.\n2 stages.\n10 acts.\nGood food.",
   "labels": []
 },
 {
-  "id": "Lunchtime Yoga Class on Friday-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Lunchtime Yoga Class on Friday",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257770-963142-34.jpg?v=3",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
-  "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
-  },
+  "id": "Mystic Muses: Celtic Music of the Past, Present & Future-City of Wellington Pipe Band Hall, Corner Stoke and Hanson St, Newtown, Wellington-Event Finder",
+  "name": "Mystic Muses: Celtic Music of the Past, Present & Future",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2249196-959536-35.jpg?v=3",
+  "venue": "City of Wellington Pipe Band Hall, Corner Stoke and Hanson St, Newtown, Wellington",
+  "coordinates": null,
   "dates": [
-    "2027-01-15-12:15",
-    "2027-01-22-12:15",
-    "2027-01-29-12:15",
-    "2027-02-05-12:15",
-    "2027-02-12-12:15"
+    "2027-02-26-18:00"
   ],
-  "displayDate": "Fri 15 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/lunchtime-yoga-class-on-friday/wellington",
+  "displayDate": "Fri 26 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/mystic-muses-celtic-music-of-the-past-present-future/wellington",
   "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "This 60-minute session is an energising and refreshing experience to carry you through the day and reduce the build-up of work-related stress and fatigue.\n\nSuitable for everyone. The Monday's Lunchtime class focuses more on the problem with the back and neck care.\n\nWednesdays: 12.15 - 1.15pm.\n\nPlease note: The Wednesday class will resume in February 2026\n\nFridays: 12.15 - 1.15pm\n\nDrop-in: $18 or 10 class concession card for $140",
-  "description": "This 60-minute session is an energising and refreshing experience to carry you through the day and reduce the build-up of work-related stress and fatigue.\nSuitable for everyone.\nThe Monday's Lunchtime class focuses more on the problem with the back and neck care.\nWednesdays: 12.15 - 1.15pm.\nPlease note: The Wednesday class will resume in February 2026 Fridays: 12.15 - 1.15pm Drop-in: $18 or 10 class concession card for $140",
+  "eventType": "Music & Concerts",
+  "long_description": "Doors open 6:00pm. Show starts at 6:30pm with a special performance by the Wellington Pipe Band, followed by the Mystic Muses Concert at 7:00pm\n\nThe Mystic Muses are coming to Wellington! Join award-winning singer/songwriters Melissa Cox (NZ/USA) and Celia Farran (USA) for an unforgettable night of Scottish and Celtic music of the past, present, and future. Armed with an arsenal of instruments including bodhran, tin whistle, guitar, mandolin, keyboard, and ukulele, these award-winning songwriters perform as both a duo and soloists, captivating audiences with haunting voices, live looping sorcery, and sharp lyrical humor. From sea shanties to ballads, Gaelic to Irish lilting (rhythmic mouth music), re-imagined covers to heart-warming originals, these lasses serve it all up with heart and humor in an interactive live show that keeps listeners hooked from start to finish.\n\nMeet the Muses\n\nMELISSA COX: Multi-instrumentalist and award-winning songwriter Melissa Cox conjures a one-woman storm of Celtic tradition, tribal beats, and celestial synths to create an ethereal, danceable Elvish EDM dream. Using her looping pedal, she layers tin whistle, electric mandolin, piano, synths, drum beats, and her haunting voice to create performances reminiscent of Enigma, Enya, and Loreena McKennitt, pushing Celtic music into the 21st century with fearless feminism, raw energy, and honest lyrics. http://www.melcoxmusic.com\n\nCELIA FARRAN: \u201cA cross between an Earthy Enya, Joan Baez, and Tina Fey.\u201d She dishes up the most delicious concoction of the silly and sacred, delighting audiences across the globe. With rusty red locks and twinkling eyes, she casts a spell of enchantment upon her listeners, bringing deep and resonating experiences to audiences across the globe. With powerful, heart-felt vocals and wacky comedic improvisations, the audience never knows what will happen with Celia on stage. http://www.celiafarran.com\n\nShow Reviews\n\n\"A well-crafted blend of Celtic, indie, folk, rich harmonies, and emotionally resonant songwriting.\" -Carla Donson, La Fiesta Women's Festival, Whanganui\n\n\"The Mystic Muses put on a highly entertaining show.\" -Katikati Folk Club\n\nCelia and Melissa were so much fun! They had the audience's attention from the first song!\" - The Secret Garden, Waihi Beach\n\nThis is the Mystic Muses ONLY show in the area for the entire year! Don't miss it - get your tickets now! Limited seating!",
+  "description": "Doors open 6:00pm.\nShow starts at 6:30pm with a special performance by the Wellington Pipe Band, followed by the Mystic Muses Concert at 7:00pm The Mystic Muses are coming to Wellington!\nJoin award-winning singer/songwriters Melissa Cox (NZ/USA) and Celia Farran (USA) for an unforgettable night of Scottish and Celtic music of the past, present, and future.\nFrom sea shanties to ballads, Gaelic to Irish lilting (rhythmic mouth music), re-imagined covers to heart-warming originals, these lasses serve it all up with heart and humor in an interactive live show that keeps listeners hooked from start to finish.\nUsing her looping pedal, she layers tin whistle, electric mandolin, piano, synths, drum beats, and her haunting voice to create performances reminiscent of Enigma, Enya, and Loreena McKennitt, pushing Celtic music into the 21st century with fearless feminism, raw energy, and honest lyrics.",
   "labels": []
 },
 {
-  "id": "Pick your own lavender at Lavender Abbey-Lavender Abbey, 351 Dalefield Road, Carterton, Carterton-Event Finder",
-  "name": "Pick your own lavender at Lavender Abbey",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2242945-956838-35.jpg?v=2",
-  "venue": "Lavender Abbey, 351 Dalefield Road, Carterton, Carterton",
+  "id": "INTHEIRIMAGE - Before the Moon, Album Tour Wellington-Valhalla, 154 Vivian Street, Wellington-Event Finder",
+  "name": "INTHEIRIMAGE - Before the Moon, Album Tour Wellington",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2242483-956639-35.png",
+  "venue": "Valhalla, 154 Vivian Street, Wellington",
   "coordinates": {
-    "lat": -41.0302979,
-    "long": 175.4847877
+    "lat": -41.2948002,
+    "long": 174.7753363
   },
   "dates": [
-    "2027-01-16-10:00",
-    "2027-01-17-10:00"
+    "2027-02-27-19:00"
   ],
-  "displayDate": "Sat 16 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/pick-your-own-lavender-at-lavender-abbey/carterton",
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/intheirimage-before-the-moon-album-tour-wellington/wellington",
   "source": "Event Finder",
-  "eventType": "Community & Culture",
-  "long_description": "Pick your own lavender - Summer at Lavender Abbey\n\nJoin us for a fragrant summer escape in the lavender field. Lavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\n\nOpen 19, 20 December and every day from 26th December 2026 - 10 January 2027 10am-3pm\nplus 16,17, 23, 24 & 25 January 2027 10am-3pm\n\nWhat\u2019s on Offer:\n\nEntry only $5 per person\nPick your own lavender $5 bunch\nLots of lavender goodies in the onsite shop - all products made by hand on the farm\nBring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please)\nEasy access - off street parking available - close to the field for wheelchairs etc.\nEFTPOS on site - no need to bring cash\n\nWhether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
-  "description": "Pick your own lavender - Summer at Lavender Abbey Join us for a fragrant summer escape in the lavender field.\nLavender Abbey invites you to pick your own lavender, relax with a picnic, and explore our on-site shop 'The Big Box of Lavender'.\nOpen 19, 20 December and every day from 26th December 2026 - 10 January 2027 10am-3pm plus 16,17, 23, 24 & 25 January 2027 10am-3pm What\u2019s on Offer: Entry only $5 per person Pick your own lavender $5 bunch Lots of lavender goodies in the onsite shop - all products made by hand on the farm Bring a picnic - relax amongst the blooms with family, friends and well-behaved pups (on a leash please) Easy access - off street parking available - close to the field for wheelchairs etc.\nEFTPOS on site - no need to bring cash Whether you're chasing summer serenity, planning a dreamy picnic, or simply want to fill your home with the scent of sunshine and lavender, we\u2019d love to welcome you.\n351 Dalefield Road, Carterton - contact: jan@lavenderabbey.co.nz 027 2759785",
+  "eventType": "Music & Concerts",
+  "long_description": "Join INTHEIRIMAGE as they celebrate their debut album \"Before the Moon'\" at Valhalla in Wellington!\n\nPremier Rotorua proud, Metal act, INTHEIRIMAGE, will be tearing up the stage with support from Pull Down the Sun, FVKVSHIMA and Broken by Design.\n\nThis is an R18 show so bring your mates and rock the night away!",
+  "description": "Join INTHEIRIMAGE as they celebrate their debut album \"Before the Moon'\" at Valhalla in Wellington!\nPremier Rotorua proud, Metal act, INTHEIRIMAGE, will be tearing up the stage with support from Pull Down the Sun, FVKVSHIMA and Broken by Design.\nThis is an R18 show so bring your mates and rock the night away!",
   "labels": []
 },
 {
-  "id": "Lunchtime Yoga Class on Monday (Back & Neck care)-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Lunchtime Yoga Class on Monday (Back & Neck care)",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257776-963146-35.jpg?v=2",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
+  "id": "Bic Runga Acoustic Tour - Carterton-Wairarapa Events Centre - Te Huinga T\u0101ngata, 50 Holloway St, Carterton-Event Finder",
+  "name": "Bic Runga Acoustic Tour - Carterton",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2252204-960711-35.png",
+  "venue": "Wairarapa Events Centre - Te Huinga T\u0101ngata, 50 Holloway St, Carterton",
   "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
+    "lat": -41.025776,
+    "long": 175.5285261
   },
   "dates": [
-    "2027-01-11-12:15",
-    "2027-01-18-12:15",
-    "2027-01-25-12:15",
-    "2027-02-01-12:15",
-    "2027-02-15-12:15"
+    "2027-02-26-19:00"
   ],
-  "displayDate": "Mon 11 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/lunchtime-yoga-class-on-monday-back-neck-care/wellington",
+  "displayDate": "Fri 26 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/bic-runga-acoustic-tour-carterton/carterton",
   "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "This 60 minute session is an energising and refreshing experience to carry you through the day and reduce the build up of work-related stress and fatigue.\n\nSuitable for everyone. The Monday's Lunchtime class focuses more on the problem with the back and neck care.\nMondays: 12.15 - 1.15pm focuses on Back & Neck care\nWednesdays: 12.15 - 1.15pm (not in January)\nFridays: 12.15 - 1.15pm\nDrop in :$16 or 10 class concession card.",
-  "description": "This 60 minute session is an energising and refreshing experience to carry you through the day and reduce the build up of work-related stress and fatigue.\nSuitable for everyone.\nThe Monday's Lunchtime class focuses more on the problem with the back and neck care.\nMondays: 12.15 - 1.15pm focuses on Back & Neck care Wednesdays: 12.15 - 1.15pm (not in January) Fridays: 12.15 - 1.15pm Drop in :$16 or 10 class concession card.",
+  "eventType": "Music & Concerts",
+  "long_description": "Select Music & Live Nation Presents Bic Runga's regional Aotearoa tour in early 2027. A run of solo acoustic shows, playing eight intimate venues including in the heart of the Wairarapa.\n\nThe tour draws on 30 years of songs from across Runga\u2019s catalogue and takes them to the regional towns and communities that missed out on her Red Sunset tour. It follows a busy 2026 for Runga, which included the release of Red Sunset, sold-out shows in Aotearoa, Australia and the UK, and a performance with the New Zealand Symphony Orchestra.\n\n\"I haven't played solo acoustic shows since my early twenties, when I was starting out opening for artists like Dave Dobbyn, the Finn Brothers, and The Exponents. This feels like a real return to my roots as a songwriter\u2014sharing the intimate stories and intentions behind the songs,\" says Runga.\n\nBic Runga is one of Aotearoa New Zealand\u2019s most celebrated and enduring singer-songwriters, producers, and multi-instrumentalists. Recognised for her emotional clarity, bittersweet melodies, and distinct voice, Runga has been a defining figure in New Zealand contemporary music for nearly three decades.\n\nBorn into a musical household in Christchurch\u2014the daughter of a Chinese-Malaysian lounge singer mother and a M\u0101ori NZ Army veteran father (Ng\u0101ti Kahungunu, Rongomaiwahine)\u2014Runga played drums, guitar, and piano from a young age. She rose to prominence in the mid-1990s with her international hit single \"Sway\" from her multi-platinum 1997 debut album Drive, quickly establishing herself as a central figure in the New Zealand pop and folk-rock scene. Over the following decades, classic records such as Beautiful Collision (2002), Birds (2005), and Belle (2011) solidified her reputation as a master songwriter and arranger.\n\nIn February 2026, Runga released Red Sunset, her first full collection of all-new original material in a decade. Co-produced alongside her partner, musician Kody Nielson (Silicon, Unknown Mortal Orchestra, Opossom), the album blends cinematic pop and subtle electronica with her intimate acoustic sound. The new album reached number 1 on the New Zealand charts.\n\nBringing her songs into a whole new light, she spent 2025 and 2026 teaming up with major classical ensembles\u2014including the Auckland Philharmonia (APO), the New Zealand Symphony Orchestra (NZSO), and the Philippine Philharmonic Orchestra (PPO)\u2014for a series of songbook-style retrospectives. Reimagined with rich arrangements by Erkki Veltheim, these concerts framed her classic body of work in a modern orchestral pop context.\n\nIn 2027, Runga will commemorate three decades since her debut album Drive with a 30th-anniversary special vinyl reissue.",
+  "description": "Select Music & Live Nation Presents Bic Runga's regional Aotearoa tour in early 2027.\nA run of solo acoustic shows, playing eight intimate venues including in the heart of the Wairarapa.\nIt follows a busy 2026 for Runga, which included the release of Red Sunset, sold-out shows in Aotearoa, Australia and the UK, and a performance with the New Zealand Symphony Orchestra.\nThe new album reached number 1 on the New Zealand charts.\nIn 2027, Runga will commemorate three decades since her debut album Drive with a 30th-anniversary special vinyl reissue.",
   "labels": []
 },
 {
-  "id": "Mat Time at Zealandia-ZEALANDIA Eco-Sanctuary, Waiapu Road, Karori, Wellington-Event Finder",
-  "name": "Mat Time at Zealandia",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2253684-961355-35.jpg?v=2",
-  "venue": "ZEALANDIA Eco-Sanctuary, Waiapu Road, Karori, Wellington",
+  "id": "Memphis Barbeque and Elvis show-The Fringe Bar, 26 Allen Street, Wellington-Event Finder",
+  "name": "Memphis Barbeque and Elvis show",
+  "imageUrl": "",
+  "venue": "The Fringe Bar, 26 Allen Street, Wellington",
   "coordinates": {
-    "lat": -41.2900756,
-    "long": 174.7535428
+    "lat": -41.2933007,
+    "long": 174.7820939
   },
   "dates": [
-    "2027-01-05-10:00",
-    "2027-01-05-11:00"
+    "2027-01-09-17:00"
   ],
-  "displayDate": "Tue 05 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/mat-time-at-zealandia/wellington",
+  "displayDate": "Sat 09 Jan",
+  "url": "https://www.eventfinda.co.nz/2027/memphis-barbeque-and-elvis-show/wellington",
   "source": "Event Finder",
-  "eventType": "Kids & Parents",
-  "long_description": "Come learn and play the Zealandia way with our Zealandia educators, Kiri and Cat!\n\nJoin us this summer at a fun mat time session for our littlest conservationists. We'll sing songs, read stories and explore some extra-special treasures to spark curiosity and connect with nature.\n\nThis event will be in the Visitor Centre Foyer on the ground floor of the Visitor Centre, suitable for ages 0-6 and their caregivers. There will be two 30min sessions delivered at 10am and 11am.\n\nWhen entering the sanctuary general admission fees apply. Zealandia members get free entry.\n\nOverflow parking is available at Birdwood carpark during the busy school holiday period.",
-  "description": "Come learn and play the Zealandia way with our Zealandia educators, Kiri and Cat!\nJoin us this summer at a fun mat time session for our littlest conservationists.\nWe'll sing songs, read stories and explore some extra-special treasures to spark curiosity and connect with nature.\nThis event will be in the Visitor Centre Foyer on the ground floor of the Visitor Centre, suitable for ages 0-6 and their caregivers.\nThere will be two 30min sessions delivered at 10am and 11am.",
+  "eventType": "Music & Concerts",
+  "long_description": "Memphis barbeque main buffet station and dessert to celebrate Elivis 92nd birthday.\nBeef and chicken wings and pork slow cooked 18 hours with homemade barbeque sauce .\nMenu\nSpicy wings slow roasted pork with chilli sauce and beef\ncoleslaw ,barbeque baked beans ,tater salad,nachos vegetarin options with sour cream and chilli con qeso\npickles ,\nThe Elvis show starts at 8pm with George Brooking and Friends Joe cocker",
+  "description": "Memphis barbeque main buffet station and dessert to celebrate Elivis 92nd birthday.\nBeef and chicken wings and pork slow cooked 18 hours with homemade barbeque sauce .\nMenu Spicy wings slow roasted pork with chilli sauce and beef coleslaw ,barbeque baked beans ,tater salad,nachos vegetarin options with sour cream and chilli con qeso pickles , The Elvis show starts at 8pm with George Brooking and Friends Joe cocker",
   "labels": []
 },
 {
-  "id": "Yoga Class Suitable for Beginners, Level 1 - 2-Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington-Event Finder",
-  "name": "Yoga Class Suitable for Beginners, Level 1 - 2",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2257762-963137-34.jpg?v=2",
-  "venue": "Yoga in Daily Life Centre, 23 Jessie St, Te Aro, Wellington",
+  "id": "Caburlesque - Peter Jackson Movie Magic-The Fringe Bar, 26 Allen Street, Wellington-Event Finder",
+  "name": "Caburlesque - Peter Jackson Movie Magic",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2258044-963305-34.jpg",
+  "venue": "The Fringe Bar, 26 Allen Street, Wellington",
   "coordinates": {
-    "lat": -41.2953725,
-    "long": 174.7788878
+    "lat": -41.2933007,
+    "long": 174.7820939
   },
   "dates": [
-    "2027-01-09-10:00",
-    "2027-01-16-10:00",
-    "2027-01-23-10:00",
-    "2027-01-30-10:00",
-    "2027-02-06-10:00"
+    "2027-02-06-20:00"
   ],
-  "displayDate": "Sat 09 Jan + more",
-  "url": "https://www.eventfinda.co.nz/2027/yoga-class-suitable-for-beginners-level-1-2/wellington",
+  "displayDate": "Sat 06 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/caburlesque-peter-jackson-movie-magic/wellington",
   "source": "Event Finder",
-  "eventType": "Health & Wellness",
-  "long_description": "The yoga exercises from Yoga in Daily Life Level 1 and 2 are designed for beginners and those who want to build a firm foundation to their existing practice. Includes: yoga exercises to increase flexibility and strength of muscles and improve the function of internal organs; yogic breathing to reduce stress and anxiety; traditional pranayama, relaxation and meditation techniques.",
-  "description": "The yoga exercises from Yoga in Daily Life Level 1 and 2 are designed for beginners and those who want to build a firm foundation to their existing practice.\nIncludes: yoga exercises to increase flexibility and strength of muscles and improve the function of internal organs; yogic breathing to reduce stress and anxiety; traditional pranayama, relaxation and meditation techniques.",
+  "eventType": "Music & Concerts",
+  "long_description": "Doors open 7pm show starts 8pm\nHe is a master of movie magic and has created some of the best and most award winning movies of all times. Rangeing from comedy, horror, fantasy and so much more, Peter Jackson is a Kiwi treasure.\nHelp us celebrate some of the movies that have made him and Aotearoa famous!\n\nFeaturing\nPip E-Lysaah\nFelix Goodfellow\nAnubis Alkali\nVery Bad Jelly\nThe Riots\nAmber de Luze\nCardiac Mercenary\nSadie von Scrumptious\nSpot Prizes\nBest Dressed Competition\nAnd More",
+  "description": "Doors open 7pm show starts 8pm He is a master of movie magic and has created some of the best and most award winning movies of all times.\nRangeing from comedy, horror, fantasy and so much more, Peter Jackson is a Kiwi treasure.\nHelp us celebrate some of the movies that have made him and Aotearoa famous!\nFeaturing Pip E-Lysaah Felix Goodfellow Anubis Alkali Very Bad Jelly The Riots Amber de Luze Cardiac Mercenary Sadie von Scrumptious Spot Prizes Best Dressed Competition And More",
   "labels": []
 },
 {
-  "id": "Let's Play at Natone Park-Natone Park, Natone Street, Waitangirua, Porirua 5024, New Zealand, Porirua - Mana-Event Finder",
-  "name": "Let's Play at Natone Park",
-  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2248397-959164-34.jpg?v=11",
-  "venue": "Natone Park, Natone Street, Waitangirua, Porirua 5024, New Zealand, Porirua - Mana",
+  "id": "The Audacity Tour-The Fringe Bar, 26 Allen Street, Wellington-Event Finder",
+  "name": "The Audacity Tour",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256279-962507-35.png",
+  "venue": "The Fringe Bar, 26 Allen Street, Wellington",
   "coordinates": {
-    "lat": -41.1321042,
-    "long": 174.8777131
+    "lat": -41.2933007,
+    "long": 174.7820939
   },
   "dates": [
-    "2027-02-24-15:00"
+    "2027-02-28-18:00"
   ],
-  "displayDate": "Wed 24 Feb",
-  "url": "https://www.eventfinda.co.nz/2027/lets-play-at-natone-park/wellington-region",
+  "displayDate": "Sun 28 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/the-audacity-tour/wellington",
   "source": "Event Finder",
-  "eventType": "Festivals",
-  "long_description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer. Our play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\n\nFor all upcoming events, head to our webpage.",
-  "description": "W\u0101 T\u0101karo is touring around a bunch of our parks in Porirua this summer.\nOur play trailer is packed with exciting play equipment, sports gear and loose parts for epic wh\u0101nau fun!\nFor all upcoming events, head to our webpage.",
+  "eventType": "Arts & Theatre",
+  "long_description": "The Audacity Tour\n\nCatch this split bill, two award nominated comedians in their most audacious tour. They\u2019ve navigated life as best they can and have realised they\u2019ve got their own circus and their own monkeys to keep up with let alone everyone else's. They\u2019re here to share life misadventures, in all their audacious glory. There are many. You may walk away loving your own lives more. They\u2019re not the ringleaders, they are the circus.\n\nThe Audacity Tour is an evening of opinions, questions and hilarity not to be missed.\n\nFunny and unashamed, Sandra Pace is a Brit/Kiwi comedian and actor whose star continues to rise\u2014despite what her mum thinks. Her sharp observational humour, cultural storytelling, and fearless stage presence have earned her a dedicated fan-base across New Zealand and Australia. Drawing on a lifetime of misadventures, Sandra delivers comedy that\u2019s bold, relatable, and just a little bit unhinged. A full-time comedian and part-time adult, she\u2019s absolutely here for it all.\n\n\u201cHilarious\u201d - Writeonarts\n\u201cA highlight\" - NZ Herald\n\nAWARDS:\nNominated, Outstanding Emerging Artist - Dunedin Fringe, 2026\nNominated, Best Live Show - New Zealand Comedy Guild Awards, 2025\nSemi-finalist, New Zealand RAW Comedy Quest, 2023\n\nCharlotte Hansen is a self professed basic bitch, regailing the north island with her wit and banter. Charlotte is a 2 time graduate of the NZ comedy school, a 2 time Guildie Nominee and was nominated for best debut in the NZ Comedy Festival 2025. Charlotte releases her audacity sharing her least successful dating stories, silliest struggles and faultiest feminist ideas.\n\nAWARDS:\nRaw Comedy Quest 2023 - Finalist.\n\nNZ Comedy Guild Awards:\nNominated for best new comer in 2024 and best MC in 2025\n\nNew Zealand Comedy Festival 2025 - nominated for best Debut.",
+  "description": "They\u2019re here to share life misadventures, in all their audacious glory.\nYou may walk away loving your own lives more.\nThey\u2019re not the ringleaders, they are the circus.\nNominated, Outstanding Emerging Artist - Dunedin Fringe, 2026 Nominated, Best Live Show - New Zealand Comedy Guild Awards, 2025 Semi-finalist, New Zealand RAW Comedy Quest, 2023 Charlotte Hansen is a self professed basic bitch, regailing the north island with her wit and banter.\nCharlotte is a 2 time graduate of the NZ comedy school, a 2 time Guildie Nominee and was nominated for best debut in the NZ Comedy Festival 2025.",
+  "labels": []
+},
+{
+  "id": "Ng\u0101 Mokopuna Tour-Te Herenga Waka Marae, 46 Kelburn Parade, Wellington-Event Finder",
+  "name": "Ng\u0101 Mokopuna Tour",
+  "imageUrl": "",
+  "venue": "Te Herenga Waka Marae, 46 Kelburn Parade, Wellington",
+  "coordinates": {
+    "lat": -41.2888436,
+    "long": 174.7676155
+  },
+  "dates": [
+    "2027-01-21-13:00",
+    "2027-01-28-13:00",
+    "2027-02-04-13:00",
+    "2027-02-11-13:00",
+    "2027-02-18-13:00"
+  ],
+  "displayDate": "Thu 21 Jan + more",
+  "url": "https://www.eventfinda.co.nz/2027/nga-mokopuna-tour5/wellington",
+  "source": "Event Finder",
+  "eventType": "Classes & Workshops",
+  "long_description": "Ng\u0101 Mokopuna: A Living Building Story Tour\n\nJoin us for an introductory guided tour of Ng\u0101 Mokopuna, Te Herenga Waka Victoria University of Wellington's pioneering regenerative building project.\n\nThis experience explores the vision, values, and aspirations behind a building designed to tread lightly on the environment while creating lasting benefits for people and place. Grounded in principles of kaitiakitanga and inspired by m\u0101tauranga M\u0101ori, Ng\u0101 Mokopuna reflects a commitment to caring for our natural world and future generations.\n\nDuring the tour, you'll learn about the Living Building Challenge, one of the world's most ambitious sustainability frameworks, and discover how Ng\u0101 Mokopuna has been designed to meet its rigorous standards. The project represents a significant step towards becoming one of Aotearoa New Zealand's next recognised Living Buildings.\n\nFrom outside the building and surrounding precinct, you'll hear the stories behind its design, sustainability features, and cultural foundations. You'll also meet staff and student ambassadors who work and study within Ng\u0101 Mokopuna and learn firsthand how the building supports teaching, learning, wellbeing, and community.\n\nThe tour also provides an opportunity to view Te Tumu Herenga Waka Marae and hear how the marae and Ng\u0101 Mokopuna together express values of sustainability, kaitiakitanga, belonging, and connection.\n\nWhether you're interested in sustainable design, M\u0101ori worldviews, education, architecture, or the future of the built environment, this tour offers a unique insight into a project that seeks to demonstrate what regenerative design can achieve.\n\nCome and discover how sustainability and kaitiakitanga are being brought to life at Ng\u0101 Mokopuna.",
+  "description": "Ng\u0101 Mokopuna: A Living Building Story Tour Join us for an introductory guided tour of Ng\u0101 Mokopuna, Te Herenga Waka Victoria University of Wellington's pioneering regenerative building project.\nThis experience explores the vision, values, and aspirations behind a building designed to tread lightly on the environment while creating lasting benefits for people and place.\nGrounded in principles of kaitiakitanga and inspired by m\u0101tauranga M\u0101ori, Ng\u0101 Mokopuna reflects a commitment to caring for our natural world and future generations.\nDuring the tour, you'll learn about the Living Building Challenge, one of the world's most ambitious sustainability frameworks, and discover how Ng\u0101 Mokopuna has been designed to meet its rigorous standards.\nThe project represents a significant step towards becoming one of Aotearoa New Zealand's next recognised Living Buildings.",
+  "labels": []
+},
+{
+  "id": "Sanitarium Weet-Bix Kids TRYathlon\u2122 2027-Kilbirnie Park, Kilbirnie Cres, Kilbirnie, Wellington-Event Finder",
+  "name": "Sanitarium Weet-Bix Kids TRYathlon\u2122 2027",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2222980-948037-35.jpg",
+  "venue": "Kilbirnie Park, Kilbirnie Cres, Kilbirnie, Wellington",
+  "coordinates": {
+    "lat": -41.3170649,
+    "long": 174.7951024
+  },
+  "dates": [
+    "2027-02-28-07:00"
+  ],
+  "displayDate": "Sun 28 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/wellington-sanitarium-weet-bix-kids-tryathlon-2027/wellington",
+  "source": "Event Finder",
+  "eventType": "Other",
+  "long_description": "Join us at your local Sanitarium Weet-Bix Kids TRYathlon\u2122 ! Open to Kiwi kids aged 6 to 15 years. It's a fun and rewarding day out for EVERYONE.\n\nKids of all sporting abilities swim, cycle, and run their way around age-appropriate courses, either as an individual or as a team of two.\n\nEvery participant who enters receives:\n-An official Weet-Bix Kids TRY Champions t-shirt, swim cap and Rebel Sport drawstring bag\n-A TRY Champions medal\n-Complimentary Weet-Bix Breakfast at event\n-A downloadable certificate of achievement\nPlus the chance to WIN awesome spot prizes and meet their sporting heroes\n\nMore than half a million Kiwi kids have given it a TRY and now it's YOUR turn!\n\nLet\u2019s get our Kiwi kids outside and active. Go on \u201cGive it a TRY!\u201d",
+  "description": "Open to Kiwi kids aged 6 to 15 years.\nIt's a fun and rewarding day out for EVERYONE.\nKids of all sporting abilities swim, cycle, and run their way around age-appropriate courses, either as an individual or as a team of two.\nEvery participant who enters receives: -An official Weet-Bix Kids TRY Champions t-shirt, swim cap and Rebel Sport drawstring bag -A TRY Champions medal -Complimentary Weet-Bix Breakfast at event -A downloadable certificate of achievement Plus the chance to WIN awesome spot prizes and meet their sporting heroes More than half a million Kiwi kids have given it a TRY and now it's YOUR turn!\nLet\u2019s get our Kiwi kids outside and active.",
+  "labels": []
+},
+{
+  "id": "Mark Lockett Trio at the Cable Top-Cable Top Eatery, 1 Upland Road, Wellington-Event Finder",
+  "name": "Mark Lockett Trio at the Cable Top",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2256957-962806-34.jpg",
+  "venue": "Cable Top Eatery, 1 Upland Road, Wellington",
+  "coordinates": {
+    "lat": -41.2856313,
+    "long": 174.767663
+  },
+  "dates": [
+    "2027-01-13-17:30"
+  ],
+  "displayDate": "Wed 13 Jan",
+  "url": "https://www.eventfinda.co.nz/2027/mark-lockett-trio-at-the-cable-top/wellington",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "Mark Lockett is an experienced performer, composer and educator who has played with some of the finest jazz musicians on the jazz scene today. He has performed, recorded and toured internationally with his own ensembles, The Mark Lockett Trio, Mark Lockett Quartet, Mark Lockett Quintet and Mark Lockett and Friends.\n\nMark started playing drums at the age of 10 and by the age of 17 was playing the drums professionally. He graduated from Massey University in 2001 with a Bachelor degree in Jazz performance and has studied with world-renowned drummers such as Joe Morello, Ari Hoenig, John Riley, Henry Cole, Jim Black, Graham Morgan, Andrew Gander, Felix Bloxsom, Ben Vanderwal and Roger Sellers. Mark is also the author of the \u201cDrum Recipe\u201d.\n\nOrginally from New Zealand, Mark moved to Melbourne in 2002, regular members of his band included Julien Wilson, Dave Rex, Paul Van Ross, Mark Fitzgibbon, Philip Rex, Alex Boneham, Mark Elton, and Tom Lee. Special guest artists have included Michelle Nicole (Australian Jazz Vocalist of the Year 2001, 2003 and 2004), Alison Wedding, Tim Hopkins (winner of Australian Jazz Award 1993), Roger Manins (Australian Jazz award winner 2002), Joe Chindamo and Jamie Oehlers (winner of the 2003 Montreux Jazz festival saxophone competition).\n\nSince 2001 he has been visiting New York for inspiration and in 2004 Mark released his debut CD \u201cAbout Time\u201d on Move Records. This CD features special arrangements by Jordan Murray and Eugene Ball. Musicians include Jamie Oehlers (Tenor Saxophone), Jordan Murray (Trombone), Paul Van Ross (Soprano and Tenor Saxophone), Mark Fitzgibbon (Piano), Nick Haywood (Bass), Mark Lockett (Drums) and special guest Alison Wedding (Vocals, NY).\n\nEarly 2005 Mark released a joint project with saxophonist and long-term musical collaborator Paul Van Ross. Released under the New Market label the CD \u201cMark Lockett, Paul Van Ross live at Spleen\u201d included highlights from a series of regular gigs from their five year residency at Spleen Bar in Melbourne. The album featured guest performances from Luke Howard (Piano) and Daniel Gassin (Fender Rhodes).\n\n\u2018Now and Then\u2019 was released on Move Records in 2009 with musicians Paul Van Ross (Saxophone), Mark Fitzgibbon (Piano), Shannon Barnett (Trombone), Desmond White (Bass), and Mark Lockett (Drums). The CD included special arrangements of tunes by Ornette Coleman and Thelonious Monk and two original tunes by Mark.\n\n\u2018Sneaking Out After Midnight\u2019 was released on Rattle Records in 2012. The CD includes original compositions by Mark and features NY heavy weights Joel Frahm (Saxophone) and Orlando Le Fleming (Bass). The CD was recorded at Acoustic Recording which, is known for recording famous jazz artist such as Dave Holland, Kenny Werner, Ron Carter, Paul Motion, Jack De Johnette, Sam Yahel and Uri Caine to name a few.\n\nIn 2015 Mark released the album \u2018Redaction\u2019 on Rattle Records which is a collaboration with photographic artist Veronica Hodgkinson, taonga puoro expert Dr. Richard Nunns and free music improviser Jeff Henderson.\n\n2018 saw the release of \u2018Any Last Requests\u2019 recorded in New York with Joey Johnson (saxophone), Jakob Dreyer (double bass), Mark Lockett (drums). This album features a selection of jazz standards often requested at the trio\u2019s long standing residency in Central Park NYC at the caf\u00e9 Knish Nosh.\n\nIn November 2016 Mark moved back to his home town Wellington in NZ where Veronica Hodgkinson and him established The Wellington Jazz Co-operative (WJC) which is a not for profit initiative which presents fortnightly concerts of mostly new original new music performed outstanding trio\u2019s, quartets and quintets. For the past four years WJC has also hosted a weekly jazz jam session.\n\nMark still tours regularly with the finest NZ, Australian and American artists.",
+  "description": "He has performed, recorded and toured internationally with his own ensembles, The Mark Lockett Trio, Mark Lockett Quartet, Mark Lockett Quintet and Mark Lockett and Friends.\nThis CD features special arrangements by Jordan Murray and Eugene Ball.\nMusicians include Jamie Oehlers (Tenor Saxophone), Jordan Murray (Trombone), Paul Van Ross (Soprano and Tenor Saxophone), Mark Fitzgibbon (Piano), Nick Haywood (Bass), Mark Lockett (Drums) and special guest Alison Wedding (Vocals, NY).\nReleased under the New Market label the CD \u201cMark Lockett, Paul Van Ross live at Spleen\u201d included highlights from a series of regular gigs from their five year residency at Spleen Bar in Melbourne.\n\u2018Now and Then\u2019 was released on Move Records in 2009 with musicians Paul Van Ross (Saxophone), Mark Fitzgibbon (Piano), Shannon Barnett (Trombone), Desmond White (Bass), and Mark Lockett (Drums).",
+  "labels": []
+},
+{
+  "id": "Summer Hummer 2027 - Featuring The Exponents-Queen Elizabeth Park, Dixon Street, Masterton-Event Finder",
+  "name": "Summer Hummer 2027 - Featuring The Exponents",
+  "imageUrl": "https://cdn.eventfinda.co.nz/uploads/events/transformed/2248607-959260-35.jpg",
+  "venue": "Queen Elizabeth Park, Dixon Street, Masterton",
+  "coordinates": {
+    "lat": -40.9518215,
+    "long": 175.6607298
+  },
+  "dates": [
+    "2027-02-27-14:00"
+  ],
+  "displayDate": "Sat 27 Feb",
+  "url": "https://www.eventfinda.co.nz/2027/summer-hummer-2027-featuring-the-exponents/masterton",
+  "source": "Event Finder",
+  "eventType": "Music & Concerts",
+  "long_description": "Who loves a massive dose of Kiwi nostalgia?\n\nTrust House Summer Hummer has you covered with New Zealand's music legends The Exponents headlining our 30th Anniversary concert in Queen Elizabeth Park, Masterton on 27th February 2027 from 2pm!\n\nTickets are limited, so make sure you grab yours today!\n\nPLUS buy your tickets in December 2026 to go in the draw for one of ten spots in the Exponents Green room after the show to meet Jordan and the band!\n\nGreat for Christmas gifts, staff rewards or just to treat yourself and your family. At $5 a ticket you get a whole lot of BANG for your Buck!\n\nBut wait, there's more!!!\n\nJoining The Exponents on the Trust House Summer Hummer Stage will be:\n\nDJ Mirco Rave\nThe Sundrenched Sands (some of these guys played the very first Summer Hummer!)\nMonty Parks\nSmeally Socks\nThe Final Act Winner/s \u2013 TBC!\n\nFood trucks will be onsite, or bring your own picnic. Don't forget your blankets, camping chairs or bean bags/chairs.\n\nTHIS IS AN ALCOHOL, SMOKE AND VAPE FREE EVENT.\n\nHead down to Queen Elizabeth Park, Masterton early for miniature train rides, pedal boat rides, a sesh at the skatepark park or a game of one-on-one at the newly renovated half basketball court and much much more.\n\nFormed in Christchurch in 1981, and fronted by the ever-charismatic Jordan Luck, The Exponents have been the soundtrack to generations of Kiwi summers. With iconic anthems like Why Does Love Do This To Me?, Victoria and I'll Say Goodbye (Even Though I'm Blue), this is a band guaranteed to get you all singing, dancing and reminiscing. From the first guitar riff to the last chorus, expect big tunes, great memories and plenty of good old-fashioned Kiwi summer vibes.\n\nTrust House Summer Hummer is brought to you by Elevate Wairarapa Community Trust, Trust House, local business sponsors, grants and individual supporters. Elevate Wairarapa Community Trust is a non-profit, community lead organisation with the goal to provide the Wairarapa community, affordable, family friendly Summer Hummer events.\nEach year we reach out to the the amazing Wairarapa business community with opportunities to sponsor this great event. If you would like your business to be included in future events, email us at hellosummerhummer@gmail.com.\nNot a business? Just add a little extra to your ticket purchases and be a part of future Summer Hummer events!",
+  "description": "At $5 a ticket you get a whole lot of BANG for your Buck!\nJoining The Exponents on the Trust House Summer Hummer Stage will be: DJ Mirco Rave The Sundrenched Sands (some of these guys played the very first Summer Hummer!)\nTrust House Summer Hummer is brought to you by Elevate Wairarapa Community Trust, Trust House, local business sponsors, grants and individual supporters.\nEach year we reach out to the the amazing Wairarapa business community with opportunities to sponsor this great event.\nJust add a little extra to your ticket purchases and be a part of future Summer Hummer events!",
   "labels": []
 },
 ]

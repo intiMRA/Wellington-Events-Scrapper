@@ -1,25 +1,5 @@
 [
 {
-  "id": "Mangaroa Farms Summer Market-Mangaroa Farm, 98 Whitemans Valley Road, Te Awa Kairangi, Upper Hutt-Mangaroa",
-  "name": "Mangaroa Farms Summer Market",
-  "imageUrl": "https://store.mangaroa.org/cdn/shop/files/WwytXdsxeq4r2HJsOY6f8Htg6QE3iRDngeQLmHvKqMk.png?v=1797560106&width=493",
-  "venue": "Mangaroa Farm, 98 Whitemans Valley Road, Te Awa Kairangi, Upper Hutt",
-  "coordinates": {
-    "lat": -41.1452704,
-    "long": 175.090018
-  },
-  "dates": [
-    "2027-01-30-09:30"
-  ],
-  "displayDate": "Sat 30 Jan",
-  "url": "https://store.mangaroa.org/products/mangaroa-farms-summer-market-sat-30th-january",
-  "source": "Mangaroa",
-  "eventType": "Music & Concerts",
-  "long_description": "Join Mangaroa Farms for Mangaroa Farms Summer Market\n\nWe're celebrating the gift of summer by connecting our local community around kai, gardening and artisan goods. We'll also be running Pick Your Own, with plenty of wonderful summer vege varieties on offer.\n\nOur coffee cart will be open and we'll be firing up the Mangaroa Farms Sausage Sizzle too. Come down for a day in the sun with whanau and friends.\n\nFeaturing:\n- Goods from local makers, growers and vendors\n- Mangaroa Coffee Cart, open from 9am-1pm\n- Crop and seedling swap\n- Pick Your Own Veges\n- Mangaroa Farms Sausage Sizzle\n\nPlease park on the paddock to the right of the regular Farm Shop carpark.\n\nCalling local makers and growers: we're welcoming vendors to come join us for our first market. Email Halina@mangaroa.org to get involved.\n\nWe will begin at Sat 30th January | 9:30am at 98 Whitemans Valley Road\n\nAny questions, please email events@mangaroa.org",
-  "description": "Join Mangaroa Farms for Mangaroa Farms Summer Market We're celebrating the gift of summer by connecting our local community around kai, gardening and artisan goods.\nOur coffee cart will be open and we'll be firing up the Mangaroa Farms Sausage Sizzle too.\nCome down for a day in the sun with whanau and friends.\nFeaturing: - Goods from local makers, growers and vendors - Mangaroa Coffee Cart, open from 9am-1pm - Crop and seedling swap - Pick Your Own Veges - Mangaroa Farms Sausage Sizzle Please park on the paddock to the right of the regular Farm Shop carpark.\nEmail Halina@mangaroa.org to get involved.",
-  "labels": []
-},
-{
   "id": "Somatic Breathwork Journey-Mangaroa Farm, 98 Whitemans Valley Road, Te Awa Kairangi, Upper Hutt-Mangaroa",
   "name": "Somatic Breathwork Journey",
   "imageUrl": "https://store.mangaroa.org/cdn/shop/files/Events2026Rolling_4_ac6182d0-7b97-4a02-aaa0-cf5e5090bab0.png?v=1797374803&width=493",
@@ -37,6 +17,26 @@
   "eventType": "Music & Concerts",
   "long_description": "Join Amy Webber and Mangaroa Farms for a journey into your breath.\n\nSomatic Breathwork\u2122 is a full embodiment experience designed to help you release stress, trauma, emotions and stuck energy from the body. This is a modality that utilizes your own breath to help shed the layers of yourself that no longer serve, making room for you to call in what will help facilitate change within your life.\n\nSomatic Breathwork\u2122 uses a consciously connected breath pattern to help you tap into your body's innate inner intelligence and find the areas that need clearing. Coupling the breath with immersive music may result in different forms of cathartic emotional releases such as laughing, moving, crying, yelling, and shaking. All forms of expression are encouraged as it allows the body to move any pent up energy and create space for the second half of the breathwork journey.\n\nA gentler breathing technique is used in the second half of the session to help you connect with who you truly are. Together we can use the breath to call in how you want to show up in the world, the changes you want to make, and allow you to see clearly what it would be like to live your best life.\n\nJoin Amy Webber and Mangaroa Farms for this immersive journey into your mind and heart. Any questions, please email amy@mangaroa.org\n\nContinue your journey\n\nCurious to explore more of Amy's work? Visit Lucid Living for her online and one-on-one sessions. You'll also find free guided recordings there, including a 15-minute breathwork journey and mini meditations, to enjoy at home in your own time. Check out here website here.",
   "description": "Join Amy Webber and Mangaroa Farms for a journey into your breath.\nThis is a modality that utilizes your own breath to help shed the layers of yourself that no longer serve, making room for you to call in what will help facilitate change within your life.\nSomatic Breathwork\u2122 uses a consciously connected breath pattern to help you tap into your body's innate inner intelligence and find the areas that need clearing.\nAll forms of expression are encouraged as it allows the body to move any pent up energy and create space for the second half of the breathwork journey.\nVisit Lucid Living for her online and one-on-one sessions.",
+  "labels": []
+},
+{
+  "id": "Mangaroa Farms Summer Market-Mangaroa Farm, 98 Whitemans Valley Road, Te Awa Kairangi, Upper Hutt-Mangaroa",
+  "name": "Mangaroa Farms Summer Market",
+  "imageUrl": "https://store.mangaroa.org/cdn/shop/files/WwytXdsxeq4r2HJsOY6f8Htg6QE3iRDngeQLmHvKqMk.png?v=1797560106&width=1946",
+  "venue": "Mangaroa Farm, 98 Whitemans Valley Road, Te Awa Kairangi, Upper Hutt",
+  "coordinates": {
+    "lat": -41.1452704,
+    "long": 175.090018
+  },
+  "dates": [
+    "2027-01-30-09:30"
+  ],
+  "displayDate": "Sat 30 Jan",
+  "url": "https://store.mangaroa.org/products/mangaroa-farms-summer-market-sat-30th-january",
+  "source": "Mangaroa",
+  "eventType": "Music & Concerts",
+  "long_description": "Join Mangaroa Farms for Mangaroa Farms Summer Market\n\nWe're celebrating the gift of summer by connecting our local community around kai, gardening and artisan goods. We'll also be running Pick Your Own, with plenty of wonderful summer vege varieties on offer.\n\nOur coffee cart will be open and we'll be firing up the Mangaroa Farms Sausage Sizzle too. Come down for a day in the sun with whanau and friends.\n\nFeaturing:\n- Goods from local makers, growers and vendors\n- Mangaroa Coffee Cart, open from 9am-1pm\n- Crop and seedling swap\n- Pick Your Own Veges\n- Mangaroa Farms Sausage Sizzle\n\nPlease park on the paddock to the right of the regular Farm Shop carpark.\n\nCalling local makers and growers: we're welcoming vendors to come join us for our first market. Email Halina@mangaroa.org to get involved.\n\nWe will begin at Sat 30th January | 9:30am at 98 Whitemans Valley Road\n\nAny questions, please email events@mangaroa.org",
+  "description": "Join Mangaroa Farms for Mangaroa Farms Summer Market We're celebrating the gift of summer by connecting our local community around kai, gardening and artisan goods.\nOur coffee cart will be open and we'll be firing up the Mangaroa Farms Sausage Sizzle too.\nCome down for a day in the sun with whanau and friends.\nFeaturing: - Goods from local makers, growers and vendors - Mangaroa Coffee Cart, open from 9am-1pm - Crop and seedling swap - Pick Your Own Veges - Mangaroa Farms Sausage Sizzle Please park on the paddock to the right of the regular Farm Shop carpark.\nEmail Halina@mangaroa.org to get involved.",
   "labels": []
 },
 ]
